@@ -1,0 +1,18 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.iml
+.idea/
+emulator.log
+screenshots/ui*.xml
+screenshots/smoke-*.xml
+screenshots/smoke-current.png
+# Third-party inspiration images and large originals stay local (not ours to republish / too big)
+design/reference-*.png
+design/0*.png
+design/icon/*.png
+# Signing material never belongs in the repo
+*.jks
+*.keystore
+design/icons/*.png

@@ -1,0 +1,5 @@
+Tool: built-in image_gen.
+Output: grav-blue-scale-v2.png. Removes the background highlight arc. Active Android launcher artwork now references grav_blue_scale_v2.
+
+Prompt:
+Edit target: the attached full square GRAV blue analog scale app icon. Make exactly one localized change: remove the bright white/cyan curved highlight arc sweeping across the blue background behind the upper dial housing, including the curved platform boundary it highlights. Replace that arc/boundary with a continuous seamless blue background, smoothly matching the existing surrounding azure/cobalt gradient and surface finish. No curved rim, no luminous line, no horizon or seam anywhere behind the housing. Preserve the central scale assembly EXACTLY: same position, size, dark oval charcoal housing, silver bezel including its own edge highlights, ivory analog dial with identical numerals and ticks, red needle, material texture and shadow. Preserve all other layout, framing, blue hue, square dimensions and details. Only remove the background arc; do not redesign or move the scale.

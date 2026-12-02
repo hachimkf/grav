@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Themed-icon silhouette of the scale dial: oval body, dial window, ticks and needle. -->
+    <path android:fillColor="#00000000" android:strokeColor="#FF000000" android:strokeWidth="2.6"
+        android:pathData="M54,25a24,29 0 1,0 0.01,0z"/>
+    <path android:fillColor="#FF000000" android:pathData="M33,55 Q54,43 75,55 A21.5,24 0 0,1 33,55 Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.2" android:strokeLineCap="round"
+        android:pathData="M41.01,68.50L36.68,66.00M40.98,65.07L38.68,63.14M43.07,62.98L41.14,60.68M46.50,63.01L44.00,58.68M48.19,60.03L47.16,57.21M51.05,59.26L50.53,56.30M54.00,61.00L54.00,56.00M56.95,59.26L57.47,56.30M59.81,60.03L60.84,57.21M61.50,63.01L64.00,58.68M64.93,62.98L66.86,60.68M67.02,65.07L69.32,63.14M66.99,68.50L71.32,66.00"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round" android:pathData="M54,76L54,51"/>
+</vector>

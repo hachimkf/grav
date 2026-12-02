@@ -1,0 +1,1 @@
+<resources><style name="Theme.Grav" parent="android:style/Theme.Material.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:windowBackground">#0B121C</item><item name="android:colorAccent">#5B9DF5</item><item name="android:windowActionModeOverlay">true</item></style></resources>

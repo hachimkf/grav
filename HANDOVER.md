@@ -1,0 +1,73 @@
+# GRAV handover · 2 December 2026
+
+## User direction
+
+Build the Android application, using the newer blue-gradient and pastel-health-dashboard references. Weekly kilograms lost are the main product feature. Preserve offline operation. The older generated ivory/cobalt boards are historical references, not the current source of truth.
+
+## Implemented
+
+Native Kotlin/Compose Android project with a working Gradle wrapper, manifest, icon and theme. Four routes: Home, Progress, History, Settings. Soft blue gradient home hero with the week's kg change, pastel weight/goal cards, weekly summary cards and floating bottom navigation. Profile/name/goal editing, manual dated weigh-ins, local SQLite persistence, deletion confirmation, charting and CSV/JSON file exports work. No auto-generated health metrics or fake readings are displayed on first launch. Optional demo data is clearly marked and removable independently.
+
+Weekly results use daily averages followed by weekly averages, Monday–Sunday in the device timezone. Compare adjacent weeks; no data means no claim of kg lost. The current week remains provisional. UI updates immediately after adding/removing readings.
+
+A visible-only passive BLE scale capture flow is implemented: permission request, kg-only 13-byte 0x181B decode, stabilization/load-removed checks, 45-second timeout, preview expiry, explicit user confirmation, and local broadcast-address binding. Repeated packets update one preview; a consumed confirmation cannot save twice within that session. User can forget the saved scale in Settings. Scale readings are saved with source “Xiaomi”; missing impedance never creates invented composition metrics.
+
+## UI pass · 2 December 2026 (Material 3 Expressive navigation + widgets)
+
+User asked for: an icon-only, modern Material 3 Expressive bottom bar (small, blue + white, with a dark version), "sport clock"-style widgets and large smoothly animating sliders showing the data, in calm blue with soft companion colours. The Figma community file (403) and Pinterest pin (JS-only) could not be fetched, so the widgets follow Material 3 Expressive conventions rather than copying those files.
+
+Done:
+- `GravTheme.kt`: `GravColors` tokens (light + dark), `GravTheme` (follows system dark mode), `rememberReducedMotion()` (Animator duration scale 0 ⇒ snap), `gravSpring`, `animatedFraction` (springs from 0 on first show).
+- `GravComponents.kt`: `GravNavBar` (icon-only floating pill, blue indicator that springs between tabs, separate round blue + button, TalkBack labels kept via contentDescription so UI tests still tap "Home"/"History"…; soft paper fade behind it), `DialCard`, `WeekDial` (7 day segments, Monday at 12 o'clock, white dot = today), `ChangeDial` (stopwatch bezel, 60 ticks, one lap = 1 kg; null change draws only the bezel), `PillSlider` (44dp track, gradient fill + white knob, start/end labels).
+- Home: provisional pill ("This week so far · provisional" / "Completed week"), hero number springs between weeks, then the two dials, then "At a glance" sliders: latest weight within its 28-day daily-average range, goal progress (first stored reading → goal; tap edits goal), consistency (days weighed of last 28). All values derive from stored readings and the user's goal only.
+- Pages crossfade (snap under reduced motion); hero gradient fades out off Home; content scrolls under the floating bar.
+- Dark theme: navy gradient hero, dark pastel cards, `values-night/styles.xml` window background. Cards set `contentColor` so text never falls back to black.
+- New copy lives in `res/values/strings.xml`; manifest label uses `@string/app_name`.
+- `scripts/capture_states.py`: emulator-only capture of demo + goal states in light and dark (screens 06–13), removes demo data afterwards. Clears GRAV data on emulator-5554.
+
+Still to do (UI):
+- Move remaining inline copy in `GravUi.kt`, `ScaleDialog.kt`, `MainActivity.kt` into strings.xml (the smoke test matches some literal texts—update both together).
+- Progress chart: axis labels, unit, tap-to-select a point with date/value; visible gaps for missing days.
+- History: LazyColumn, richer date headers, source chips; intentional loading/empty state.
+- Entry: bottom sheet with Material 3 date picker; scale states (scanning/receiving/stable/expired/permission) with one visual treatment—never imply capture that did not happen.
+- Settings grouping and profile sheet; verify 200% font scale and 320dp widths (dial row is two columns—consider stacking under ~360dp or large fonts); haptics on nav switch.
+
+## Main files
+
+- `app/src/main/java/com/grav/app/GravUi.kt`: screens and dialogs.
+- `GravTheme.kt` / `GravComponents.kt`: tokens, motion helpers, nav bar, dials, sliders.
+- `MainActivity.kt`: activity state, coroutine-backed database operations, preferences and file sharing.
+- `ReadingStore.kt`: SQLite schema, reads/writes and isolated demo transaction.
+- `Progress.kt`: daily/weekly aggregation and weight validation; Android-independent.
+- `XiaomiScaleParser.kt`: pure 13-byte kg packet decoder.
+- `ScaleBleScanner.kt`: Android scanner, errors and timeout.
+- `ScaleDialog.kt`: runtime permissions, live preview, binding and confirmation.
+- `app/src/test/...`: calculation and parser tests.
+- `scripts/smoke_ui.py`: emulator-only end-to-end UI smoke check.
+- `screenshots/`: actual emulator captures, not generated mockups.
+
+## Next tasks in order
+
+1. **Real hardware verification:** test on the user's Xiaomi Body Composition Scale 2 and Samsung/Android phone. Verify advertisements under neverForLocation, kg header, stabilization sequence, scan timing, repeated packets, load removal, Bluetooth changes and permission denial. Current implementation has parser unit tests and emulator UI verification, not real hardware verification. It accepts only header 0x02/kg; lbs/jin and 10-byte scales are intentionally rejected.
+2. **Biometric onboarding and BIA:** add height, birth year, biological sex and training-mode profile fields. Preserve raw impedance and measurement metadata in the database. Select and validate appropriately licensed formulas before implementing fat/muscle/water/bone/BMR estimates. Never relabel muscle mass as skeletal muscle without a matching model. Do not infer medical/hydration diagnoses from one reading.
+3. **Weekly reminders/notifications:** add local day/time configuration, notification permission handling, reboot/rescheduling support and OEM battery behavior testing. Weekly UI reports exist; scheduled notification delivery does not yet exist.
+4. **Health Connect:** optional consent, accurate supported record types, idempotent writes and visible write status. No integration currently exists.
+5. **Glance widgets:** 4×2 and 4×4 using the new pastel design, latest weight, weekly delta, chart and a button opening capture. No widgets currently exist.
+6. **Storage evolution:** current native SQLite store is deliberately small; the original brief preferred Room. Introduce Room with a migration preserving the existing `readings(id,timestamp,kg,source)` table, rather than destructive recreation, when extending the data model. Add ViewModel/state restoration for a more complex capture flow.
+7. **Finish product polish:** dark theme, kg/lb presentation, accessible large-font/small-display review, localization/string resources, a separate 7-day EMA trend, richer chart axes/period labels, live packet/confirmation haptics, deterministic on-device coaching, lazy history for large datasets, full profile onboarding, release signing and distribution setup. Current activity-level state reloads on recreation; failed-save dialogs require re-entry. Export is supported; import/restore is not.
+
+## Validation
+
+Build command: `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` — passed. Nine unit tests passed (five progress/validation, four parser). Lint: zero errors, twelve warnings, primarily dependency/target update suggestions, KTX style suggestions and newer manifest attributes. Debug APK installed and launched on an API 35 arm64 emulator. Emulator smoke test passed: fresh empty state, manual weigh-in, persistence after force-stop/restart, navigation, demo creation/removal preserving the manual reading, JSON file export with 36 records, confirmed deletion and scale-capture dialog open/cancel. Actual screenshots are in `screenshots/01`–`05` (smoke test) and `06`–`13` (capture_states.py: widgets, glance sliders, progress, history, settings, dark home/glance/progress). Last verified 2 December 2026: build/test/lint passed (9 tests, 0 lint errors, 12 warnings), smoke test passed on API 35 emulator. The home/progress screenshots use explicitly loaded sample readings. Runtime Bluetooth permission/capture on a physical phone, CSV export recipients, profile roundtrip and large-font layouts have not been verified end to end. Hardware correctness must not be inferred from successful emulator tests.
+
+## Protocol reference
+
+`XiaomiScaleParser.kt` follows the documented 0x181B kg frame layout (header byte 0, status flags byte 1, impedance bytes 9–10, weight bytes 11–12). The user's pasted brief described flags across bytes 0–1; the decoder uses the verified byte 1 layout.
+
+Reference: https://github.com/ipanalytics/Xiaomi-Scale-Unlocked-Reverse-Engineering/blob/main/docs/protocol.md
+
+No code or formula was copied from openScale; formula licensing must be reviewed before reuse.
+
+## Continue prompt
+
+“Continue GRAV in /Users/sasa/Grav. Read README.md and HANDOVER.md first. Preserve the newer blue-gradient/pastel design and daily-mean weekly kg comparisons. Build/test the current app before changing it. Prioritize real Xiaomi kg advertisement capture verification, then persist raw impedance/profile data and implement validated, licensed BIA formulas. Do not overwrite existing weights or replace them with sample data. Keep unsupported features explicitly unavailable until implemented.”
