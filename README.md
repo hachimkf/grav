@@ -30,7 +30,20 @@ Debug APK: `app/build/outputs/apk/debug/app-debug.apk`.
 - CSV and JSON file export through the Android share sheet.
 - Optional, explicitly labeled demo dataset; removing demo readings preserves manual/scale readings.
 - Passive Xiaomi 13-byte `0x181B` kg advertisement scan, permission handling, live preview, stable-reading confirmation and local scale binding. Sessions stop on cancellation, app backgrounding or timeout.
-- No Internet permission, cloud account, analytics or subscription. Backups/transfers disabled in manifest and extraction rules.
+- No cloud account, analytics or subscription. Backups/transfers disabled in manifest and extraction rules.
+- Internet is used **only** when you tap Settings → *Check for updates*: GRAV asks the public GitHub Releases API for the latest version, downloads the signed APK, checks it is a newer build of this same app, and hands it to the Android installer. Readings are never uploaded.
+
+## Install & update
+
+Download the latest APK from [Releases](https://github.com/hachimkf/grav/releases). Later versions install from inside the app (Settings → *Check for updates*). The first time, Android asks you to allow GRAV to install updates.
+
+## Publish a new version
+
+1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
+2. Commit and push.
+3. `scripts/release.sh "What changed"` — builds, tests, signs with the release key from `~/.gradle/gradle.properties`, tags and creates the GitHub release.
+
+Every release must be signed with the same key (`~/.android/grav-release.jks`); back it up — without it, installed copies can no longer be updated in place.
 
 ## Weekly calculation
 

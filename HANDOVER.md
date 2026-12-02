@@ -32,10 +32,23 @@ Still to do (UI):
 - Entry: bottom sheet with Material 3 date picker; scale states (scanning/receiving/stable/expired/permission) with one visual treatment—never imply capture that did not happen.
 - Settings grouping and profile sheet; verify 200% font scale and 320dp widths (dial row is two columns—consider stacking under ~360dp or large fonts); haptics on nav switch.
 
+## Dark redesign, icon, GitHub and in-app updates · 2 December 2026
+
+- Dark theme follows the user's dark reference: charcoal surfaces (#131417 / #1F2024), one vivid blue (#2F6BFF), blue radial glow behind the Home hero, glow gradient on the Weekly change card, rounded-rectangle nav + blue rounded-rect active pill in dark (circles in light).
+- Launcher icon: adaptive icon from the user's scale-dial artwork. `mipmap-*/grav_icon_fg.webp` (dial cut out with an elliptical mask, 58% height, soft shadow), `drawable/grav_icon_bg.xml` cobalt gradient, `drawable/grav_icon_mono.xml` themed-icon silhouette. 2 MB originals kept locally in `design/icon/` and `design/icons/` (git-ignored).
+- Repository: https://github.com/hachimkf/grav (public, branch `main`). Third-party reference images in `design/` are git-ignored.
+- Updates: `AppUpdater.kt` + `UpdateCard.kt` (Settings). Manual only; GitHub Releases API → first `.apk` asset → https-only allowed hosts with manual redirect checks → `getPackageArchiveInfo` must be same package and higher versionCode → FileProvider (`cache/updates`) → system installer. `INTERNET` and `REQUEST_INSTALL_PACKAGES` added for this only. `isNewerVersion` has unit tests.
+- Signing: release key `~/.android/grav-release.jks`, credentials in `~/.gradle/gradle.properties` (`GRAV_KEYSTORE*`). Never commit them. Losing the key breaks in-place updates. Debug builds use the machine debug key, so a debug install cannot update to a release APK (uninstall needed, which deletes readings).
+- Release: bump versionCode/versionName, push, run `scripts/release.sh "notes"`. v0.2.0 published (10.8 MB, unminified; enabling R8 would shrink it — test BLE/Compose after).
+- Verified on emulator: a temporary release-signed 0.1.0 found v0.2.0 on GitHub, showed notes, downloaded and verified it, and opened Android's "Install unknown apps" permission. **Not verified:** granting that permission and completing the system install (left for the user), and reading persistence across that update.
+- Emulator note: `fasto_test` simulated Wi-Fi has broken DNS; use `adb shell svc wifi disable && adb shell svc data enable` before testing network features.
+
 ## Main files
 
 - `app/src/main/java/com/grav/app/GravUi.kt`: screens and dialogs.
 - `GravTheme.kt` / `GravComponents.kt`: tokens, motion helpers, nav bar, dials, sliders.
+- `AppUpdater.kt` / `UpdateCard.kt`: GitHub Releases updater and its Settings card.
+- `scripts/release.sh`: signed build + GitHub release.
 - `MainActivity.kt`: activity state, coroutine-backed database operations, preferences and file sharing.
 - `ReadingStore.kt`: SQLite schema, reads/writes and isolated demo transaction.
 - `Progress.kt`: daily/weekly aggregation and weight validation; Android-independent.

@@ -44,7 +44,7 @@ fun UpdateCard() {
             state = try {
                 val latest = AppUpdater.latest()
                 if (latest != null && isNewerVersion(latest.version, BuildConfig.VERSION_NAME)) UpdateState.Available(latest) else UpdateState.UpToDate
-            } catch (_: Exception) { UpdateState.Failed(failedGeneric) }
+            } catch (e: Exception) { android.util.Log.w("GravUpdate", "Update check failed: $e", e); UpdateState.Failed(failedGeneric) }
         }
     }
     fun install(release: AppRelease, file: File) {
@@ -57,7 +57,7 @@ fun UpdateCard() {
             try {
                 val file = AppUpdater.download(context, release) { p -> state = UpdateState.Downloading(release, p) }
                 install(release, file)
-            } catch (e: Exception) { state = UpdateState.Failed(e.message ?: failedGeneric) }
+            } catch (e: Exception) { android.util.Log.w("GravUpdate", "Update download failed: $e", e); state = UpdateState.Failed(e.message ?: failedGeneric) }
         }
     }
 
