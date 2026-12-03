@@ -18,57 +18,54 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import kotlinx.coroutines.delay
 
-/** GRAV design tokens. Calm blue, with pastel sky / lilac / sage companions. */
+/**
+ * GRAV tokens: a pure black (dark) or pure white (light) canvas, quiet grey widget cards,
+ * and one bright accent per widget, in the spirit of watch complications.
+ */
 @Immutable
 data class GravColors(
     val dark: Boolean,
-    val paper: Color, val surface: Color, val ink: Color, val muted: Color,
-    val blue: Color, val onBlue: Color,
-    val sky: Color, val lilac: Color, val sage: Color,
-    val skyAccent: Color, val lilacAccent: Color, val sageAccent: Color,
-    val track: Color, val knob: Color,
-    val gradientTop: Color, val gradientMid: Color,
-    val navContainer: Color, val navIcon: Color,
+    val bg: Color, val card: Color, val cardHigh: Color,
+    val ink: Color, val muted: Color, val faint: Color, val track: Color,
+    val blue: Color, val green: Color, val lime: Color, val cyan: Color,
+    val yellow: Color, val orange: Color, val pink: Color, val purple: Color, val red: Color,
+)
+
+val DarkGrav = GravColors(
+    dark = true,
+    bg = Color(0xFF000000), card = Color(0xFF111113), cardHigh = Color(0xFF1C1C1F),
+    ink = Color(0xFFFFFFFF), muted = Color(0xFF8E8E93), faint = Color(0xFF2C2C2E), track = Color(0xFF242428),
+    blue = Color(0xFF3D8BFF), green = Color(0xFF30D158), lime = Color(0xFFD4F25A), cyan = Color(0xFF3FE0D0),
+    yellow = Color(0xFFFFD60A), orange = Color(0xFFFF9F0A), pink = Color(0xFFFF7A8A), purple = Color(0xFFA78BFA), red = Color(0xFFFF453A),
 )
 
 val LightGrav = GravColors(
     dark = false,
-    paper = Color(0xFFF4F7FB), surface = Color.White, ink = Color(0xFF1C2430), muted = Color(0xFF5A6876),
-    blue = Color(0xFF2F7FE6), onBlue = Color.White,
-    sky = Color(0xFFDCEBF7), lilac = Color(0xFFE8E2F6), sage = Color(0xFFE1ECDA),
-    skyAccent = Color(0xFF3D8AE8), lilacAccent = Color(0xFF8B79C9), sageAccent = Color(0xFF5F9A64),
-    track = Color(0xFFE7EDF4), knob = Color.White,
-    gradientTop = Color(0xFF3A8CEB), gradientMid = Color(0xFFA3CBF4),
-    navContainer = Color.White, navIcon = Color(0xFF6B7F95),
+    bg = Color(0xFFFFFFFF), card = Color(0xFFF3F3F6), cardHigh = Color(0xFFE9E9EE),
+    ink = Color(0xFF000000), muted = Color(0xFF6C6C72), faint = Color(0xFFE2E2E7), track = Color(0xFFE3E3E8),
+    blue = Color(0xFF0A6CFF), green = Color(0xFF1FA64A), lime = Color(0xFF7FA30A), cyan = Color(0xFF00A09B),
+    yellow = Color(0xFFD29A00), orange = Color(0xFFEF7600), pink = Color(0xFFE5486C), purple = Color(0xFF7C5CE6), red = Color(0xFFE0352B),
 )
 
-// Dark: near-black charcoal surfaces, one vivid blue, soft blue glow (user's dark reference).
-val DarkGrav = GravColors(
-    dark = true,
-    paper = Color(0xFF131417), surface = Color(0xFF1F2024), ink = Color(0xFFF3F4F6), muted = Color(0xFF8E9199),
-    blue = Color(0xFF2F6BFF), onBlue = Color.White,
-    sky = Color(0xFF1F2024), lilac = Color(0xFF1F2024), sage = Color(0xFF1F2024),
-    skyAccent = Color(0xFF2F6BFF), lilacAccent = Color(0xFF5B8CFF), sageAccent = Color(0xFF8DB0FF),
-    track = Color(0xFF2C2E33), knob = Color(0xFFF3F4F6),
-    gradientTop = Color(0xFF1A3F9E), gradientMid = Color(0xFF16213F),
-    navContainer = Color(0xFF1F2024), navIcon = Color(0xFF8E9199),
-)
+val LocalGrav = staticCompositionLocalOf { DarkGrav }
 
-val LocalGrav = staticCompositionLocalOf { LightGrav }
+/** Tabular figures so live and animated numbers never jitter. */
+val Tabular = TextStyle(fontFeatureSettings = "tnum")
 
 @Composable
 fun GravTheme(content: @Composable () -> Unit) {
     val c = if (isSystemInDarkTheme()) DarkGrav else LightGrav
     val scheme = if (c.dark) darkColorScheme(
-        primary = c.blue, onPrimary = c.onBlue, background = c.paper, onBackground = c.ink,
-        surface = c.surface, onSurface = c.ink, onSurfaceVariant = c.muted, surfaceContainerHigh = c.surface,
-        surfaceContainerHighest = c.track, outline = c.muted,
+        primary = c.blue, onPrimary = Color.White, background = c.bg, onBackground = c.ink,
+        surface = c.card, onSurface = c.ink, onSurfaceVariant = c.muted, surfaceContainerHigh = c.cardHigh,
+        surfaceContainerHighest = c.track, outline = c.muted, error = c.red, scrim = Color.Black,
     ) else lightColorScheme(
-        primary = c.blue, onPrimary = c.onBlue, background = c.paper, onBackground = c.ink,
-        surface = c.surface, onSurface = c.ink, onSurfaceVariant = c.muted, surfaceContainerHigh = c.surface,
-        surfaceContainerHighest = c.track, outline = c.muted,
+        primary = c.blue, onPrimary = Color.White, background = c.bg, onBackground = c.ink,
+        surface = c.card, onSurface = c.ink, onSurfaceVariant = c.muted, surfaceContainerHigh = Color.White,
+        surfaceContainerHighest = c.track, outline = c.muted, error = c.red, scrim = Color.Black,
     )
     CompositionLocalProvider(LocalGrav provides c) { MaterialTheme(colorScheme = scheme, content = content) }
 }

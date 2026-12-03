@@ -1,4 +1,4 @@
-# GRAV handover · 2 December 2026
+# GRAV handover · 3 December 2026
 
 ## User direction
 
@@ -43,10 +43,24 @@ Still to do (UI):
 - Verified on emulator: a temporary release-signed 0.1.0 found v0.2.0 on GitHub, showed notes, downloaded and verified it, and opened Android's "Install unknown apps" permission. **Not verified:** granting that permission and completing the system install (left for the user), and reading persistence across that update.
 - Emulator note: `fasto_test` simulated Wi-Fi has broken DNS; use `adb shell svc wifi disable && adb shell svc data enable` before testing network features.
 
+## Black/white widgets, liquid nav, live Scale tab · 3 December 2026 (v0.3.0)
+
+User asked for: Apple-Watch-style colourful widgets on pure black (pure white in light mode), no + button, the nav bar exactly like the Mintline football app with the same top/bottom blur, two back presses to exit, a live auto-updating scale in its own tab, and a calmer, less hectic layout.
+
+- Toolchain upgraded to Mintline's: Gradle 9.1.0, AGP 9.0.1 (built-in Kotlin, no `kotlin.android` plugin), compose plugin 2.3.20, compileSdk 37, BOM 2026.03.01, `io.github.kyant0:backdrop:1.0.6`.
+- `GravTheme.kt`: new `GravColors` (bg #000/#FFF, grey cards, one bright accent per widget: blue, green, lime, cyan, yellow, orange, pink, purple, red).
+- `GravWidgets.kt` (replaces `GravComponents.kt`): weekly change hero with 14-day path, weigh-in day capsules, goal zone gauge, latest-weight slider, trend area chart (tap/drag to inspect, gaps kept), weekly average bars (missing weeks dashed), rotating scale dial.
+- `GravNav.kt` + `liquid/`: Mintline's LiquidBottomTabs (glass lens + draggable droplet), icon-only with spoken labels. `liquid/EdgeBlur.kt` blurs content under the status bar and behind the bar (RenderEffect on API 31+, scrim fallback below). The highlight shader runs only on API 33+.
+- Five tabs: Home, Scale, Progress, History, Settings. The + FAB is gone; *Add weigh-in* lives on History and on the Scale tab (*Enter manually*).
+- `ScaleScreen.kt` (replaces `ScaleDialog.kt`): scan starts on entering the tab and stops on leaving/ON_STOP; restarts after the 45 s timeout while visible. **Behaviour change by user request:** a stable reading auto-saves (source "Xiaomi") with Undo instead of explicit confirmation. Duplicate guards: re-arm only after load removed or a > 0.3 kg change; same weight ±0.15 kg within 90 s is skipped.
+- Back: non-Home tab → Home; Home needs two presses within 2 s ("Press back again to exit").
+- Copy moved into `strings.xml` for the new widgets and scale tab.
+- Verified on fasto_test (API 35): build/test/lint pass (12 tests, 0 lint errors); `smoke_ui.py` passes (now also checks the Scale tab and double-back exit); `capture_states.py` → `screenshots/06`–`17` light and dark. The emulator has no BLE scale, so live capture/auto-save is **not** hardware-verified.
+
 ## Main files
 
 - `app/src/main/java/com/grav/app/GravUi.kt`: screens and dialogs.
-- `GravTheme.kt` / `GravComponents.kt`: tokens, motion helpers, nav bar, dials, sliders.
+- `GravTheme.kt` / `GravWidgets.kt` / `GravNav.kt` / `liquid/`: tokens, motion helpers, widgets, liquid nav and edge blur.
 - `AppUpdater.kt` / `UpdateCard.kt`: GitHub Releases updater and its Settings card.
 - `scripts/release.sh`: signed build + GitHub release.
 - `MainActivity.kt`: activity state, coroutine-backed database operations, preferences and file sharing.
@@ -54,14 +68,14 @@ Still to do (UI):
 - `Progress.kt`: daily/weekly aggregation and weight validation; Android-independent.
 - `XiaomiScaleParser.kt`: pure 13-byte kg packet decoder.
 - `ScaleBleScanner.kt`: Android scanner, errors and timeout.
-- `ScaleDialog.kt`: runtime permissions, live preview, binding and confirmation.
+- `ScaleScreen.kt`: live Scale tab — permissions, visible-only scanning, binding, auto-save with Undo and duplicate guards.
 - `app/src/test/...`: calculation and parser tests.
 - `scripts/smoke_ui.py`: emulator-only end-to-end UI smoke check.
 - `screenshots/`: actual emulator captures, not generated mockups.
 
 ## Next tasks in order
 
-1. **Real hardware verification:** test on the user's Xiaomi Body Composition Scale 2 and Samsung/Android phone. Verify advertisements under neverForLocation, kg header, stabilization sequence, scan timing, repeated packets, load removal, Bluetooth changes and permission denial. Current implementation has parser unit tests and emulator UI verification, not real hardware verification. It accepts only header 0x02/kg; lbs/jin and 10-byte scales are intentionally rejected.
+1. **Real hardware verification (now including auto-save/Undo on the Scale tab):** test on the user's Xiaomi Body Composition Scale 2 and Samsung/Android phone. Verify advertisements under neverForLocation, kg header, stabilization sequence, scan timing, repeated packets, load removal, Bluetooth changes and permission denial. Current implementation has parser unit tests and emulator UI verification, not real hardware verification. It accepts only header 0x02/kg; lbs/jin and 10-byte scales are intentionally rejected.
 2. **Biometric onboarding and BIA:** add height, birth year, biological sex and training-mode profile fields. Preserve raw impedance and measurement metadata in the database. Select and validate appropriately licensed formulas before implementing fat/muscle/water/bone/BMR estimates. Never relabel muscle mass as skeletal muscle without a matching model. Do not infer medical/hydration diagnoses from one reading.
 3. **Weekly reminders/notifications:** add local day/time configuration, notification permission handling, reboot/rescheduling support and OEM battery behavior testing. Weekly UI reports exist; scheduled notification delivery does not yet exist.
 4. **Health Connect:** optional consent, accurate supported record types, idempotent writes and visible write status. No integration currently exists.

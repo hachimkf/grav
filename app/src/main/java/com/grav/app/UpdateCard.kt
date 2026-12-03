@@ -61,10 +61,10 @@ fun UpdateCard() {
         }
     }
 
-    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp), color = c.surface, contentColor = c.ink) {
+    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(26.dp), color = c.card, contentColor = c.ink) {
         Column(Modifier.animateContentSize().padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(40.dp).background(c.sky, CircleShape), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(40.dp).background(c.blue.copy(alpha = .15f), CircleShape), contentAlignment = Alignment.Center) {
                     Icon(Icons.Outlined.SystemUpdate, null, tint = c.blue, modifier = Modifier.size(20.dp))
                 }
                 Spacer(Modifier.width(14.dp))

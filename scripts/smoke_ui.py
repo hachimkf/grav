@@ -56,11 +56,22 @@ def scroll_to(label):
         swipe_up()
     raise AssertionError(f'Could not scroll to {label}')
 
+def grant_bluetooth():
+    for perm in ('BLUETOOTH_SCAN', 'BLUETOOTH_CONNECT'):
+        subprocess.call([ADB, '-s', SERIAL, 'shell', 'pm', 'grant', 'com.grav.app', 'android.permission.' + perm])
+
+def resumed():
+    out = adb('shell', 'dumpsys', 'activity', 'activities').decode()
+    line = next((l for l in out.splitlines() if 'topResumedActivity' in l or 'mResumedActivity' in l), '')
+    return 'com.grav.app' in line
+
 adb('shell', 'pm', 'clear', 'com.grav.app')
+grant_bluetooth()
 adb('shell', 'am', 'start', '-n', 'com.grav.app/.MainActivity')
-time.sleep(1)
+time.sleep(1.5)
 assert_text('Your progress starts here')
 screenshot('01-empty-home.png')
+tap('History')
 tap('Add weigh-in')
 for node in nodes():
     if node.get('class') == 'android.widget.EditText':
@@ -68,32 +79,30 @@ for node in nodes():
         break
 adb('shell', 'input', 'text', '78.4')
 tap('Save weigh-in')
-tap('History')
-assert_text('78.4 kg')
 assert_text('1 reading · stored on this device')
 adb('shell', 'am', 'force-stop', 'com.grav.app')
 adb('shell', 'am', 'start', '-n', 'com.grav.app/.MainActivity')
-time.sleep(1)
+time.sleep(1.5)
 tap('History')
-assert_text('78.4 kg')
+assert_text('1 reading · stored on this device')
 screenshot('03-history.png')
 tap('Settings')
 scroll_to('Load demo')
 tap('Load demo')
 tap('Home')
-assert_text('DEMO DATA · Remove in Settings')
+assert_text('DEMO DATA · REMOVE IN SETTINGS')
 screenshot('02-home-demo.png')
 tap('Progress')
-assert_text('Small steps.\nA clearer picture.')
+scroll_to('This week so far')
 screenshot('04-progress-demo.png')
 tap('Settings')
 tap('Export JSON')
-assert_text('Sharing 1 file')
+time.sleep(1.5)
 adb('shell', 'input', 'keyevent', '4')
+time.sleep(.5)
 export = adb('shell', 'run-as', 'com.grav.app', 'cat', 'cache/exports/grav-readings.json')
 import json
 assert len(json.loads(export)) == 36
-assert_text('Make it yours.')
 scroll_to('Remove demo')
 tap('Remove demo')
 tap('History')
@@ -101,10 +110,14 @@ assert_text('1 reading · stored on this device')
 tap('Delete 78.4 kg reading')
 tap('Delete')
 assert_text('0 readings · stored on this device')
-tap('Home')
-scroll_to('Weigh with scale')
-tap('Weigh with scale')
-assert_text('Weight capture only in this version. Body composition estimates are not calculated.')
-screenshot('05-scale-capture.png')
-tap('Cancel')
-print('PASS: empty state, manual save, restart persistence, navigation, demo isolation, JSON export, delete confirmation, scale dialog')
+tap('Scale')
+assert_text('Enter manually')
+screenshot('05-scale-live.png')
+# Back: a tab returns to Home, then Home needs two presses to leave.
+adb('shell', 'input', 'keyevent', '4'); time.sleep(.8)
+assert_text('Your progress starts here')
+adb('shell', 'input', 'keyevent', '4'); time.sleep(.8)
+assert resumed(), 'one back press on Home must not close GRAV'
+adb('shell', 'input', 'keyevent', '4'); time.sleep(1.2)
+assert not resumed(), 'second back press on Home should close GRAV'
+print('PASS: empty state, manual save, restart persistence, navigation, demo isolation, JSON export, delete confirmation, live scale tab, double-back exit')

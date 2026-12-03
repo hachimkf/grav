@@ -13,13 +13,14 @@ import android.os.Looper
 import android.os.ParcelUuid
 
 /** Activity-visible scan only. No background service, network access, or GATT pairing. */
-class ScaleBleScanner(context: Context, private val onPacket: (String, ScalePacket) -> Unit, private val onStatus: (String) -> Unit) {
+class ScaleBleScanner(context: Context, private val onPacket: (String, ScalePacket) -> Unit, private val onStatus: (String) -> Unit,
+                      private val onTimeout: (() -> Unit)? = null) {
     private val manager = context.getSystemService(BluetoothManager::class.java)
     private val handler = Handler(Looper.getMainLooper())
     private var scanner: android.bluetooth.le.BluetoothLeScanner? = null
     private var running = false
     private val uuid = ParcelUuid.fromString("0000181b-0000-1000-8000-00805f9b34fb")
-    private val timeout = Runnable { stop(); onStatus("No finalized reading yet. Wake your scale and try again.") }
+    private val timeout = Runnable { stop(); onTimeout?.invoke() ?: onStatus("No finalized reading yet. Wake your scale and try again.") }
     private val callback = object : ScanCallback() {
         @SuppressLint("MissingPermission")
         override fun onScanResult(callbackType: Int, result: ScanResult) {
@@ -31,8 +32,10 @@ class ScaleBleScanner(context: Context, private val onPacket: (String, ScalePack
             handler.post { stop(); onStatus("Bluetooth scan failed ($errorCode). Try again.") }
         }
     }
+    val isRunning get() = running
     @SuppressLint("MissingPermission")
     fun start() {
+        if (running) return
         stop()
         try {
             val adapter = manager?.adapter

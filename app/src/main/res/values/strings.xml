@@ -2,39 +2,64 @@
     <string name="app_name">GRAV</string>
     <!-- Navigation (icon-only; spoken labels) -->
     <string name="nav_home">Home</string>
+    <string name="nav_scale">Scale</string>
     <string name="nav_progress">Progress</string>
     <string name="nav_history">History</string>
     <string name="nav_settings">Settings</string>
-    <string name="nav_add">Add weigh-in</string>
-    <!-- Hero -->
-    <string name="hero_so_far">This week so far · provisional</string>
-    <string name="hero_final">Completed week</string>
-    <!-- Widgets -->
-    <string name="widget_week_title">Weigh-in days</string>
-    <string name="widget_week_caption">of 7 days</string>
-    <string name="widget_week_desc">%1$d of 7 days with a weigh-in this week</string>
-    <string name="widget_change_title">Weekly change</string>
-    <string name="widget_change_down">kg down</string>
-    <string name="widget_change_up">kg up</string>
-    <string name="widget_change_flat">kg change</string>
-    <string name="widget_change_unknown">unknown</string>
-    <string name="widget_change_desc">%1$s. One full lap of the dial is one kilogram.</string>
-    <string name="widget_change_desc_unknown">Weekly change unknown. Add readings in two consecutive weeks.</string>
-    <string name="glance_title">At a glance</string>
-    <string name="slider_latest">Latest weight</string>
-    <string name="slider_low">low %1$s</string>
-    <string name="slider_high">high %1$s</string>
-    <string name="slider_latest_desc">Latest weight %1$s kilograms. 28-day range %2$s to %3$s kilograms.</string>
-    <string name="slider_goal">Goal progress</string>
-    <string name="slider_goal_set">Set a goal</string>
-    <string name="slider_goal_start">start %1$s</string>
-    <string name="slider_goal_end">goal %1$s</string>
-    <string name="slider_goal_desc">%1$d%% of the way from your first reading, %2$s kilograms, to your goal, %3$s kilograms. Double tap to edit your goal.</string>
-    <string name="slider_goal_desc_none">No goal set. Double tap to set a goal.</string>
-    <string name="slider_consistency">Consistency</string>
-    <string name="slider_consistency_value">%1$d of 28 days</string>
-    <string name="slider_consistency_desc">Weighed in on %1$d of the last 28 days</string>
-    <string name="no_data">—</string>
+    <string name="back_exit">Press back again to exit</string>
+    <!-- Home -->
+    <string name="home_title">Today</string>
+    <string name="home_hello">Hi, %1$s</string>
+    <string name="edit_profile">Edit profile and goal</string>
+    <string name="demo_badge">Demo data · remove in Settings</string>
+    <string name="week_this">This week</string>
+    <string name="week_last">Last week</string>
+    <string name="week_other">Earlier week</string>
+    <string name="week_prev">Previous week</string>
+    <string name="week_next">Next week</string>
+    <string name="so_far">So far</string>
+    <string name="prev_avg">Prev avg %1$s</string>
+    <string name="prev_none">Prev avg —</string>
+    <string name="this_avg">This avg %1$s</string>
+    <string name="this_none">This avg —</string>
+    <string name="widget_weighins">Weigh-ins</string>
+    <string name="widget_goal">Goal</string>
+    <string name="set_goal">Set a goal</string>
+    <string name="widget_latest">Latest</string>
+    <string name="range_28">28-day range</string>
+    <!-- Progress -->
+    <string name="progress_subtitle">Daily averages, Monday–Sunday weeks</string>
+    <string name="widget_trend">Trend</string>
+    <string name="days_logged">%1$d of %2$d days</string>
+    <string name="widget_weekly_avg">Weekly average</string>
+    <string name="week_by_week">Week by week</string>
+    <string name="progress_note">Weekly change = previous week\'s average − this week\'s average, using daily means. A dash means a week has no readings, so the change is unknown.</string>
+    <!-- History -->
+    <string name="add_weighin">Add weigh-in</string>
+    <string name="history_empty_label">No readings yet</string>
+    <string name="history_empty_body">Step on your scale from the Scale tab, or add a dated weigh-in by hand.</string>
+    <!-- Settings -->
+    <string name="demo_label">Demo data</string>
+    <string name="privacy_label">Privacy</string>
+    <!-- Scale (live) -->
+    <string name="scale_searching">Searching</string>
+    <string name="scale_receiving">Weighing</string>
+    <string name="scale_saved">Saved</string>
+    <string name="scale_permission">Permission needed</string>
+    <string name="scale_unavailable">Unavailable</string>
+    <string name="scale_hint_search">Step on your scale. GRAV listens while this tab is open.</string>
+    <string name="scale_hint_receiving">Hold still until the reading settles…</string>
+    <string name="scale_hint_saved">Saved automatically. Step off and on again for a new weigh-in.</string>
+    <string name="scale_hint_permission">GRAV needs Nearby devices permission to hear your scale.</string>
+    <string name="scale_device">Scale ··%1$s · %2$s</string>
+    <string name="scale_saved_device">saved</string>
+    <string name="scale_new_device">new</string>
+    <string name="scale_saved_label">Saved weigh-in</string>
+    <string name="undo">Undo</string>
+    <string name="scale_allow">Allow Bluetooth</string>
+    <string name="scale_retry">Try again</string>
+    <string name="enter_manually">Enter manually</string>
+    <string name="scale_footnote">Works with Xiaomi scales that broadcast weight in kg. Scanning stops when you leave this tab. Only weight is read; GRAV does not estimate body composition.</string>
     <!-- In-app updates (GitHub Releases, manual only) -->
     <string name="update_title">App updates</string>
     <string name="update_version">Version %1$s</string>
