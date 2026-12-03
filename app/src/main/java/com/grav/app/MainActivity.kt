@@ -1,11 +1,12 @@
 package com.grav.app
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.*
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -16,74 +17,92 @@ class MainActivity : ComponentActivity() {
     private var readings by mutableStateOf<List<Reading>>(emptyList())
     private var loading by mutableStateOf(true)
     private var error by mutableStateOf<String?>(null)
-    private var goal by mutableStateOf<Double?>(null)
-    private var name by mutableStateOf("")
+    private var profile by mutableStateOf(UserProfile())
     private var saving by mutableStateOf(false)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         store = ReadingStore(this)
         val preferences = getSharedPreferences("profile", MODE_PRIVATE)
-        goal = preferences.getString("goal", null)?.toDoubleOrNull()
-        name = preferences.getString("name", "").orEmpty()
+        profile = UserProfile(
+            name = preferences.getString("name", "").orEmpty(),
+            goalKg = preferences.getString("goal", null)?.toDoubleOrNull(),
+            heightCm = preferences.getString("height_cm", null)?.toDoubleOrNull(),
+            birthYear = preferences.getString("birth_year", null)?.toIntOrNull(),
+            sex = BiologicalSex.fromKey(preferences.getString("sex", null)),
+        )
         reload()
         setContent {
-            GravApp(readings, loading, saving, error, name, goal,
+            GravApp(
+                readings = readings,
+                loading = loading,
+                saving = saving,
+                error = error,
+                profile = profile,
                 onDismissError = { error = null },
-                onAdd = { kg, date, source -> mutate { store.add(Reading(timestamp = date, kg = kg, source = source)) } },
-                onDelete = { id -> mutate { store.delete(id) } },
-                onProfile = { newName, newGoal ->
+                onAdd = { kg, date, source, impedance, onInserted ->
+                    mutate(
+                        operation = { store.add(Reading(timestamp = date, kg = kg, source = source, impedance = impedance)) },
+                        onResult = { id -> onInserted?.invoke(id) }
+                    )
+                },
+                onAttachImpedance = { id, impedance ->
+                    mutate(operation = { store.updateImpedance(id, impedance) })
+                },
+                onDelete = { id -> mutate(operation = { store.delete(id) }) },
+                onProfile = { updated ->
                     lifecycleScope.launch {
-                        val success = withContext(Dispatchers.IO) { preferences.edit().putString("name", newName).putString("goal", newGoal?.toString()).commit() }
-                        if (success) { name = newName; goal = newGoal } else error = "Could not save your profile. Try again."
+                        val success = withContext(Dispatchers.IO) {
+                            preferences.edit()
+                                .putString("name", updated.name)
+                                .putString("goal", updated.goalKg?.toString())
+                                .putString("height_cm", updated.heightCm?.toString())
+                                .putString("birth_year", updated.birthYear?.toString())
+                                .putString("sex", updated.sex?.key)
+                                .commit()
+                        }
+                        if (success) profile = updated
+                        else error = "Could not save your profile. Try again."
                     }
                 },
-                onDemo = { mutate { store.addDemo() } },
-                onClearDemo = { mutate { store.deleteDemo() } },
-                onExport = { json -> export(json) })
+            )
         }
     }
-    private fun reload() { lifecycleScope.launch {
-        try { readings = withContext(Dispatchers.IO) { store.all() } }
-        catch (_: Exception) { error = "Could not read your saved weights. Close and reopen GRAV to retry." }
-        finally { loading = false }
-    } }
-    private fun mutate(operation: () -> Unit) {
+
+    private fun reload() {
+        lifecycleScope.launch {
+            try {
+                readings = withContext(Dispatchers.IO) { store.all() }
+            } catch (_: Exception) {
+                error = "Could not read your saved weights. Close and reopen GRAV to retry."
+            } finally {
+                loading = false
+            }
+        }
+    }
+
+    private fun <T> mutate(operation: () -> T, onResult: ((T) -> Unit)? = null) {
         if (saving) return
         saving = true
         lifecycleScope.launch {
-            try { readings = withContext(Dispatchers.IO) { operation(); store.all() } }
-            catch (_: Exception) { error = "Your change could not be saved. Please try again." }
-            finally { saving = false }
-        }
-    }
-    private fun export(json: Boolean) {
-        val snapshot = readings.toList()
-        lifecycleScope.launch {
             try {
-                val file = withContext(Dispatchers.IO) {
-                    val directory = java.io.File(cacheDir, "exports").apply { mkdirs() }
-                    java.io.File(directory, if (json) "grav-readings.json" else "grav-readings.csv").apply {
-                        val content = if (json) org.json.JSONArray().apply {
-                            snapshot.forEach { reading -> put(org.json.JSONObject().apply {
-                                put("date", java.time.Instant.ofEpochMilli(reading.timestamp).toString())
-                                put("weight_kg", reading.kg); put("source", reading.source)
-                            }) }
-                        }.toString(2) else "date,weight_kg,source\n" + snapshot.joinToString("\n") {
-                            "${java.time.Instant.ofEpochMilli(it.timestamp)},${it.kg},${it.source}"
-                        }
-                        writeText(content)
-                    }
+                val (res, all) = withContext(Dispatchers.IO) {
+                    val r = operation()
+                    r to store.all()
                 }
-                val uri = androidx.core.content.FileProvider.getUriForFile(this@MainActivity, "$packageName.exports", file)
-                startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
-                    type = if (json) "application/json" else "text/csv"
-                    putExtra(Intent.EXTRA_STREAM, uri)
-                    clipData = android.content.ClipData.newRawUri("GRAV readings", uri)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }, "Export readings"))
-            } catch (_: Exception) { error = "Could not export your readings. Please try again." }
+                readings = all
+                onResult?.invoke(res)
+            } catch (_: Exception) {
+                error = "Your change could not be saved. Please try again."
+            } finally {
+                saving = false
+            }
         }
     }
-    override fun onDestroy() { super.onDestroy(); store.close() }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        store.close()
+    }
 }

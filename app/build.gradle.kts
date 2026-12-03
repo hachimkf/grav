@@ -9,7 +9,7 @@ android {
     defaultConfig {
         applicationId = "com.grav.app"; minSdk = 26; targetSdk = 35
         // Bump both for every GitHub release; the in-app updater compares versionName with the release tag.
-        versionCode = 3; versionName = "0.3.0"
+        versionCode = 4; versionName = "0.4.0"
         buildConfigField("String", "UPDATE_REPO", "\"hachimkf/grav\"")
     }
     // Release key lives outside the repo (see scripts/release.sh). Updates install only when signed with the same key.

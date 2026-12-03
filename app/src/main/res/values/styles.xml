@@ -1,1 +1,9 @@
-<resources><style name="Theme.Grav" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:windowLightStatusBar">true</item><item name="android:colorAccent">#247BE4</item><item name="android:windowActionModeOverlay">true</item></style></resources>
+<resources>
+    <style name="Theme.Grav" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowBackground">#F3F6FC</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#1A63EB</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

@@ -10,47 +10,47 @@
     <!-- Home -->
     <string name="home_title">Today</string>
     <string name="home_hello">Hi, %1$s</string>
-    <string name="edit_profile">Edit profile and goal</string>
-    <string name="demo_badge">Demo data · remove in Settings</string>
+    <string name="edit_profile">Edit body profile</string>
     <string name="week_this">This week</string>
     <string name="week_last">Last week</string>
     <string name="week_other">Earlier week</string>
     <string name="week_prev">Previous week</string>
     <string name="week_next">Next week</string>
     <string name="so_far">So far</string>
-    <string name="prev_avg">Prev avg %1$s</string>
+    <string name="prev_avg">Prev avg %1$s kg</string>
     <string name="prev_none">Prev avg —</string>
-    <string name="this_avg">This avg %1$s</string>
+    <string name="this_avg">This avg %1$s kg</string>
     <string name="this_none">This avg —</string>
     <string name="widget_weighins">Weigh-ins</string>
     <string name="widget_goal">Goal</string>
-    <string name="set_goal">Set a goal</string>
-    <string name="widget_latest">Latest</string>
+    <string name="set_goal">Set goal</string>
+    <string name="widget_latest">Latest weight</string>
     <string name="range_28">28-day range</string>
     <!-- Progress -->
-    <string name="progress_subtitle">Daily averages, Monday–Sunday weeks</string>
-    <string name="widget_trend">Trend</string>
-    <string name="days_logged">%1$d of %2$d days</string>
+    <string name="progress_subtitle">Daily averages &amp; body composition trends</string>
+    <string name="days_logged">%1$d / %2$d days</string>
     <string name="widget_weekly_avg">Weekly average</string>
     <string name="week_by_week">Week by week</string>
-    <string name="progress_note">Weekly change = previous week\'s average − this week\'s average, using daily means. A dash means a week has no readings, so the change is unknown.</string>
+    <string name="progress_note">Weekly change = previous week\'s average − this week\'s average, using daily means. Body composition trends appear automatically when Xiaomi Scale 2 BIA impedance is recorded.</string>
     <!-- History -->
     <string name="add_weighin">Add weigh-in</string>
     <string name="history_empty_label">No readings yet</string>
-    <string name="history_empty_body">Step on your scale from the Scale tab, or add a dated weigh-in by hand.</string>
+    <string name="history_empty_body">Step barefoot on your Xiaomi Scale 2 from the Scale tab, or add a dated weigh-in manually.</string>
     <!-- Settings -->
-    <string name="demo_label">Demo data</string>
-    <string name="privacy_label">Privacy</string>
+    <string name="privacy_label">On-device privacy</string>
     <!-- Scale (live) -->
     <string name="scale_searching">Searching</string>
     <string name="scale_receiving">Weighing</string>
+    <string name="scale_measuring_bia">Reading BIA</string>
     <string name="scale_saved">Saved</string>
     <string name="scale_permission">Permission needed</string>
     <string name="scale_unavailable">Unavailable</string>
-    <string name="scale_hint_search">Step on your scale. GRAV listens while this tab is open.</string>
-    <string name="scale_hint_receiving">Hold still until the reading settles…</string>
-    <string name="scale_hint_saved">Saved automatically. Step off and on again for a new weigh-in.</string>
-    <string name="scale_hint_permission">GRAV needs Nearby devices permission to hear your scale.</string>
+    <string name="scale_hint_search">Step barefoot on your Xiaomi Scale 2. GRAV listens while this tab is open.</string>
+    <string name="scale_hint_receiving">Hold still until your weight stabilizes…</string>
+    <string name="scale_hint_bia">Weight locked. Stay barefoot on the 4 metal pads for body composition…</string>
+    <string name="scale_hint_saved">Weight saved. Step off and on barefoot next time for body composition.</string>
+    <string name="scale_hint_saved_bia">Weight &amp; BIA impedance saved! All body composition metrics updated.</string>
+    <string name="scale_hint_permission">GRAV needs Nearby devices permission to hear your Xiaomi Scale 2.</string>
     <string name="scale_device">Scale ··%1$s · %2$s</string>
     <string name="scale_saved_device">saved</string>
     <string name="scale_new_device">new</string>
@@ -59,11 +59,11 @@
     <string name="scale_allow">Allow Bluetooth</string>
     <string name="scale_retry">Try again</string>
     <string name="enter_manually">Enter manually</string>
-    <string name="scale_footnote">Works with Xiaomi scales that broadcast weight in kg. Scanning stops when you leave this tab. Only weight is read; GRAV does not estimate body composition.</string>
+    <string name="scale_footnote">Stand barefoot with clean feet touching all four stainless-steel ITO electrodes on your Xiaomi Scale 2. Scanning runs only while this tab is open and captures both weight and 50 kHz BIA impedance.</string>
     <!-- In-app updates (GitHub Releases, manual only) -->
     <string name="update_title">App updates</string>
     <string name="update_version">Version %1$s</string>
-    <string name="update_privacy">GRAV contacts GitHub only when you tap below. Your readings never leave this device.</string>
+    <string name="update_privacy">GRAV contacts GitHub only when you tap below. Your health readings never leave this device.</string>
     <string name="update_check">Check for updates</string>
     <string name="update_checking">Checking GitHub…</string>
     <string name="update_latest">You have the latest version.</string>
