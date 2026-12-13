@@ -239,37 +239,41 @@ fun ScaleScreen(
             StatusPill(pillText, pillTone.accent, pillTone.container, pulsing)
         }
 
-        Widget(containerColor = c.card, contentColor = c.ink, cornerRadius = 32.dp) {
-            ScaleDial(shownKg, rest, accent = pillTone.accent)
-            Column(
-                Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                ValueText(shownKg?.let { kg2(it) } ?: "—", "KG", size = 54.sp, color = c.ink)
-                if (phase == Phase.MeasuringBia) {
-                    Spacer(Modifier.height(10.dp))
-                    WavyLinearProgress(
-                        progress = 0.72f,
-                        color = c.muscle.accent,
-                        trackColor = c.muscle.container,
-                        modifier = Modifier.padding(horizontal = 24.dp),
-                    )
-                }
-                Spacer(Modifier.height(6.dp))
-                Text(hint, color = c.muted, fontSize = 14.sp, textAlign = TextAlign.Center)
-                address?.let {
-                    Spacer(Modifier.height(6.dp))
-                    StatusPill(
-                        text = stringResource(
-                            R.string.scale_device,
-                            it.takeLast(5),
-                            stringResource(if (boundAddress == it) R.string.scale_saved_device else R.string.scale_new_device),
-                        ),
-                        color = c.muted,
-                        containerColor = c.cardTonal,
-                        showDot = false,
-                    )
-                }
+        // The scale itself, showing the live reading on its hidden display like the real one.
+        val display = when {
+            phase == Phase.MeasuringBia -> ScaleDisplay.Measuring
+            shownKg != null -> ScaleDisplay.Live
+            phase == Phase.Saved && savedKg != null -> ScaleDisplay.Locked
+            else -> ScaleDisplay.Off
+        }
+        Box(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+            RealScale(
+                kg = shownKg ?: savedKg?.takeIf { phase == Phase.Saved },
+                display = display,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 10.dp),
+            )
+        }
+        if (phase == Phase.MeasuringBia) {
+            WavyLinearProgress(
+                progress = 0.72f,
+                color = c.muscle.accent,
+                trackColor = c.muscle.container,
+                modifier = Modifier.padding(horizontal = 48.dp),
+            )
+        }
+        Text(hint, color = c.muted, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        address?.let {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                StatusPill(
+                    text = stringResource(
+                        R.string.scale_device,
+                        it.takeLast(5),
+                        stringResource(if (boundAddress == it) R.string.scale_saved_device else R.string.scale_new_device),
+                    ),
+                    color = c.muted,
+                    containerColor = c.cardTonal,
+                    showDot = false,
+                )
             }
         }
 
@@ -343,25 +347,18 @@ fun ScaleScreen(
             Text(stringResource(R.string.enter_manually), fontWeight = FontWeight.Bold)
         }
 
+        // Picture tip: bare feet stepping onto the pads, with a short line of small text under it.
         Widget(containerColor = c.cardTonal, contentColor = c.ink, cornerRadius = 24.dp, padding = 16.dp) {
-            Row(verticalAlignment = Alignment.Top) {
-                Box(
-                    Modifier.size(38.dp).clip(cloverShape()).background(c.primary.container),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Rounded.Sensors, null, tint = c.primary.accent, modifier = Modifier.size(20.dp))
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("Barefoot BIA sensor tip", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = c.ink)
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        stringResource(R.string.scale_footnote),
-                        color = c.muted,
-                        fontSize = 12.sp,
-                        lineHeight = 18.sp,
-                    )
-                }
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                BarefootTip(Modifier.size(132.dp))
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    stringResource(R.string.scale_footnote),
+                    color = c.muted,
+                    fontSize = 11.sp,
+                    lineHeight = 15.sp,
+                    textAlign = TextAlign.Center,
+                )
             }
         }
     }

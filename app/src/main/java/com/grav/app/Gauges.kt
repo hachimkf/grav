@@ -2,8 +2,20 @@ package com.grav.app
 
 import android.graphics.Paint
 import android.graphics.Typeface
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.Animatable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.composed
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import kotlinx.coroutines.delay
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
@@ -42,8 +54,17 @@ import kotlin.math.sin
 /** Big bold numeral used inside gauges and tiles (tabular so values don't jitter). */
 @Composable
 fun GaugeNumber(text: String, modifier: Modifier = Modifier, size: TextUnit = 40.sp, color: Color = LocalGrav.current.ink) {
+    // Plain numbers count up on each entrance; times (mm:ss) and placeholders are shown as they are.
+    val m = remember(text) { if (':' in text) null else Regex("^([−+-]?)(\\d+(?:\\.(\\d+))?)(.*)$").find(text) }
+    val f = rememberEntrance(delayMs = 160, stiffness = 50f, damping = 1f)
+    val shown = if (m == null || f >= 0.999f) text else {
+        val (sign, num, dec, rest) = m.destructured
+        val decimals = dec.length
+        val v = num.toDouble() * f
+        sign + (if (decimals == 0) v.toLong().toString() else String.format(java.util.Locale.US, "%.${decimals}f", v)) + rest
+    }
     Text(
-        text,
+        shown,
         modifier = modifier,
         color = color,
         maxLines = 1,
@@ -57,15 +78,71 @@ fun GaugeNumber(text: String, modifier: Modifier = Modifier, size: TextUnit = 40
     )
 }
 
+/**
+ * Increments every time the app comes to the foreground. Widgets, gauges and numbers replay their entrance
+ * when it changes (and on first composition), then follow later value changes smoothly.
+ */
+val LocalEntrance = compositionLocalOf { 0 }
+
+/** 0→1 entrance progress that restarts whenever [LocalEntrance] changes; 1 immediately under reduced motion. */
+@Composable
+fun rememberEntrance(delayMs: Long = 0, stiffness: Float = 140f, damping: Float = 0.8f): Float {
+    val reduced = rememberReducedMotion()
+    val gen = LocalEntrance.current
+    val a = remember { Animatable(if (reduced) 1f else 0f) }
+    LaunchedEffect(gen, reduced) {
+        if (reduced) { a.snapTo(1f); return@LaunchedEffect }
+        a.snapTo(0f)
+        delay(delayMs)
+        a.animateTo(1f, spring(dampingRatio = damping, stiffness = stiffness))
+    }
+    return a.value
+}
+
+/** Gauge value: sweeps up from 0 on each entrance, then springs to new targets. */
 @Composable
 private fun animatedProgress(target: Float): Float {
     val reduced = rememberReducedMotion()
-    val v by animateFloatAsState(
-        target.coerceIn(0f, 1f),
-        if (reduced) snap() else spring(dampingRatio = 0.82f, stiffness = 120f),
-        label = "gauge",
-    )
-    return v
+    val gen = LocalEntrance.current
+    val goal = target.coerceIn(0f, 1f)
+    val a = remember { Animatable(if (reduced) goal else 0f) }
+    var lastGen by remember { mutableIntStateOf(Int.MIN_VALUE) }
+    LaunchedEffect(gen, goal, reduced) {
+        if (reduced) { a.snapTo(goal); lastGen = gen; return@LaunchedEffect }
+        if (gen != lastGen) { lastGen = gen; a.snapTo(0f); delay(160) }
+        a.animateTo(goal, spring(dampingRatio = 0.86f, stiffness = 60f))
+    }
+    return a.value
+}
+
+/**
+ * Card entrance: rises 28dp, fades and scales in. Delay follows the card's position on screen so cards
+ * settle top to bottom.
+ */
+fun Modifier.entranceMotion(): Modifier = composed {
+    val reduced = rememberReducedMotion()
+    val gen = LocalEntrance.current
+    val density = LocalDensity.current
+    val screenH = with(density) { LocalConfiguration.current.screenHeightDp.dp.toPx() }
+    val a = remember { Animatable(if (reduced) 1f else 0f) }
+    var y by remember { mutableFloatStateOf(Float.NaN) }
+    LaunchedEffect(gen, reduced, y.isNaN()) {
+        if (reduced) { a.snapTo(1f); return@LaunchedEffect }
+        if (y.isNaN()) return@LaunchedEffect
+        a.snapTo(0f)
+        delay((y.coerceIn(0f, screenH) / screenH * 320f).toLong())
+        a.animateTo(1f, spring(dampingRatio = 0.74f, stiffness = 190f))
+    }
+    val rise = with(density) { 28.dp.toPx() }
+    this
+        .onGloballyPositioned { if (y.isNaN()) y = it.positionInWindow().y }
+        .graphicsLayer {
+            val v = a.value
+            alpha = v.coerceIn(0f, 1f)
+            translationY = (1f - v) * rise
+            val s = 0.94f + 0.06f * v
+            scaleX = s; scaleY = s
+        }
 }
 
 /** Draws one gradient arc of [sweep] degrees from [start]. Colours run along the arc, not across it. */
@@ -148,14 +225,18 @@ fun SegmentRing(
 ) {
     val c = LocalGrav.current
     val n = segments.size.coerceAtLeast(1)
+    val reveal = rememberEntrance(delayMs = 80, stiffness = 70f, damping = 1f)
     Canvas(modifier) {
         val s = stroke.toPx()
         val each = 360f / n
         val inset = s / 2
         val arcSize = Size(size.width - s, size.height - s)
         segments.forEachIndexed { i, cols ->
+            // Segments draw in one after another as the ring is revealed.
+            val local = (reveal * n - i).coerceIn(0f, 1f)
+            if (local <= 0f) return@forEachIndexed
             val start = startAngle + i * each + gapDegrees / 2
-            val sweep = each - gapDegrees
+            val sweep = (each - gapDegrees) * local
             if (cols == null) {
                 drawArc(c.track, start, sweep, false, Offset(inset, inset), arcSize, style = Stroke(s, cap = StrokeCap.Butt))
             } else gradientArc(cols, start, sweep, s, StrokeCap.Butt)

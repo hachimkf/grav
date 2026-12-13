@@ -119,7 +119,7 @@ fun Widget(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().entranceMotion(),
         shape = RoundedCornerShape(cornerRadius),
         color = containerColor,
         contentColor = contentColor,
@@ -1225,70 +1225,3 @@ fun WeeklyBarsWidget(weeks: List<WeeklyProgress>) {
 
 // ---------- Scale: Expressive Analog Tape Dial ----------
 
-@Composable
-fun ScaleDial(kg: Double?, rest: Double, accent: Color = LocalGrav.current.primary.accent, modifier: Modifier = Modifier) {
-    val c = LocalGrav.current
-    val reduced = rememberReducedMotion()
-    val anim = remember { Animatable(rest.toFloat()) }
-    LaunchedEffect(kg, rest) {
-        val target = (kg ?: rest).toFloat()
-        if (reduced) anim.snapTo(target)
-        else anim.animateTo(target, androidx.compose.animation.core.spring(dampingRatio = 0.56f, stiffness = 100f))
-    }
-    val measurer = rememberTextMeasurer()
-    val active = kg != null
-    val alphaFace by animateFloatAsState(if (active) 1f else 0.44f, label = "dialAlpha")
-
-    Canvas(modifier.fillMaxWidth().height(190.dp).clearAndSetSemantics { }) {
-        val v = anim.value.toDouble()
-        val radius = size.width * 0.78f
-        val ctr = Offset(size.width / 2f, radius + 26.dp.toPx())
-        val degPerKg = 3.2
-        val tickCol = c.ink.copy(alpha = alphaFace)
-        var k = floor(v - 24)
-        while (k <= v + 24) {
-            val deg = (k - v) * degPerKg
-            if (abs(deg) <= 64) {
-                val major = abs(k % 5) < 1e-6
-                val half = abs(k % 1) < 1e-6
-                val len = when {
-                    major -> 26.dp.toPx()
-                    half -> 15.dp.toPx()
-                    else -> 9.dp.toPx()
-                }
-                val a = Math.toRadians(deg - 90)
-                val o = Offset(ctr.x + (radius * cos(a)).toFloat(), ctr.y + (radius * sin(a)).toFloat())
-                val i2 = Offset(ctr.x + ((radius - len) * cos(a)).toFloat(), ctr.y + ((radius - len) * sin(a)).toFloat())
-                val fade = (1f - (abs(deg) / 64f).toFloat()).coerceIn(0f, 1f)
-                drawLine(
-                    tickCol.copy(alpha = tickCol.alpha * (0.25f + 0.75f * fade)),
-                    o,
-                    i2,
-                    (if (major) 2.6 else 1.4).dp.toPx(),
-                    StrokeCap.Round,
-                )
-                if (major) {
-                    val t = measurer.measure(
-                        k.toInt().toString(),
-                        TextStyle(
-                            color = tickCol.copy(alpha = tickCol.alpha * (0.3f + 0.7f * fade)),
-                            fontSize = 21.sp,
-                            fontWeight = FontWeight.Bold,
-                        ),
-                    )
-                    val lr = radius - 46.dp.toPx()
-                    val lp = Offset(ctr.x + (lr * cos(a)).toFloat(), ctr.y + (lr * sin(a)).toFloat())
-                    rotate(deg.toFloat(), lp) {
-                        drawText(t, topLeft = Offset(lp.x - t.size.width / 2f, lp.y - t.size.height / 2f))
-                    }
-                }
-            }
-            k += 0.5
-        }
-        // Fixed expressive indicator needle
-        val top = Offset(ctr.x, ctr.y - radius - 6.dp.toPx())
-        drawLine(accent, top, Offset(ctr.x, size.height), 3.4.dp.toPx(), StrokeCap.Round)
-        drawCircle(accent, 6.dp.toPx(), top)
-        drawCircle(c.card, 2.5.dp.toPx(), top)
-    }
-}

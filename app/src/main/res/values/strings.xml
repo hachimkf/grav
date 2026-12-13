@@ -4,7 +4,7 @@
     <string name="nav_home">Home</string>
     <string name="nav_scale">Scale</string>
     <string name="nav_progress">Progress</string>
-    <string name="nav_daily">Daily</string>
+    <string name="nav_daily">Workouts</string>
     <string name="nav_history">History</string>
     <string name="nav_settings">Settings</string>
     <string name="back_exit">Press back again to exit</string>
@@ -60,7 +60,7 @@
     <string name="scale_allow">Allow Bluetooth</string>
     <string name="scale_retry">Try again</string>
     <string name="enter_manually">Enter manually</string>
-    <string name="scale_footnote">Stand barefoot with clean feet touching all four stainless-steel ITO electrodes on your Xiaomi Scale 2. Scanning runs only while this tab is open and captures both weight and 50 kHz BIA impedance.</string>
+    <string name="scale_footnote">Take off socks and shoes. Put each foot on two metal circles and stand still until the number stops blinking.</string>
     <!-- In-app updates (GitHub Releases, manual only) -->
     <string name="update_title">App updates</string>
     <string name="update_version">Version %1$s</string>

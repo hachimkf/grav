@@ -30,18 +30,14 @@ Debug APK: `app/build/outputs/apk/debug/app-debug.apk`.
 - CSV and JSON file export through the Android share sheet.
 - Optional, explicitly labeled demo dataset; removing demo readings preserves manual/scale readings.
 - Live **Scale** tab: opening it starts a passive Xiaomi 13-byte `0x181B` kg scan (permission asked automatically); the dial follows the scale live. A stable reading is saved automatically once, with Undo. A new save needs you to step off, or a clearly different weight (> 0.3 kg); the same weight within 90 s is never saved twice. Scanning stops when you leave the tab or background the app, and restarts after its 45 s timeout while the tab is open. The first scale used is remembered.
-- **Daily** tab (4th nav item) with two windows, Move and Dinner. GRAV remembers the selected window and each window's scroll position.
-  - **Move:** a one-time setup asks for experience, equipment, preferred days and low-impact; you can edit these later. It builds a repeatable Monday–Sunday plan from curated templates, with recovery days. Today's plan is stored and stays the same across launches. It changes only when you pick Home/Walk/Jog or 10/20/30 min, or tap *Make today lighter* or *Swap session*.
-  - The session player shows a tinted frame animation, steps, cues, a timer or rep count, and pause, skip and next. The animation pauses when the app is in the background or the system's reduced-motion setting is on.
-  - Walk/jog sessions are timed blocks with an interval timeline. They use no GPS.
-  - Completed and partial sessions are saved locally in `daily.db`. Skipped blocks never count as completed. Missed days never change difficulty. Weight and body composition are never used to plan exercise.
-  - Moves with no media show their written steps instead.
-- **Dinner:** calorie filter at the top, plus a time filter.
-  - Under 400 means < 400 kcal per serving. 400–600 means 400–600 kcal, both ends included. 600–800 means over 600, up to 800. Any also includes recipes with no listed calories; a missing value is never treated as 0.
-  - Shows Tonight's pick, Quickest and Something different. These stay the same for the local day and avoid repeats from the last 7 days when enough recipes match.
-  - Diet and avoided-ingredient exclusions are never relaxed. When nothing matches, GRAV offers wider calorie or time filters.
-  - Supports favourites, preferred ingredients and swapping a single suggestion.
-  - Recipe details scale ingredient amounts with the serving count and show estimated nutrition. They link to the original recipe for the method; GRAV does not invent cooking steps. There is no "calories remaining".
+- **Workouts** tab (4th nav item).
+  - The top of the tab is a full-width motion photo; its lower half blurs and fades into the page.
+  - Over the photo: today's session, a play button, and quick chips for length, mode and blocks.
+  - Below: a 7-day strip, Home/Walk/Jog and 10/20/30-minute choices, *Make today lighter* and *Swap session*, exercise tiles (tap one for steps and a demonstration) or an interval timeline for walks and jogs, and two weekly rings.
+  - Setup is asked once (experience, equipment, preferred days, low impact) and can be edited from the tune button.
+  - Plans repeat weekly with recovery days. Today's plan stays the same across launches.
+  - Completed and partial sessions are saved in `daily.db`. Skipped blocks never count as completed, missed days never change difficulty, and weight or body composition are never used to plan exercise.
+- Widgets, gauges and numbers replay a short entrance (rise, sweep, count-up) each time the app comes to the foreground; reduced-motion turns this off.
 - Back button: from any tab it returns to Home; on Home, press twice within 2 s to close.
 - No cloud account, analytics or subscription. Backups/transfers disabled in manifest and extraction rules.
 - Internet is used **only** when you tap Settings → *Check for updates*: GRAV asks the public GitHub Releases API for the latest version, downloads the signed APK, checks it is a newer build of this same app, and hands it to the Android installer. Readings are never uploaded.
@@ -72,11 +68,10 @@ See `HANDOVER.md` for implementation limits and the next tasks. This is a workin
 
 `app/src/main/java/com/grav/app/liquid/` adapts Kyant's liquid bottom tabs (Apache License 2.0, via `io.github.kyant0:backdrop`) and the edge-blur helper from the Mintline app.
 
-### Daily content (`app/src/main/assets/daily/`, built by `scripts/daily/`)
+### Workout content (`app/src/main/assets/daily/`, built by `scripts/daily/curate_moves.py`)
 
 - **Exercise illustrations:** Flow exercise dataset, github.com/ozansozuozgit/flow-exercise-dataset, CC0-1.0. Its NOTICE says the frames are AI-assisted. GRAV reviewed each one and kept 21 moves; they are recoloured to tintable masks. Each move's `mediaCredit` names its source id.
 - **Exercise instructions:** Flow / Hasan Emir Yıldırım exercises-dataset (MIT), plus form cues from free-exercise-db-with-videos (MIT, © 2026 Arham Wani). GRAV rewrote some steps where the source text didn't match the frame. Each move's `textCredit` says which applies.
   - Their videos are not used, because their provenance is unclear.
-- **Recipes:** Forkue recipe cards, forkue.com/developers/recipe-dataset, CC BY 4.0. The bundle is a curated dinner subset of 201 recipes. Each keeps its `url` and `attribution`.
-  - Only images whose own licence is CC BY 4.0 ("AI-generated image by Forkue") are bundled, with their credit. Wikimedia images are excluded.
-  - Rebuild with `python3 -I scripts/daily/curate_dinners.py <cards.json> app/src/main/assets/daily`. Recipes whose image couldn't be fetched are shipped without one.
+
+- **Workouts header photo** (`res/drawable-nodpi/workout_hero.webp`): generated for GRAV with Codex image generation, 13 December 2026.

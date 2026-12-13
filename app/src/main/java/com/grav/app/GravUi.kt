@@ -94,6 +94,8 @@ fun GravApp(
         var weekOffset by rememberSaveable { mutableIntStateOf(0) }
         var today by remember { mutableStateOf(LocalDate.now()) }
         var reminder by remember { mutableStateOf(WeighInReminder.load(context)) }
+        // Bumped each time the app comes to the foreground: widgets and gauges replay their entrance.
+        var entrance by remember { mutableIntStateOf(0) }
 
         // The reminder notification asks to open the Scale tab.
         LaunchedEffect(openScaleRequest) {
@@ -103,6 +105,7 @@ fun GravApp(
         val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
         DisposableEffect(lifecycle) {
             val observer = androidx.lifecycle.LifecycleEventObserver { _, e ->
+                if (e == androidx.lifecycle.Lifecycle.Event.ON_START) entrance++
                 if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) today = LocalDate.now()
             }
             lifecycle.addObserver(observer)
@@ -135,7 +138,7 @@ fun GravApp(
         // null = Settings (opened from Home's gear), otherwise the selected tab.
         val screen: GravTab? = if (settingsOpen) null else tab
 
-        CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
+        CompositionLocalProvider(LocalGlassBackdrop provides backdrop, LocalEntrance provides entrance) {
             Box(Modifier.fillMaxSize().background(c.bg)) {
                 Box(
                     Modifier

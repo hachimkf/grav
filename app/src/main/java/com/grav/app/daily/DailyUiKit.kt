@@ -50,32 +50,6 @@ internal fun Chip(text: String, selected: Boolean, onClick: () -> Unit, modifier
     }
 }
 
-/** Two-option segmented switch (Move | Dinner). */
-@Composable
-internal fun Segmented(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    val c = LocalGrav.current
-    Row(
-        modifier
-            .fillMaxWidth()
-            .background(c.card, CircleShape)
-            .padding(4.dp),
-    ) {
-        options.forEachIndexed { i, label ->
-            val on = i == selected
-            Surface(
-                onClick = { onSelect(i) },
-                shape = CircleShape,
-                color = if (on) c.ink else c.card,
-                contentColor = if (on) c.bg else c.ink,
-                modifier = Modifier.weight(1f),
-            ) {
-                Text(label, Modifier.padding(vertical = 10.dp), fontSize = 14.sp, fontWeight = FontWeight.Medium,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-        }
-    }
-}
-
 @Composable
 internal fun rememberAssetBitmap(path: String?): ImageBitmap? {
     val context = LocalContext.current

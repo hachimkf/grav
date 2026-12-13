@@ -13,7 +13,6 @@ import java.time.LocalDate
 /** Bundled, offline content (assets/daily). Loaded once per process. */
 object DailyContent {
     @Volatile private var moves: List<Exercise>? = null
-    @Volatile private var dinners: List<Recipe>? = null
 
     private fun JSONArray.strings() = (0 until length()).map { getString(it) }
     private fun JSONObject.intOrNull(k: String) = if (isNull(k) || !has(k)) null else getInt(k)
@@ -36,26 +35,6 @@ object DailyContent {
                 frameMs = o.getInt("frameMs"), mediaCredit = o.strOrNull("mediaCredit"),
             )
         }.also { moves = it }
-    }
-
-    fun dinners(context: Context): List<Recipe> = dinners ?: run {
-        val root = JSONObject(context.assets.open("daily/dinners.json").bufferedReader().readText())
-        val arr = root.getJSONArray("recipes")
-        (0 until arr.length()).map { i ->
-            val o = arr.getJSONObject(i)
-            val img = if (o.isNull("image")) null else o.getJSONObject("image")
-            Recipe(
-                id = o.getString("id"), name = o.getString("name"), url = o.getString("url"),
-                description = o.optString("description"), cuisine = o.optString("cuisine"),
-                prepMinutes = o.intOrNull("prep"), cookMinutes = o.intOrNull("cook"),
-                totalMinutes = o.getInt("total"), servings = o.getInt("servings"),
-                diet = o.getJSONArray("diet").strings().toSet(), ingredients = o.getJSONArray("ingredients").strings(),
-                calories = o.intOrNull("calories"), protein = o.doubleOrNull("protein"),
-                carbs = o.doubleOrNull("carbs"), fat = o.doubleOrNull("fat"),
-                attribution = o.getString("attribution"),
-                imageFile = img?.getString("file"), imageCredit = img?.strOrNull("credit"), imageCreditUrl = img?.strOrNull("creditUrl"),
-            )
-        }.also { dinners = it }
     }
 }
 
@@ -99,13 +78,9 @@ class MoveLog(context: Context) : SQLiteOpenHelper(context, "daily.db", null, 1)
     }
 }
 
-/** Preferences, today's stable plan / picks, and the in-progress player state (SharedPreferences). */
+/** Preferences, today's stable plan and the in-progress player state (SharedPreferences). */
 class DailyPrefs(context: Context) {
     private val p = context.getSharedPreferences("daily", Context.MODE_PRIVATE)
-
-    var window: Int
-        get() = p.getInt("window", 0)
-        set(v) = p.edit { putInt("window", v) }
 
     // ---- Move ----
     val hasMovePrefs: Boolean get() = p.contains("move_experience")
@@ -170,75 +145,6 @@ class DailyPrefs(context: Context) {
             put("date", r.date.toString()); put("block", r.block); put("left", r.secondsLeft ?: JSONObject.NULL)
             put("done", JSONArray(r.progress.done.toList())); put("skipped", JSONArray(r.progress.skipped.toList()))
         }.toString())
-    }
-
-    // ---- Dinner ----
-    fun dinnerPrefs(): DinnerPrefs = DinnerPrefs(
-        diets = p.getStringSet("dinner_diets", emptySet())!!.mapNotNull { runCatching { Diet.valueOf(it) }.getOrNull() }.toSet(),
-        avoid = p.getStringSet("dinner_avoid", emptySet())!!.toSet(),
-        like = p.getStringSet("dinner_like", emptySet())!!.toSet(),
-        favorites = p.getStringSet("dinner_favorites", emptySet())!!.toSet(),
-    )
-
-    fun saveDinnerPrefs(d: DinnerPrefs) = p.edit {
-        putStringSet("dinner_diets", d.diets.map { it.name }.toSet())
-        putStringSet("dinner_avoid", d.avoid)
-        putStringSet("dinner_like", d.like)
-        putStringSet("dinner_favorites", d.favorites)
-    }
-
-    var calorieBand: CalorieBand
-        get() = CalorieBand.entries.getOrElse(p.getInt("dinner_band", CalorieBand.Any.ordinal)) { CalorieBand.Any }
-        set(v) = p.edit { putInt("dinner_band", v.ordinal) }
-
-    var timeLimit: TimeLimit
-        get() = TimeLimit.entries.getOrElse(p.getInt("dinner_time", 0)) { TimeLimit.Any }
-        set(v) = p.edit { putInt("dinner_time", v.ordinal) }
-
-    /** Today's picks for one filter/prefs combination, stored so they stay stable all day. */
-    data class DayPicks(val ids: Map<Slot, String>, val excluded: Set<String>)
-
-    private fun picksKey(date: LocalDate, band: CalorieBand, time: TimeLimit, prefs: DinnerPrefs) =
-        "$date|${band.name}|${time.name}|${prefs.diets.map { it.name }.sorted()}|${prefs.avoid.sorted()}|${prefs.like.sorted()}"
-
-    fun dayPicks(date: LocalDate, band: CalorieBand, time: TimeLimit, prefs: DinnerPrefs): DayPicks? {
-        val o = p.getString("dinner_day", null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return null
-        val entry = o.optJSONObject(picksKey(date, band, time, prefs)) ?: return null
-        val ids = Slot.entries.mapNotNull { s -> entry.optString(s.name).takeIf { it.isNotEmpty() }?.let { s to it } }.toMap()
-        val ex = entry.optJSONArray("excluded")?.strings()?.toSet() ?: emptySet()
-        return DayPicks(ids, ex)
-    }
-
-    fun saveDayPicks(date: LocalDate, band: CalorieBand, time: TimeLimit, prefs: DinnerPrefs, picks: DayPicks) {
-        val old = p.getString("dinner_day", null)?.let { runCatching { JSONObject(it) }.getOrNull() }
-        // Keep only today's combinations; older days roll off automatically.
-        val o = JSONObject()
-        old?.keys()?.forEach { k -> if (k.startsWith("$date|")) o.put(k, old.get(k)) }
-        o.put(picksKey(date, band, time, prefs), JSONObject().apply {
-            picks.ids.forEach { (s, id) -> put(s.name, id) }
-            put("excluded", JSONArray(picks.excluded.toList()))
-        })
-        p.edit { putString("dinner_day", o.toString()) }
-        recordShown(date, picks.ids.values.toSet())
-    }
-
-    /** Ids shown on each of the last 7 days, used to avoid repeats. */
-    fun recent(date: LocalDate): Set<String> {
-        val o = p.getString("dinner_history", null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return emptySet()
-        return o.keys().asSequence()
-            .filter { k -> runCatching { LocalDate.parse(k) }.getOrNull()?.let { it.isBefore(date) && !it.isBefore(date.minusDays(7)) } == true }
-            .flatMap { o.getJSONArray(it).strings() }
-            .toSet()
-    }
-
-    private fun recordShown(date: LocalDate, ids: Set<String>) {
-        val o = p.getString("dinner_history", null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
-        val today = (o.optJSONArray(date.toString())?.strings()?.toSet() ?: emptySet()) + ids
-        o.put(date.toString(), JSONArray(today.toList()))
-        o.keys().asSequence().toList().forEach { k ->
-            if (runCatching { LocalDate.parse(k).isBefore(date.minusDays(14)) }.getOrDefault(true)) o.remove(k)
-        }
-        p.edit { putString("dinner_history", o.toString()) }
     }
 
     private fun JSONArray.strings() = (0 until length()).map { getString(it) }

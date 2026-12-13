@@ -87,6 +87,17 @@ User asked for: Apple-Watch-style colourful widgets on pure black (pure white in
 - **Not yet verified on a device or emulator:** player timing, resume after backgrounding, midnight rollover while open, and image rendering.
 - **Partial image download:** only 69 of the 201 recipes have bundled images, because the network dropped during curation. Rerun `scripts/daily/curate_dinners.py` to fetch the rest.
 
+## Gauges, entrance motion and Workouts tab · 13 December 2026 (v0.5.1 → next)
+
+- 0.5.1 shipped the watch-style gauges (`Gauges.kt`), the colour spectrum in `GravTheme.kt` and the user's nav and profile icons (`res/drawable/ic_grav_*.xml`).
+- **Entrance motion:** `LocalEntrance` goes up on every `ON_START`.
+  - `Widget` applies `entranceMotion()`: each card rises, fades and scales in, with a delay that follows its position on screen.
+  - `ArcGauge` sweeps up from 0, `SegmentRing` draws its segments in one after another, and `GaugeNumber` counts up. Time values (mm:ss) don't count up.
+  - All of it is skipped when reduced motion is on.
+- **Dinner removed** at the user's request: code, recipe assets and tests.
+- **Daily tab is now Workouts** (`daily/WorkoutsScreen.kt`): a hero photo with a blurred, faded bottom, then a compact layout.
+- **Not yet verified on a device:** the blur needs API 31+ (older phones get only the fade), how the photo looks in the light theme, and entrance timing.
+
 ## Main files
 
 - `app/src/main/java/com/grav/app/GravUi.kt`: screens and dialogs.
