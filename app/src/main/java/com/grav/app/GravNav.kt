@@ -6,16 +6,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.MonitorWeight
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.FitnessCenter
 import androidx.compose.material.icons.rounded.MonitorWeight
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -32,9 +30,9 @@ import com.kyant.backdrop.Backdrop
 enum class GravTab(val label: Int, val selectedIcon: ImageVector, val icon: ImageVector) {
     Home(R.string.nav_home, Icons.Rounded.Home, Icons.Outlined.Home),
     Scale(R.string.nav_scale, Icons.Rounded.MonitorWeight, Icons.Outlined.MonitorWeight),
-    Progress(R.string.nav_progress, Icons.Rounded.Insights, Icons.Outlined.Insights),
-    History(R.string.nav_history, Icons.Rounded.History, Icons.Outlined.History),
-    Settings(R.string.nav_settings, Icons.Rounded.Tune, Icons.Outlined.Tune),
+    History(R.string.nav_history, Icons.Rounded.CalendarMonth, Icons.Outlined.CalendarMonth),
+    // Placeholder for sport and food management.
+    Daily(R.string.nav_daily, Icons.Rounded.FitnessCenter, Icons.Outlined.FitnessCenter),
 }
 
 /**

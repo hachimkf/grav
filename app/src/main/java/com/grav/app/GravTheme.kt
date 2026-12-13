@@ -77,47 +77,51 @@ data class GravColors(
     }
 
     /** High-contrast foreground ink for solid accent pills/badges in both light and dark modes. */
-    val onAccent: Color get() = if (dark) Color(0xFF08101C) else Color.White
+    val onAccent: Color get() = Color.White
 }
+
+// Dot-matrix monochrome language: warm grey canvas, white tiles, black ink, one signal orange.
+// Metric tones stay distinct but quiet (ink-led), so orange is reserved for "your progress".
+private val Signal = Color(0xFFFF5A1F)
 
 val LightGrav = GravColors(
     dark = false,
-    bg = Color(0xFFF3F6FC),
-    card = Color(0xFFFFFFFF),
-    cardTonal = Color(0xFFEAF0FA),
-    cardHigh = Color(0xFFDEE7F6),
-    ink = Color(0xFF101828),
-    muted = Color(0xFF56637A),
-    faint = Color(0xFFDCE4F2),
-    track = Color(0xFFE0E7F4),
-    primary = ExpressiveTone(Color(0xFF1A63EB), Color(0xFFD9E6FF), Color(0xFF001C4D)),
-    vitality = ExpressiveTone(Color(0xFF0B8754), Color(0xFFC9F2DD), Color(0xFF002B17)),
-    fat = ExpressiveTone(Color(0xFFD64F33), Color(0xFFFFE0D6), Color(0xFF4C1104)),
-    muscle = ExpressiveTone(Color(0xFF6B46E0), Color(0xFFEAE0FF), Color(0xFF210769)),
-    water = ExpressiveTone(Color(0xFF007D99), Color(0xFFC8F0F8), Color(0xFF002A34)),
-    metabolism = ExpressiveTone(Color(0xFFC06A00), Color(0xFFFFE8C4), Color(0xFF3E1F00)),
-    bone = ExpressiveTone(Color(0xFFC23570), Color(0xFFFFDAE8), Color(0xFF4A0523)),
-    danger = Color(0xFFD93025),
+    bg = Color(0xFFE9E9E6),
+    card = Color(0xFFF8F8F6),
+    cardTonal = Color(0xFFEFEFEC),
+    cardHigh = Color(0xFFE2E2DF),
+    ink = Color(0xFF111111),
+    muted = Color(0xFF7D7D7A),
+    faint = Color(0xFFD9D9D5),
+    track = Color(0xFFE1E1DD),
+    primary = ExpressiveTone(Signal, Color(0xFFFFE4D9), Color(0xFF4A1400)),
+    vitality = ExpressiveTone(Signal, Color(0xFFFFE4D9), Color(0xFF4A1400)),
+    fat = ExpressiveTone(Color(0xFF2B2B2B), Color(0xFFE6E6E3), Color(0xFF111111)),
+    muscle = ExpressiveTone(Color(0xFF3D3D3D), Color(0xFFE6E6E3), Color(0xFF111111)),
+    water = ExpressiveTone(Color(0xFF5A5A58), Color(0xFFE6E6E3), Color(0xFF111111)),
+    metabolism = ExpressiveTone(Color(0xFF111111), Color(0xFFE2E2DF), Color(0xFF111111)),
+    bone = ExpressiveTone(Color(0xFF6B6B68), Color(0xFFE6E6E3), Color(0xFF111111)),
+    danger = Color(0xFFD7261E),
 )
 
 val DarkGrav = GravColors(
     dark = true,
-    bg = Color(0xFF0D1118),
-    card = Color(0xFF151C27),
-    cardTonal = Color(0xFF1C2535),
-    cardHigh = Color(0xFF253044),
-    ink = Color(0xFFF2F5FB),
-    muted = Color(0xFF9AA6BE),
-    faint = Color(0xFF283347),
-    track = Color(0xFF232D40),
-    primary = ExpressiveTone(Color(0xFF7EB0FF), Color(0xFF162D54), Color(0xFFD9E6FF)),
-    vitality = ExpressiveTone(Color(0xFF5BE0A0), Color(0xFF0E3424), Color(0xFFC9F2DD)),
-    fat = ExpressiveTone(Color(0xFFFF9880), Color(0xFF461D14), Color(0xFFFFE0D6)),
-    muscle = ExpressiveTone(Color(0xFFBDA6FF), Color(0xFF2B1C54), Color(0xFFEAE0FF)),
-    water = ExpressiveTone(Color(0xFF5ADCF0), Color(0xFF0B333E), Color(0xFFC8F0F8)),
-    metabolism = ExpressiveTone(Color(0xFFFFBE5C), Color(0xFF3F270A), Color(0xFFFFE8C4)),
-    bone = ExpressiveTone(Color(0xFFFF8DB8), Color(0xFF45142A), Color(0xFFFFDAE8)),
-    danger = Color(0xFFFF6B63),
+    bg = Color(0xFF000000),
+    card = Color(0xFF141414),
+    cardTonal = Color(0xFF1D1D1D),
+    cardHigh = Color(0xFF262626),
+    ink = Color(0xFFF2F2F0),
+    muted = Color(0xFF8E8E8B),
+    faint = Color(0xFF2A2A2A),
+    track = Color(0xFF262626),
+    primary = ExpressiveTone(Signal, Color(0xFF3A1606), Color(0xFFFFE4D9)),
+    vitality = ExpressiveTone(Signal, Color(0xFF3A1606), Color(0xFFFFE4D9)),
+    fat = ExpressiveTone(Color(0xFFE6E6E3), Color(0xFF242424), Color(0xFFF2F2F0)),
+    muscle = ExpressiveTone(Color(0xFFCFCFCC), Color(0xFF242424), Color(0xFFF2F2F0)),
+    water = ExpressiveTone(Color(0xFFB0B0AD), Color(0xFF242424), Color(0xFFF2F2F0)),
+    metabolism = ExpressiveTone(Color(0xFFF2F2F0), Color(0xFF2A2A2A), Color(0xFFF2F2F0)),
+    bone = ExpressiveTone(Color(0xFF9A9A97), Color(0xFF242424), Color(0xFFF2F2F0)),
+    danger = Color(0xFFFF5A52),
 )
 
 val LocalGrav = staticCompositionLocalOf { LightGrav }
@@ -144,7 +148,7 @@ private val ExpressiveShapes = Shapes(
 private val ExpressiveTypography = Typography(
     displayLarge = TextStyle(fontSize = 56.sp, lineHeight = 62.sp, fontWeight = FontWeight.Bold, letterSpacing = (-1.2).sp),
     displayMedium = TextStyle(fontSize = 42.sp, lineHeight = 48.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.8).sp),
-    headlineLarge = TextStyle(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.6).sp),
+    headlineLarge = TextStyle(fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.8).sp),
     headlineMedium = TextStyle(fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.3).sp),
     titleLarge = TextStyle(fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold),
     titleMedium = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
@@ -159,7 +163,7 @@ fun GravTheme(content: @Composable () -> Unit) {
     val c = if (isSystemInDarkTheme()) DarkGrav else LightGrav
     val scheme = if (c.dark) darkColorScheme(
         primary = c.primary.accent,
-        onPrimary = Color(0xFF00215A),
+        onPrimary = Color.White,
         primaryContainer = c.primary.container,
         onPrimaryContainer = c.primary.onContainer,
         secondary = c.vitality.accent,

@@ -57,6 +57,36 @@ User asked for: Apple-Watch-style colourful widgets on pure black (pure white in
 - Copy moved into `strings.xml` for the new widgets and scale tab.
 - Verified on fasto_test (API 35): build/test/lint pass (12 tests, 0 lint errors); `smoke_ui.py` passes (now also checks the Scale tab and double-back exit); `capture_states.py` → `screenshots/06`–`17` light and dark. The emulator has no BLE scale, so live capture/auto-save is **not** hardware-verified.
 
+## Redesign + Daily tab · 13 December 2026 (uncommitted)
+
+- **Look:** a dot-matrix design language: grey canvas, white tiles, black ink and one orange accent. Files: `DotMatrix.kt` and `GravTheme.kt`.
+- **Unchanged:** the liquid nav and edge blur.
+- **Tabs:** Home, Scale, History, Daily.
+- **History** (`HistoryScreen.kt`): Mintline-style curved day strip plus a draggable week drawer.
+- **Settings:** reduced to the essentials and opened from Home's gear.
+- **Weekly weigh-in reminder:** `WeighInReminder.kt`, using AlarmManager and a receiver that reschedules after boot and time changes.
+- **Daily tab:** `daily/`.
+  - Pure logic lives in `MovePlan.kt` (planner and session progress) and `DinnerPicker.kt` (bands, picks, scaling).
+  - Storage is `DailyStore.kt`: `daily.db` for the session log, SharedPreferences `daily` for prefs, today's plan, today's picks, resume state and the 7-day shown history.
+  - UI is in `DailyPage.kt`, `MoveWindow.kt`, `DinnerWindow.kt` and `DailyUiKit.kt`.
+- **Tests:** `DailyLogicTest` (17) covers:
+  - rollover
+  - repeatable weeks
+  - stability
+  - swap and lighter
+  - intervals
+  - skip ≠ complete
+  - missing media
+  - bundled files
+  - calorie boundaries
+  - repeats
+  - strict diets
+  - empty results
+  - scaling
+  - nutrition
+- **Not yet verified on a device or emulator:** player timing, resume after backgrounding, midnight rollover while open, and image rendering.
+- **Partial image download:** only 69 of the 201 recipes have bundled images, because the network dropped during curation. Rerun `scripts/daily/curate_dinners.py` to fetch the rest.
+
 ## Main files
 
 - `app/src/main/java/com/grav/app/GravUi.kt`: screens and dialogs.

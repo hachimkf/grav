@@ -1,10 +1,12 @@
 package com.grav.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
@@ -19,6 +21,7 @@ class MainActivity : ComponentActivity() {
     private var error by mutableStateOf<String?>(null)
     private var profile by mutableStateOf(UserProfile())
     private var saving by mutableStateOf(false)
+    private var openScaleRequest by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +36,8 @@ class MainActivity : ComponentActivity() {
             sex = BiologicalSex.fromKey(preferences.getString("sex", null)),
         )
         reload()
+        WeighInReminder.schedule(this)
+        handleIntent(intent)
         setContent {
             GravApp(
                 readings = readings,
@@ -40,6 +45,7 @@ class MainActivity : ComponentActivity() {
                 saving = saving,
                 error = error,
                 profile = profile,
+                openScaleRequest = openScaleRequest,
                 onDismissError = { error = null },
                 onAdd = { kg, date, source, impedance, onInserted ->
                     mutate(
@@ -67,6 +73,18 @@ class MainActivity : ComponentActivity() {
                     }
                 },
             )
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    private fun handleIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(WeighInReminder.EXTRA_OPEN_SCALE, false) == true) {
+            intent.removeExtra(WeighInReminder.EXTRA_OPEN_SCALE)
+            openScaleRequest++
         }
     }
 

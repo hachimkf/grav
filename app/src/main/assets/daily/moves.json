@@ -1,0 +1,828 @@
+{
+ "version": 1,
+ "exercises": [
+  {
+   "id": "march",
+   "name": "March in place",
+   "kind": "warmup",
+   "pattern": "cardio",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "time",
+   "amount": 45,
+   "steps": [
+    "Stand tall with your arms relaxed.",
+    "Lift one knee to hip height, then the other, at an easy rhythm.",
+    "Swing your arms naturally and breathe steadily."
+   ],
+   "cues": [
+    "Stay tall",
+    "Land softly"
+   ],
+   "textCredit": "Written by GRAV (source text did not match the movement shown)",
+   "frames": [],
+   "sequence": [],
+   "frameMs": 0,
+   "mediaCredit": null
+  },
+  {
+   "id": "arm_circles",
+   "name": "Arm circles",
+   "kind": "warmup",
+   "pattern": "mobility",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Stand with feet hip-width apart and arms out to the sides.",
+    "Draw small circles forward, slowly making them bigger.",
+    "Halfway through, reverse the direction."
+   ],
+   "cues": [
+    "Relax your neck",
+    "Keep circles smooth"
+   ],
+   "textCredit": "Written by GRAV (source text did not match the movement shown)",
+   "frames": [],
+   "sequence": [],
+   "frameMs": 0,
+   "mediaCredit": null
+  },
+  {
+   "id": "squat_reach",
+   "name": "Squat to overhead reach",
+   "kind": "warmup",
+   "pattern": "squat",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Stand with feet shoulder-width apart, toes slightly out.",
+    "Push your hips back and bend your knees into a comfortable squat.",
+    "Stand up and reach both arms overhead.",
+    "Lower your arms and repeat."
+   ],
+   "cues": [
+    "Heels stay down",
+    "Knees follow toes"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/squat_reach_0.webp",
+    "daily/moves/squat_reach_1.webp",
+    "daily/moves/squat_reach_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #1685 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "hip_circles",
+   "name": "Hip circles on all fours",
+   "kind": "warmup",
+   "pattern": "mobility",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "time",
+   "amount": 40,
+   "steps": [
+    "Start on hands and knees, hands under shoulders, knees under hips.",
+    "Lift one knee slightly and draw slow circles with it from the hip.",
+    "Switch direction, then switch sides halfway through."
+   ],
+   "cues": [
+    "Move leg from the hip",
+    "Keep upper body stable",
+    "Smooth, controlled circles"
+   ],
+   "textCredit": "Written by GRAV (source text did not match the movement shown); cues: free-exercise-db-with-videos (MIT)",
+   "frames": [
+    "daily/moves/hip_circles_0.webp",
+    "daily/moves/hip_circles_1.webp",
+    "daily/moves/hip_circles_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #0257 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "high_knee_wall",
+   "name": "Wall knee drives",
+   "kind": "warmup",
+   "pattern": "cardio",
+   "lowImpact": true,
+   "equipment": "wall",
+   "level": 1,
+   "mode": "time",
+   "amount": 40,
+   "steps": [
+    "Stand facing a wall with your hands on it at chest height.",
+    "Drive one knee up toward your chest, then lower it.",
+    "Alternate legs at a steady pace, staying light on your feet."
+   ],
+   "cues": [
+    "Keep your chest up",
+    "Brace your core"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/high_knee_wall_0.webp",
+    "daily/moves/high_knee_wall_1.webp",
+    "daily/moves/high_knee_wall_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #3636 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "wall_pushup",
+   "name": "Wall push-up",
+   "kind": "main",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "wall",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Stand facing a wall, a little more than arm's length away.",
+    "Place your hands on the wall at shoulder height, slightly wider than your shoulders.",
+    "Bend your elbows to bring your chest toward the wall, body in one straight line.",
+    "Press back to straight arms."
+   ],
+   "cues": [
+    "Body in one line",
+    "Lower under control"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/wall_pushup_0.webp",
+    "daily/moves/wall_pushup_1.webp",
+    "daily/moves/wall_pushup_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #0659 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "incline_pushup",
+   "name": "Incline push-up",
+   "kind": "main",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "chair",
+   "level": 2,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Place your hands on a sturdy chair seat or step, slightly wider than your shoulders.",
+    "Walk your feet back so your body forms a straight line from head to heels.",
+    "Lower your chest toward the edge by bending your elbows.",
+    "Push back up to straight arms."
+   ],
+   "cues": [
+    "Maintain a straight line",
+    "Core engaged",
+    "Exhale as you push up"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
+   "frames": [
+    "daily/moves/incline_pushup_0.webp",
+    "daily/moves/incline_pushup_1.webp",
+    "daily/moves/incline_pushup_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #0493 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "knee_pushup",
+   "name": "Kneeling push-up",
+   "kind": "main",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Kneel and place your hands on the floor slightly wider than your shoulders.",
+    "Walk your hands forward until your body is in a line from head to knees.",
+    "Bend your elbows to lower your chest toward the floor.",
+    "Press back up, keeping your hips in line."
+   ],
+   "cues": [
+    "Hips stay in line",
+    "Elbows angled back"
+   ],
+   "textCredit": "Written by GRAV (source text did not match the movement shown)",
+   "frames": [
+    "daily/moves/knee_pushup_0.webp",
+    "daily/moves/knee_pushup_1.webp",
+    "daily/moves/knee_pushup_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #3211 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "pushup",
+   "name": "Push-up",
+   "kind": "main",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Start in a high plank, hands slightly wider than your shoulders.",
+    "Lower your body as one unit until your chest is just above the floor.",
+    "Push back up to the start."
+   ],
+   "cues": [
+    "Body in one line",
+    "Lower under control"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/pushup_0.webp",
+    "daily/moves/pushup_1.webp",
+    "daily/moves/pushup_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #0662 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "glute_bridge",
+   "name": "Glute bridge",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 12,
+   "steps": [
+    "Lie on your back, knees bent, feet flat, arms by your sides.",
+    "Squeeze your glutes and lift your hips until knees, hips and shoulders line up.",
+    "Pause at the top, then lower slowly."
+   ],
+   "cues": [
+    "Push through your heels",
+    "Don't arch your lower back"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/glute_bridge_0.webp",
+    "daily/moves/glute_bridge_1.webp",
+    "daily/moves/glute_bridge_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #3013 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "bridge_march",
+   "name": "Glute bridge march",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Lift into a glute bridge.",
+    "Keeping your hips level, lift one foot and bring the knee toward your chest.",
+    "Put it down and switch legs. Each lift is one rep."
+   ],
+   "cues": [
+    "Hips stay level",
+    "Slow and controlled"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/bridge_march_0.webp",
+    "daily/moves/bridge_march_1.webp",
+    "daily/moves/bridge_march_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #3561 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "split_squat",
+   "name": "Split squat",
+   "kind": "main",
+   "pattern": "lunge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Stand in a long stride, one foot about two feet in front of the other.",
+    "Bend both knees to lower straight down until your back knee hovers above the floor.",
+    "Push through your front heel to rise. Do all reps, then switch legs."
+   ],
+   "cues": [
+    "Torso upright",
+    "Front knee over ankle"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/split_squat_0.webp",
+    "daily/moves/split_squat_1.webp",
+    "daily/moves/split_squat_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #2368 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "forward_lunge",
+   "name": "Forward lunge",
+   "kind": "main",
+   "pattern": "lunge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Stand with feet hip-width apart, hands on hips.",
+    "Step forward and lower until both knees bend to about 90 degrees.",
+    "Push off the front foot to return. Alternate legs."
+   ],
+   "cues": [
+    "Front knee over ankle",
+    "Step back with control"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/forward_lunge_0.webp",
+    "daily/moves/forward_lunge_1.webp",
+    "daily/moves/forward_lunge_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #3470 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "calf_raise",
+   "name": "Calf raise",
+   "kind": "main",
+   "pattern": "legs",
+   "lowImpact": true,
+   "equipment": "chair",
+   "level": 1,
+   "mode": "reps",
+   "amount": 15,
+   "steps": [
+    "Stand tall with one hand on a chair back or wall for balance.",
+    "Rise onto the balls of your feet.",
+    "Pause, then lower your heels slowly."
+   ],
+   "cues": [
+    "Rise straight up",
+    "Lower slowly"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/calf_raise_0.webp",
+    "daily/moves/calf_raise_1.webp",
+    "daily/moves/calf_raise_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #1373 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "dead_bug",
+   "name": "Dead bug",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Lie on your back, arms pointing to the ceiling, hips and knees bent to 90 degrees.",
+    "Press your lower back gently into the floor.",
+    "Slowly extend one arm overhead and the opposite leg out, just above the floor.",
+    "Return and switch sides. Each side is one rep."
+   ],
+   "cues": [
+    "Lower back stays down",
+    "Move slowly"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/dead_bug_0.webp",
+    "daily/moves/dead_bug_1.webp",
+    "daily/moves/dead_bug_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #0276 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "plank_tap",
+   "name": "Kneeling plank shoulder tap",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 12,
+   "steps": [
+    "Start on your knees with hands under your shoulders, body in a line from head to knees.",
+    "Lift one hand to tap the opposite shoulder.",
+    "Place it back down and switch. Keep your hips still."
+   ],
+   "cues": [
+    "Hips stay still",
+    "Brace your core"
+   ],
+   "textCredit": "Written by GRAV (source text did not match the movement shown)",
+   "frames": [
+    "daily/moves/plank_tap_0.webp",
+    "daily/moves/plank_tap_1.webp",
+    "daily/moves/plank_tap_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #3239 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "side_plank",
+   "name": "Side plank hip lift",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Lie on your side, forearm under your shoulder, legs stacked.",
+    "Lift your hips so your body forms a straight line.",
+    "Lower your hips a little and lift again with control. Switch sides halfway."
+   ],
+   "cues": [
+    "Elbow under shoulder",
+    "Don't let hips sag"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
+   "frames": [
+    "daily/moves/side_plank_0.webp",
+    "daily/moves/side_plank_1.webp",
+    "daily/moves/side_plank_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #0705 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "mountain_climber",
+   "name": "Mountain climber",
+   "kind": "main",
+   "pattern": "cardio",
+   "lowImpact": false,
+   "equipment": "none",
+   "level": 3,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Start in a high plank, hands under your shoulders.",
+    "Drive one knee toward your chest, then switch legs.",
+    "Keep alternating at a steady pace with your hips low."
+   ],
+   "cues": [
+    "Hips low",
+    "Breathe evenly"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/mountain_climber_0.webp",
+    "daily/moves/mountain_climber_1.webp",
+    "daily/moves/mountain_climber_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #0630 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "squat",
+   "name": "Bodyweight squat",
+   "kind": "main",
+   "pattern": "squat",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 12,
+   "steps": [
+    "Stand with feet shoulder-width apart.",
+    "Push your hips back and bend your knees as if sitting into a chair.",
+    "Go as low as is comfortable with heels down, then stand up."
+   ],
+   "cues": [
+    "Heels stay down",
+    "Knees follow toes",
+    "Chest up"
+   ],
+   "textCredit": "Written by GRAV (source text did not match the movement shown)",
+   "frames": [],
+   "sequence": [],
+   "frameMs": 0,
+   "mediaCredit": null
+  },
+  {
+   "id": "bird_dog",
+   "name": "Bird dog",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Start on hands and knees.",
+    "Reach one arm forward and the opposite leg back until both are level with your body.",
+    "Pause, return, and switch sides. Each side is one rep."
+   ],
+   "cues": [
+    "Keep your back flat",
+    "Move slowly"
+   ],
+   "textCredit": "Written by GRAV (source text did not match the movement shown)",
+   "frames": [],
+   "sequence": [],
+   "frameMs": 0,
+   "mediaCredit": null
+  },
+  {
+   "id": "hamstring_stretch",
+   "name": "Standing hamstring stretch",
+   "kind": "cooldown",
+   "pattern": "stretch",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "time",
+   "amount": 40,
+   "steps": [
+    "Step one foot forward, heel down and toes up.",
+    "With a straight back, hinge forward at the hips until you feel the back of the leg stretch.",
+    "Hold, breathing slowly. Switch legs halfway."
+   ],
+   "cues": [
+    "Hinge from hips",
+    "Avoid locking knees",
+    "Don't bounce"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
+   "frames": [
+    "daily/moves/hamstring_stretch_0.webp",
+    "daily/moves/hamstring_stretch_1.webp",
+    "daily/moves/hamstring_stretch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #1511 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "runners_stretch",
+   "name": "Runner's lunge stretch",
+   "kind": "cooldown",
+   "pattern": "stretch",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "time",
+   "amount": 40,
+   "steps": [
+    "Step one foot forward into a lunge, back leg long.",
+    "Sink your hips gently until you feel a stretch at the front of the back hip.",
+    "Hold, then switch sides halfway."
+   ],
+   "cues": [
+    "Keep back leg long",
+    "Lift chest"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
+   "frames": [
+    "daily/moves/runners_stretch_0.webp",
+    "daily/moves/runners_stretch_1.webp",
+    "daily/moves/runners_stretch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #1585 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "chest_stretch",
+   "name": "Doorway chest stretch",
+   "kind": "cooldown",
+   "pattern": "stretch",
+   "lowImpact": true,
+   "equipment": "wall",
+   "level": 1,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Stand beside a door frame or wall.",
+    "Place your forearm and palm on it at shoulder height.",
+    "Turn your body gently away until you feel a stretch across the chest. Switch sides halfway."
+   ],
+   "cues": [
+    "Shoulders relaxed",
+    "Gentle stretch only"
+   ],
+   "textCredit": "Written by GRAV (source text did not match the movement shown)",
+   "frames": [
+    "daily/moves/chest_stretch_0.webp",
+    "daily/moves/chest_stretch_1.webp",
+    "daily/moves/chest_stretch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #1271 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "back_stretch",
+   "name": "Seated lower back stretch",
+   "kind": "cooldown",
+   "pattern": "stretch",
+   "lowImpact": true,
+   "equipment": "chair",
+   "level": 1,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Sit near the front of a chair with feet flat.",
+    "Fold forward slowly, letting your chest rest toward your thighs.",
+    "Relax your head and breathe. Roll up slowly to finish."
+   ],
+   "cues": [
+    "Relax neck and head",
+    "Breathe and relax deeper"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
+   "frames": [
+    "daily/moves/back_stretch_0.webp",
+    "daily/moves/back_stretch_1.webp",
+    "daily/moves/back_stretch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #0690 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  },
+  {
+   "id": "calf_stretch",
+   "name": "Wall calf stretch",
+   "kind": "cooldown",
+   "pattern": "stretch",
+   "lowImpact": true,
+   "equipment": "wall",
+   "level": 1,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Face a wall with hands on it at shoulder height.",
+    "Step one foot back, heel flat, back leg straight.",
+    "Lean in until you feel the calf stretch. Switch legs halfway."
+   ],
+   "cues": [
+    "Back heel down",
+    "Gentle lean"
+   ],
+   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "frames": [
+    "daily/moves/calf_stretch_0.webp",
+    "daily/moves/calf_stretch_1.webp",
+    "daily/moves/calf_stretch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 540,
+   "mediaCredit": "Illustration: Flow exercise dataset #1398 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+  }
+ ]
+}

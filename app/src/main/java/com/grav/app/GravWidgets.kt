@@ -113,8 +113,8 @@ fun Widget(
     modifier: Modifier = Modifier,
     containerColor: Color = LocalGrav.current.card,
     contentColor: Color = LocalGrav.current.ink,
-    cornerRadius: Dp = 28.dp,
-    padding: Dp = 18.dp,
+    cornerRadius: Dp = 32.dp,
+    padding: Dp = 20.dp,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -140,8 +140,8 @@ fun WidgetLabel(text: String, color: Color = LocalGrav.current.muted, modifier: 
         modifier = modifier,
         color = color,
         fontSize = 11.sp,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.8.sp,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = 1.4.sp,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -161,7 +161,7 @@ fun ValueText(
         buildAnnotatedString {
             append(value)
             if (!unit.isNullOrBlank()) {
-                withStyle(SpanStyle(fontSize = size * 0.42f, color = unitColor, fontWeight = FontWeight.Bold)) {
+                withStyle(SpanStyle(fontSize = size * 0.36f, color = unitColor, fontWeight = FontWeight.Medium)) {
                     append(" $unit")
                 }
             }
@@ -169,8 +169,8 @@ fun ValueText(
         modifier = modifier,
         color = color,
         fontSize = size,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = (-0.6).sp,
+        fontWeight = FontWeight.Light,
+        letterSpacing = (-1.0).sp,
         style = Tabular,
         maxLines = 1,
     )

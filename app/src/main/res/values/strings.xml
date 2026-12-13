@@ -4,6 +4,7 @@
     <string name="nav_home">Home</string>
     <string name="nav_scale">Scale</string>
     <string name="nav_progress">Progress</string>
+    <string name="nav_daily">Daily</string>
     <string name="nav_history">History</string>
     <string name="nav_settings">Settings</string>
     <string name="back_exit">Press back again to exit</string>
@@ -74,4 +75,9 @@
     <string name="update_permission">Allow GRAV to install updates in the screen that opened, then tap Install.</string>
     <string name="update_open_installer">Install</string>
     <string name="update_failed">Couldn\'t reach GitHub. Check your connection and try again.</string>
+
+    <!-- Weekly reminder -->
+    <string name="reminder_channel">Weekly weigh-in</string>
+    <string name="reminder_title">Time to weigh in</string>
+    <string name="reminder_body">Step on your scale so GRAV can compare this week with last week.</string>
 </resources>

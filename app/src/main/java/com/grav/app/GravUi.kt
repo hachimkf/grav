@@ -2,9 +2,13 @@ package com.grav.app
 
 import android.app.Activity
 import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.content.Context
+import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -15,16 +19,14 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -48,14 +50,18 @@ import com.grav.app.liquid.glassSource
 import com.grav.app.liquid.rememberGlassBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import java.time.format.TextStyle as JTextStyle
+import java.time.temporal.ChronoUnit
+import java.util.Locale
 import kotlin.math.abs
 
-private val dayFormat = DateTimeFormatter.ofPattern("d MMM")
+internal val dayFormat = DateTimeFormatter.ofPattern("d MMM")
 
 @Composable
 fun GravApp(
@@ -64,6 +70,7 @@ fun GravApp(
     saving: Boolean,
     error: String?,
     profile: UserProfile,
+    openScaleRequest: Int,
     onDismissError: () -> Unit,
     onAdd: (kg: Double, timestamp: Long, source: String, impedance: Int?, onInserted: ((Long) -> Unit)?) -> Unit,
     onAttachImpedance: (id: Long, impedance: Int) -> Unit,
@@ -75,6 +82,7 @@ fun GravApp(
         val context = LocalContext.current
         val reduced = rememberReducedMotion()
         var tab by rememberSaveable { mutableStateOf(GravTab.Home) }
+        var settingsOpen by rememberSaveable { mutableStateOf(false) }
         var add by rememberSaveable { mutableStateOf(false) }
         var editProfile by rememberSaveable { mutableStateOf(false) }
         var delete by remember { mutableStateOf<Reading?>(null) }
@@ -82,6 +90,12 @@ fun GravApp(
         var inspectReading by remember { mutableStateOf<Reading?>(null) }
         var weekOffset by rememberSaveable { mutableIntStateOf(0) }
         var today by remember { mutableStateOf(LocalDate.now()) }
+        var reminder by remember { mutableStateOf(WeighInReminder.load(context)) }
+
+        // The reminder notification asks to open the Scale tab.
+        LaunchedEffect(openScaleRequest) {
+            if (openScaleRequest > 0) { settingsOpen = false; tab = GravTab.Scale }
+        }
 
         val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
         DisposableEffect(lifecycle) {
@@ -92,17 +106,20 @@ fun GravApp(
             onDispose { lifecycle.removeObserver(observer) }
         }
 
-        // Back: other tabs return to Home; on Home a second press within 2 s exits.
+        // Back: Settings closes; other tabs return to Home; on Home a second press within 2 s exits.
         var lastBackAt by remember { mutableLongStateOf(0L) }
         val exitHint = stringResource(R.string.back_exit)
         BackHandler {
-            if (tab != GravTab.Home) tab = GravTab.Home
-            else {
-                val now = System.currentTimeMillis()
-                if (now - lastBackAt < 2000) (context as? Activity)?.finish()
-                else {
-                    lastBackAt = now
-                    Toast.makeText(context, exitHint, Toast.LENGTH_SHORT).show()
+            when {
+                settingsOpen -> settingsOpen = false
+                tab != GravTab.Home -> tab = GravTab.Home
+                else -> {
+                    val now = System.currentTimeMillis()
+                    if (now - lastBackAt < 2000) (context as? Activity)?.finish()
+                    else {
+                        lastBackAt = now
+                        Toast.makeText(context, exitHint, Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
         }
@@ -112,6 +129,8 @@ fun GravApp(
         val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         val padding = PaddingValues(top = top + 8.dp, bottom = navBottom + 108.dp)
+        // null = Settings (opened from Home's gear), otherwise the selected tab.
+        val screen: GravTab? = if (settingsOpen) null else tab
 
         CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
             Box(Modifier.fillMaxSize().background(c.bg)) {
@@ -128,7 +147,7 @@ fun GravApp(
                         }
                     } else {
                         AnimatedContent(
-                            targetState = tab,
+                            targetState = screen,
                             transitionSpec = {
                                 if (reduced) fadeIn(tween(120)) togetherWith fadeOut(tween(120))
                                 else (fadeIn(tween(220)) + scaleIn(spring(dampingRatio = 0.78f, stiffness = 360f), initialScale = 0.96f)) togetherWith
@@ -137,15 +156,28 @@ fun GravApp(
                             label = "tab",
                         ) { t ->
                             when (t) {
+                                null -> SettingsPage(
+                                    profile = profile,
+                                    reminder = reminder,
+                                    padding = padding,
+                                    onBack = { settingsOpen = false },
+                                    onEditProfile = { editProfile = true },
+                                    onReminder = { updated ->
+                                        WeighInReminder.save(context, updated)
+                                        reminder = updated
+                                    },
+                                )
                                 GravTab.Home -> HomePage(
                                     readings = readings,
                                     profile = profile,
                                     today = today,
                                     weekOffset = weekOffset,
+                                    reminder = reminder,
                                     padding = padding,
                                     onPrev = { weekOffset-- },
                                     onNext = { if (weekOffset < 0) weekOffset++ },
                                     onProfile = { editProfile = true },
+                                    onSettings = { settingsOpen = true },
                                     onOpenScale = { tab = GravTab.Scale },
                                     onInspectMetric = { inspectMetric = it },
                                 )
@@ -160,26 +192,17 @@ fun GravApp(
                                     },
                                     onManual = { add = true },
                                 )
-                                GravTab.Progress -> ProgressPage(
-                                    readings = readings,
-                                    profile = profile,
-                                    today = today,
-                                    padding = padding,
-                                )
                                 GravTab.History -> HistoryPage(
                                     readings = readings,
                                     profile = profile,
+                                    today = today,
                                     saving = saving,
                                     padding = padding,
                                     onAdd = { add = true },
                                     onInspect = { inspectReading = it },
                                     onDelete = { delete = it },
                                 )
-                                GravTab.Settings -> SettingsPage(
-                                    profile = profile,
-                                    padding = padding,
-                                    onEditProfile = { editProfile = true },
-                                )
+                                GravTab.Daily -> com.grav.app.daily.DailyPage(today, padding)
                             }
                         }
                     }
@@ -187,7 +210,7 @@ fun GravApp(
                 // Keep the exact Liquid Glass nav bar + edge blur unchanged.
                 Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(top + 20.dp).edgeBlur(fromTop = true, scrimColor = c.bg, scrimAlpha = 0.72f))
                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(navBottom + 92.dp).edgeBlur(fromTop = false, scrimColor = c.bg, scrimAlpha = 0.85f))
-                GravNavBar(tab, { tab = it }, liquidBackdrop, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+                GravNavBar(tab, { settingsOpen = false; tab = it }, liquidBackdrop, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
             }
         }
 
@@ -230,7 +253,7 @@ fun GravApp(
             AlertDialog(
                 onDismissRequest = { delete = null },
                 shape = RoundedCornerShape(28.dp),
-                title = { Text("Delete this weigh-in?", fontWeight = FontWeight.Bold) },
+                title = { Text("Delete this weigh-in?", fontWeight = FontWeight.SemiBold) },
                 text = {
                     Text("${kg1(r.kg)} kg on ${r.date().format(dayFormat)} will be removed from this device. Your weekly averages and trends will update.")
                 },
@@ -240,7 +263,7 @@ fun GravApp(
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { delete = null }) { Text("Keep reading") }
+                    TextButton(onClick = { delete = null }) { Text("Keep reading", color = c.ink) }
                 },
             )
         }
@@ -249,9 +272,9 @@ fun GravApp(
             AlertDialog(
                 onDismissRequest = onDismissError,
                 shape = RoundedCornerShape(28.dp),
-                title = { Text("Couldn't complete that", fontWeight = FontWeight.Bold) },
+                title = { Text("Couldn't complete that", fontWeight = FontWeight.SemiBold) },
                 text = { Text(it) },
-                confirmButton = { TextButton(onClick = onDismissError) { Text("OK") } },
+                confirmButton = { TextButton(onClick = onDismissError) { Text("OK", color = c.ink) } },
             )
         }
     }
@@ -259,19 +282,29 @@ fun GravApp(
 
 // ---------------- Shared Page Header ----------------
 
+/** Reference-style header: a small uppercase eyebrow over a light, tight title. */
 @Composable
-private fun PageTitle(title: String, subtitle: String? = null, trailing: @Composable (() -> Unit)? = null) {
+internal fun PageTitle(title: String, subtitle: String? = null, trailing: @Composable (() -> Unit)? = null) {
     val c = LocalGrav.current
-    Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
+            subtitle?.let { WidgetLabel(it, c.muted) }
             Text(title, style = MaterialTheme.typography.headlineLarge, color = c.ink)
-            subtitle?.let { Text(it, color = c.muted, fontSize = 14.sp, fontWeight = FontWeight.Medium) }
         }
         trailing?.invoke()
     }
 }
 
-// ---------------- Home Page (Google Health × M3 Expressive) ----------------
+@Composable
+internal fun SectionLabel(text: String, trailing: String? = null) {
+    val c = LocalGrav.current
+    Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        WidgetLabel(text, c.muted, Modifier.weight(1f))
+        trailing?.let { WidgetLabel(it, c.muted) }
+    }
+}
+
+// ---------------- Home ----------------
 
 @Composable
 private fun HomePage(
@@ -279,10 +312,12 @@ private fun HomePage(
     profile: UserProfile,
     today: LocalDate,
     weekOffset: Int,
+    reminder: ReminderSettings,
     padding: PaddingValues,
     onPrev: () -> Unit,
     onNext: () -> Unit,
     onProfile: () -> Unit,
+    onSettings: () -> Unit,
     onOpenScale: () -> Unit,
     onInspectMetric: (MetricInsight) -> Unit,
 ) {
@@ -305,60 +340,34 @@ private fun HomePage(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(padding)
-            .padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         PageTitle(
             title = if (profile.name.isBlank()) stringResource(R.string.home_title) else stringResource(R.string.home_hello, profile.name),
-            subtitle = today.format(DateTimeFormatter.ofPattern("EEEE, d MMMM")),
+            subtitle = today.format(DateTimeFormatter.ofPattern("EEEE d MMMM")),
         ) {
-            Surface(
-                onClick = onProfile,
-                shape = cloverShape(),
-                color = c.primary.container,
-                modifier = Modifier.size(48.dp),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    if (profile.name.isBlank()) {
-                        Icon(Icons.Rounded.Person, stringResource(R.string.edit_profile), tint = c.primary.accent)
-                    } else {
-                        Text(
-                            profile.name.first().uppercase(),
-                            color = c.primary.onContainer,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                        )
-                    }
-                }
-            }
+            RoundButton(Icons.Rounded.Settings, stringResource(R.string.nav_settings), onSettings, size = 44.dp)
         }
-
-        WeeklyChangeWidget(weekly, daily, weekOffset, composition, onPrev, onNext)
 
         val logged = daily.keys
             .filter { !it.isBefore(selected) && it.isBefore(selected.plusWeeks(1)) }
-            .map { java.time.temporal.ChronoUnit.DAYS.between(selected, it).toInt() }
+            .map { ChronoUnit.DAYS.between(selected, it).toInt() }
             .toSet()
+        WeekDialHero(weekly, logged, today, weekOffset, onPrev, onNext)
+
+        val daysSince = latest?.let { ChronoUnit.DAYS.between(it.date(), today).toInt() }
+        if (daysSince == null || daysSince >= 7) {
+            WeighInDueCard(daysSince, reminder, onOpenScale)
+        }
 
         Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            WeighInsWidget(selected, today, logged, Modifier.weight(1f).fillMaxHeight())
-            GoalWidget(first?.kg, latest?.kg, profile.goalKg, Modifier.weight(1f).fillMaxHeight(), onProfile)
+            LatestTile(latest, daily, Modifier.weight(1f).fillMaxHeight())
+            GoalTile(first?.kg, latest?.kg, profile.goalKg, Modifier.weight(1f).fillMaxHeight(), onProfile)
         }
-
-        val window = latest?.let { l ->
-            val end = l.date()
-            daily.filterKeys { !it.isBefore(end.minusDays(27)) && !it.isAfter(end) }.values + l.kg
-        }
-        LatestWidget(latest, window?.min(), window?.max())
 
         // -------- Body Composition Suite (Xiaomi Scale 2 Sensors) --------
-        Row(
-            Modifier.fillMaxWidth().padding(top = 6.dp, start = 4.dp, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text("Body composition", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = c.ink, modifier = Modifier.weight(1f))
-            Text("Xiaomi Scale 2", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.muted)
-        }
+        SectionLabel("Body composition", "Xiaomi Scale 2")
 
         when {
             composition != null -> {
@@ -447,42 +456,175 @@ private fun HomePage(
     }
 }
 
-// ---------------- Progress Page (Multi-metric Google Health Trends) ----------------
+/** Big white timer-style tile: dotted week dial, dot-matrix change in the middle, × / ● style controls. */
+@Composable
+private fun WeekDialHero(
+    weekly: WeeklyProgress,
+    logged: Set<Int>,
+    today: LocalDate,
+    offset: Int,
+    onPrev: () -> Unit,
+    onNext: () -> Unit,
+) {
+    val c = LocalGrav.current
+    val loss = weekly.lostKg
+    val isCurrent = offset == 0
+    val dotsPerDay = 8
+    val elapsed = if (isCurrent) (ChronoUnit.DAYS.between(weekly.start, today) + 1).toFloat() / 7f else 1f
+    // A weigh-in lights the middle dot of its day segment in ink.
+    val marks = logged.map { it * dotsPerDay + dotsPerDay / 2 }.toSet()
+    val label = when {
+        loss == null -> "WEEKLY CHANGE"
+        abs(loss) < 0.05 -> "STEADY"
+        loss > 0 -> "KG LOST"
+        else -> "KG GAINED"
+    }
+    val value = when {
+        loss == null -> "--.-"
+        abs(loss) < 0.05 -> "0.0"
+        else -> kg1(abs(loss))
+    }
 
-private enum class TrendMetric(val label: String, val unit: String, val category: MetricCategory) {
-    Weight("Weight", "KG", MetricCategory.Weight),
-    BodyFat("Body Fat", "%", MetricCategory.Fat),
-    Muscle("Muscle", "KG", MetricCategory.Muscle),
-    Water("Water", "%", MetricCategory.Water),
-    Bmi("BMI", "", MetricCategory.Vitality),
+    Widget(cornerRadius = 36.dp, padding = 18.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                when (offset) { 0 -> stringResource(R.string.week_this); -1 -> stringResource(R.string.week_last); else -> stringResource(R.string.week_other) },
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = c.ink,
+                modifier = Modifier.weight(1f),
+            )
+            if (isCurrent) {
+                SignalDot()
+                Spacer(Modifier.width(6.dp))
+                WidgetLabel(stringResource(R.string.so_far), c.muted)
+            }
+        }
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(8.dp), contentAlignment = Alignment.Center) {
+            DottedDial(progress = elapsed, dots = 7 * dotsPerDay, marks = marks, modifier = Modifier.fillMaxSize())
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                WidgetLabel(label, c.muted)
+                Spacer(Modifier.height(10.dp))
+                AnimatedContent(value, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "heroValue") { v ->
+                    DotText(v, pitch = 9.dp, color = c.ink, unlit = c.faint.copy(alpha = 0.6f))
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    weekly.average?.let { "avg ${kg1(it)} kg · ${weekly.count} weigh-ins" } ?: "no weigh-ins yet",
+                    color = c.muted,
+                    fontSize = 13.sp,
+                    style = Tabular,
+                )
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RoundButton(Icons.Rounded.ChevronLeft, stringResource(R.string.week_prev), onPrev)
+            Text(
+                "${weekly.start.format(dayFormat)} – ${weekly.start.plusDays(6).format(dayFormat)}",
+                color = c.ink,
+                fontSize = 14.sp,
+                style = Tabular,
+                modifier = Modifier.weight(1f),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+            RoundButton(Icons.Rounded.ChevronRight, stringResource(R.string.week_next), onNext, filled = !isCurrent, enabled = !isCurrent)
+        }
+    }
 }
 
 @Composable
-private fun ProgressPage(readings: List<Reading>, profile: UserProfile, today: LocalDate, padding: PaddingValues) {
+private fun WeighInDueCard(daysSince: Int?, reminder: ReminderSettings, onOpenScale: () -> Unit) {
     val c = LocalGrav.current
-    var selectedMetric by rememberSaveable { mutableStateOf(TrendMetric.Weight) }
-    val weeks = (5 downTo 0).map { weeklyProgress(readings, weekStart(today).minusWeeks(it.toLong())) }
-
-    val dailySeries = remember(readings, profile, selectedMetric, today) {
-        when (selectedMetric) {
-            TrendMetric.Weight -> dailyAverages(readings)
-            TrendMetric.Bmi -> readings.groupBy { it.date() }.mapNotNull { (d, rows) ->
-                computeBasicBmi(rows.map { it.kg }.average(), profile)?.let { d to it.bmi }
-            }.toMap()
-            else -> readings.filter { it.impedance != null }.groupBy { it.date() }.mapNotNull { (d, rows) ->
-                val vals = rows.mapNotNull { r ->
-                    r.impedance?.let { imp -> computeBodyComposition(r.kg, imp, profile, today) }?.let { comp ->
-                        when (selectedMetric) {
-                            TrendMetric.BodyFat -> comp.bodyFatPct
-                            TrendMetric.Muscle -> comp.skeletalMuscleKg
-                            TrendMetric.Water -> comp.bodyWaterPct
-                            else -> comp.weightKg
-                        }
-                    }
+    Widget(cornerRadius = 30.dp, onClick = onOpenScale) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SignalDot()
+                    Spacer(Modifier.width(6.dp))
+                    WidgetLabel("Weigh-in due", c.primary.accent)
                 }
-                vals.takeIf { it.isNotEmpty() }?.let { d to it.average() }
-            }.toMap()
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    if (daysSince == null) "Take your first weigh-in" else "It's been $daysSince days",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = c.ink,
+                )
+                Text(
+                    if (reminder.enabled) "Weekly reminder · ${reminder.day.getDisplayName(JTextStyle.FULL, Locale.getDefault())} ${"%02d:%02d".format(reminder.hour, reminder.minute)}"
+                    else "Turn on the weekly reminder in Settings",
+                    color = c.muted,
+                    fontSize = 12.sp,
+                )
+            }
+            RoundButton(Icons.Rounded.MonitorWeight, stringResource(R.string.nav_scale), onOpenScale, filled = true, size = 52.dp)
         }
+    }
+}
+
+@Composable
+private fun LatestTile(latest: Reading?, daily: Map<LocalDate, Double>, modifier: Modifier) {
+    val c = LocalGrav.current
+    Widget(modifier, cornerRadius = 30.dp) {
+        WidgetLabel(stringResource(R.string.widget_latest), c.muted)
+        Spacer(Modifier.height(14.dp))
+        DotText(latest?.let { kg1(it.kg) } ?: "--.-", pitch = 5.dp, color = c.ink)
+        Spacer(Modifier.height(6.dp))
+        Text("kg", color = c.muted, fontSize = 12.sp)
+        Spacer(Modifier.weight(1f))
+        // 14 day dots: filled where a weigh-in exists.
+        val end = latest?.date() ?: LocalDate.now()
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 12.dp)) {
+            (13 downTo 0).forEach { back ->
+                val has = daily.containsKey(end.minusDays(back.toLong()))
+                Box(Modifier.size(6.dp).background(if (has) c.ink else c.faint, CircleShape))
+            }
+        }
+        Text(latest?.date()?.format(dayFormat) ?: "No readings", color = c.muted, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+    }
+}
+
+@Composable
+private fun GoalTile(first: Double?, latest: Double?, goal: Double?, modifier: Modifier, onClick: () -> Unit) {
+    val c = LocalGrav.current
+    val fraction = if (first != null && latest != null && goal != null && abs(first - goal) > 0.01) {
+        ((first - latest) / (first - goal)).toFloat().coerceIn(0f, 1f)
+    } else 0f
+    Widget(modifier, cornerRadius = 30.dp, onClick = onClick) {
+        WidgetLabel(stringResource(R.string.widget_goal), c.muted)
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(top = 6.dp), contentAlignment = Alignment.Center) {
+            DottedDial(progress = fraction, dots = 40, ticks = false, modifier = Modifier.fillMaxSize())
+            if (goal == null) {
+                Text(stringResource(R.string.set_goal), color = c.primary.accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            } else {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    DotText("${(fraction * 100).toInt()}%", pitch = 4.dp, color = c.ink)
+                    Text("to ${kg1(goal)} kg", color = c.muted, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+                }
+            }
+        }
+    }
+}
+
+// ---------------- Settings (essentials only) ----------------
+
+@Composable
+private fun SettingsPage(
+    profile: UserProfile,
+    reminder: ReminderSettings,
+    padding: PaddingValues,
+    onBack: () -> Unit,
+    onEditProfile: () -> Unit,
+    onReminder: (ReminderSettings) -> Unit,
+) {
+    val c = LocalGrav.current
+    val context = LocalContext.current
+    val scalePrefs = remember { context.getSharedPreferences("scale", Context.MODE_PRIVATE) }
+    var savedScaleAddress by remember { mutableStateOf(scalePrefs.getString("address", null)) }
+    var notifyDenied by remember { mutableStateOf(false) }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        notifyDenied = !granted
+        onReminder(reminder.copy(enabled = granted))
     }
 
     Column(
@@ -490,229 +632,142 @@ private fun ProgressPage(readings: List<Reading>, profile: UserProfile, today: L
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(padding)
-            .padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        PageTitle(stringResource(R.string.nav_progress), stringResource(R.string.progress_subtitle))
-
-        // Google Health-style expressive metric selector chips
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            TrendMetric.entries.forEach { metric ->
-                val active = metric == selectedMetric
-                val tone = c.forCategory(metric.category)
-                Surface(
-                    onClick = { selectedMetric = metric },
-                    shape = CircleShape,
-                    color = if (active) tone.accent else c.card,
-                    contentColor = if (active) c.onAccent else c.ink,
-                ) {
-                    Text(
-                        metric.label,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-            }
-        }
-
-        TrendWidget(
-            title = selectedMetric.label,
-            unit = selectedMetric.unit,
-            tone = c.forCategory(selectedMetric.category),
-            daily = dailySeries,
-            end = today,
-        )
-
-        WeeklyBarsWidget(weeks)
-
-        // M3 Expressive grouped Week-by-Week cards
-        Text(
-            stringResource(R.string.week_by_week).uppercase(),
-            color = c.muted,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.8.sp,
-            modifier = Modifier.padding(start = 6.dp, top = 2.dp),
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            val totalWeeks = 8
-            (0 until totalWeeks).forEach { i ->
-                val w = weeklyProgress(readings, weekStart(today).minusWeeks(i.toLong()))
-                val l = w.lostKg
-                val deltaTone = when {
-                    l == null -> null
-                    abs(l) < 0.05 -> c.water
-                    l > 0 -> c.vitality
-                    else -> c.metabolism
-                }
-                Surface(shape = groupedItemShape(i, totalWeeks), color = c.card, contentColor = c.ink) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                if (i == 0) "This week so far" else "${w.start.format(dayFormat)} – ${w.start.plusDays(6).format(dayFormat)}",
-                                fontWeight = FontWeight.Bold,
-                                color = c.ink,
-                                fontSize = 15.sp,
-                            )
-                            Text(
-                                "${w.count} weigh-ins · " + (w.average?.let { "avg ${kg1(it)} kg" } ?: "no readings"),
-                                color = c.muted,
-                                fontSize = 12.sp,
-                                style = Tabular,
-                            )
-                        }
-                        if (deltaTone != null && l != null) {
-                            StatusPill(
-                                text = when {
-                                    abs(l) < 0.05 -> "±0.0"
-                                    l > 0 -> "−${kg1(l)}"
-                                    else -> "+${kg1(abs(l))}"
-                                },
-                                color = deltaTone.accent,
-                                containerColor = deltaTone.container,
-                                showDot = false,
-                            )
-                        } else {
-                            Text("—", color = c.muted, fontWeight = FontWeight.Bold, style = Tabular)
-                        }
-                    }
-                }
-            }
-        }
-
-        Text(
-            stringResource(R.string.progress_note),
-            color = c.muted,
-            fontSize = 12.sp,
-            lineHeight = 18.sp,
-            modifier = Modifier.padding(horizontal = 4.dp),
-        )
-    }
-}
-
-// ---------------- History Page (Expressive Grouped Cards + BIA Chips) ----------------
-
-@Composable
-private fun HistoryPage(
-    readings: List<Reading>,
-    profile: UserProfile,
-    saving: Boolean,
-    padding: PaddingValues,
-    onAdd: () -> Unit,
-    onInspect: (Reading) -> Unit,
-    onDelete: (Reading) -> Unit,
-) {
-    val c = LocalGrav.current
-    val groups = remember(readings) { readings.groupBy { it.date() }.toList() }
-
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(
-            start = 20.dp,
-            end = 20.dp,
-            top = padding.calculateTopPadding(),
-            bottom = padding.calculateBottomPadding(),
-        ),
+            .padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
-            PageTitle(
-                stringResource(R.string.nav_history),
-                "${readings.size} ${if (readings.size == 1) "reading" else "readings"} · stored on this device",
-            ) {
-                Button(
-                    onClick = onAdd,
-                    enabled = !saving,
-                    shape = CircleShape,
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                ) {
-                    Icon(Icons.Rounded.Add, null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.add_weighin), fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+            RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onBack, size = 44.dp)
+        }
+        PageTitle(stringResource(R.string.nav_settings), "GRAV ${BuildConfig.VERSION_NAME}")
+
+        // Profile
+        Widget(cornerRadius = 30.dp, onClick = onEditProfile) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(48.dp).background(c.ink, CircleShape), contentAlignment = Alignment.Center) {
+                    if (profile.name.isBlank()) Icon(Icons.Rounded.Person, null, tint = c.bg)
+                    else Text(profile.name.first().uppercase(), color = c.bg, fontSize = 20.sp, fontWeight = FontWeight.Medium)
                 }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(profile.name.ifBlank { "Your profile" }, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = c.ink)
+                    val summary = buildList {
+                        profile.goalKg?.let { add("Goal ${kg1(it)} kg") }
+                        profile.heightCm?.let { add("${it.toInt()} cm") }
+                        profile.age()?.let { add("$it yrs") }
+                        profile.sex?.let { add(it.label) }
+                    }.joinToString(" · ")
+                    Text(summary.ifBlank { "Goal, height, age and sex" }, fontSize = 12.sp, color = c.muted)
+                }
+                Icon(Icons.Rounded.ChevronRight, null, tint = c.muted)
             }
         }
 
-        if (readings.isEmpty()) {
-            item {
-                Widget(containerColor = c.primary.container, contentColor = c.primary.onContainer, cornerRadius = 28.dp) {
-                    WidgetLabel(stringResource(R.string.history_empty_label), c.primary.accent)
-                    Spacer(Modifier.height(6.dp))
-                    Text("Your health timeline starts here.", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
-                    Spacer(Modifier.height(4.dp))
-                    Text(stringResource(R.string.history_empty_body), color = c.primary.onContainer.copy(alpha = 0.8f), fontSize = 14.sp)
+        // Weekly reminder
+        Widget(cornerRadius = 30.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Weekly weigh-in reminder", fontSize = 16.sp, fontWeight = FontWeight.Medium, color = c.ink)
+                    Text(
+                        when {
+                            notifyDenied -> "Notifications are blocked for GRAV"
+                            reminder.enabled -> "Every ${reminder.day.getDisplayName(JTextStyle.FULL, Locale.getDefault())} at ${"%02d:%02d".format(reminder.hour, reminder.minute)}"
+                            else -> "Off"
+                        },
+                        fontSize = 12.sp,
+                        color = if (notifyDenied) c.danger else c.muted,
+                    )
                 }
-            }
-        }
-
-        items(groups, key = { it.first.toString() }) { (date, rows) ->
-            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)),
-                    color = c.muted,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(start = 6.dp, bottom = 4.dp),
+                Switch(
+                    checked = reminder.enabled,
+                    onCheckedChange = { on ->
+                        if (on && Build.VERSION.SDK_INT >= 33 && !WeighInReminder.canNotify(context)) {
+                            permission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                        } else {
+                            notifyDenied = false
+                            onReminder(reminder.copy(enabled = on))
+                        }
+                    },
+                    colors = SwitchDefaults.colors(
+                        checkedTrackColor = c.primary.accent,
+                        checkedThumbColor = Color.White,
+                        uncheckedTrackColor = c.cardTonal,
+                        uncheckedThumbColor = c.muted,
+                        uncheckedBorderColor = c.faint,
+                    ),
                 )
-                rows.forEachIndexed { i, row ->
-                    val comp = remember(row, profile) {
-                        row.impedance?.let { computeBodyComposition(row.kg, it, profile, row.date()) }
-                    }
-                    Surface(
-                        shape = groupedItemShape(i, rows.size),
-                        color = c.card,
-                        contentColor = c.ink,
-                        onClick = { onInspect(row) },
-                    ) {
-                        Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
-                                    Text("${kg1(row.kg)} kg", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, style = Tabular, color = c.ink)
-                                    Text(
-                                        Instant.ofEpochMilli(row.timestamp).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("HH:mm")),
-                                        color = c.muted,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium,
-                                    )
-                                }
-                                val (label, tone) = when (row.source) {
-                                    "Xiaomi" -> "Scale 2" to c.water
-                                    else -> "Manual" to c.muscle
-                                }
-                                StatusPill(label, tone.accent, tone.container, showDot = false)
-                                Spacer(Modifier.width(4.dp))
-                                IconButton(onClick = { onDelete(row) }, enabled = !saving) {
-                                    Icon(Icons.Outlined.DeleteOutline, "Delete ${kg1(row.kg)} kg reading", tint = c.muted)
-                                }
-                            }
-                            if (comp != null) {
-                                Spacer(Modifier.height(8.dp))
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    MiniChip("${kg1(comp.bodyFatPct)}% fat", c.fat)
-                                    MiniChip("${kg1(comp.skeletalMuscleKg)} kg muscle", c.muscle)
-                                    MiniChip("${kg1(comp.bodyWaterPct)}% water", c.water)
-                                }
-                            } else if (row.impedance != null) {
-                                Spacer(Modifier.height(6.dp))
-                                MiniChip("BIA ${row.impedance} Ω", c.primary)
-                            }
+            }
+            if (reminder.enabled) {
+                Spacer(Modifier.height(14.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                    DayOfWeek.entries.forEach { d ->
+                        val on = d == reminder.day
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .aspectRatio(1f)
+                                .clip(CircleShape)
+                                .background(if (on) c.ink else c.cardTonal)
+                                .clickable { onReminder(reminder.copy(day = d)) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                d.getDisplayName(JTextStyle.NARROW, Locale.getDefault()),
+                                color = if (on) c.bg else c.ink,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                            )
                         }
                     }
                 }
+                Spacer(Modifier.height(10.dp))
+                Surface(
+                    onClick = {
+                        TimePickerDialog(context, { _, h, m -> onReminder(reminder.copy(hour = h, minute = m)) }, reminder.hour, reminder.minute, true).show()
+                    },
+                    shape = CircleShape,
+                    color = c.cardTonal,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.Schedule, null, tint = c.ink, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(10.dp))
+                        Text("Time", color = c.ink, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        DotText("%02d:%02d".format(reminder.hour, reminder.minute), pitch = 3.dp, color = c.ink)
+                    }
+                }
             }
         }
+
+        // Scale
+        if (savedScaleAddress != null) {
+            Widget(cornerRadius = 30.dp) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Xiaomi Scale 2", fontSize = 16.sp, fontWeight = FontWeight.Medium, color = c.ink)
+                        Text("Paired ··${savedScaleAddress?.takeLast(5)}", fontSize = 12.sp, color = c.muted)
+                    }
+                    TextButton(onClick = {
+                        scalePrefs.edit { remove("address") }
+                        savedScaleAddress = null
+                    }) { Text("Forget", color = c.danger, fontWeight = FontWeight.Medium) }
+                }
+            }
+        }
+
+        UpdateCard()
+
+        Text(
+            "Kilograms · weeks start Monday · everything stays on this device",
+            color = c.muted,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(horizontal = 6.dp),
+        )
     }
 }
 
+
 @Composable
-private fun MiniChip(text: String, tone: ExpressiveTone) {
+internal fun MiniChip(text: String, tone: ExpressiveTone) {
     Text(
         text,
         color = tone.accent,
@@ -729,7 +784,7 @@ private fun MiniChip(text: String, tone: ExpressiveTone) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ReadingBreakdownSheet(
+internal fun ReadingBreakdownSheet(
     reading: Reading,
     profile: UserProfile,
     onDismiss: () -> Unit,
@@ -819,260 +874,6 @@ private fun ReadingBreakdownSheet(
                 Text("This weigh-in did not include BIA impedance data.", color = c.muted, fontSize = 13.sp)
             } else {
                 Text("Add your height, age, and sex in Settings to view BMI and body composition metrics.", color = c.muted, fontSize = 13.sp)
-            }
-        }
-    }
-}
-
-// ---------------- Settings Page (Revamped M3 Expressive — No Demo, No Export) ----------------
-
-@Composable
-private fun SettingsPage(
-    profile: UserProfile,
-    padding: PaddingValues,
-    onEditProfile: () -> Unit,
-) {
-    val c = LocalGrav.current
-    val context = LocalContext.current
-    val scalePrefs = remember { context.getSharedPreferences("scale", Context.MODE_PRIVATE) }
-    var savedScaleAddress by remember { mutableStateOf(scalePrefs.getString("address", null)) }
-    var forgotten by remember { mutableStateOf(false) }
-    var showBiaGuide by remember { mutableStateOf(false) }
-
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(padding)
-            .padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        PageTitle(stringResource(R.string.nav_settings), "Profile, Xiaomi Scale 2 & app")
-
-        // Expressive Profile Hero Card
-        Widget(
-            containerColor = c.primary.container,
-            contentColor = c.primary.onContainer,
-            cornerRadius = 30.dp,
-            onClick = onEditProfile,
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.size(56.dp).clip(scallopedShape(10, 0.08f)).background(c.primary.accent),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (profile.name.isBlank()) {
-                        Icon(Icons.Rounded.Person, null, tint = c.onAccent, modifier = Modifier.size(28.dp))
-                    } else {
-                        Text(profile.name.first().uppercase(), color = c.onAccent, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
-                    }
-                }
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        profile.name.ifBlank { "Set up your body profile" },
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = c.primary.onContainer,
-                    )
-                    val summary = buildList {
-                        profile.heightCm?.let { add("${it.toInt()} cm") }
-                        profile.age()?.let { add("$it yrs") }
-                        profile.sex?.let { add(it.label) }
-                        profile.goalKg?.let { add("Goal ${kg1(it)} kg") }
-                    }.joinToString(" · ")
-                    Text(
-                        summary.ifBlank { "Add height, age, sex & goal for full BIA" },
-                        fontSize = 13.sp,
-                        color = c.primary.onContainer.copy(alpha = 0.78f),
-                        fontWeight = FontWeight.Medium,
-                    )
-                }
-                Surface(
-                    shape = CircleShape,
-                    color = c.primary.onContainer.copy(alpha = 0.12f),
-                    modifier = Modifier.size(38.dp),
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Rounded.Edit, "Edit profile", tint = c.primary.onContainer, modifier = Modifier.size(18.dp))
-                    }
-                }
-            }
-        }
-
-        // Section 1: Body Profile (M3 Expressive grouped card rows)
-        SettingsSectionLabel("Body profile & biometrics")
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            val profileRows = listOf(
-                Triple(Icons.Rounded.Flag, c.vitality, "Goal weight" to (profile.goalKg?.let { "${kg1(it)} kg target" } ?: "Not set · tap to add")),
-                Triple(Icons.Rounded.Height, c.primary, "Height" to (profile.heightCm?.let { "${it.toInt()} cm" + (profile.idealWeightKg?.let { id -> " · Ideal ${kg1(id)} kg" } ?: "") } ?: "Required for BMI & BIA")),
-                Triple(Icons.Rounded.Cake, c.muscle, "Birth year" to (profile.birthYear?.let { "$it (${profile.age()} years old)" } ?: "Required for muscle & metabolic age")),
-                Triple(Icons.Rounded.Wc, c.water, "Biological sex" to (profile.sex?.label ?: "Required for BIA equations")),
-            )
-            profileRows.forEachIndexed { idx, (icon, tone, pair) ->
-                GroupedSettingRow(
-                    shape = groupedItemShape(idx, profileRows.size),
-                    icon = icon,
-                    tone = tone,
-                    title = pair.first,
-                    subtitle = pair.second,
-                    onClick = onEditProfile,
-                )
-            }
-        }
-
-        // Section 2: Xiaomi Scale 2 Hardware & Sensors
-        SettingsSectionLabel("Xiaomi Scale 2")
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            GroupedSettingRow(
-                shape = groupedItemShape(0, 3),
-                icon = Icons.Rounded.BluetoothConnected,
-                tone = c.water,
-                title = "Paired scale",
-                subtitle = savedScaleAddress?.let { "Saved scale ··${it.takeLast(5)}" } ?: "Auto-pairs on your first weigh-in in Scale tab",
-                onClick = {},
-                showChevron = false,
-            )
-            GroupedSettingRow(
-                shape = groupedItemShape(1, 3),
-                icon = Icons.Rounded.BluetoothDisabled,
-                tone = c.metabolism,
-                title = "Forget saved scale",
-                subtitle = when {
-                    forgotten -> "Done. Next scale you step on will be saved."
-                    savedScaleAddress != null -> "Switch to a different Xiaomi Scale 2"
-                    else -> "No scale bound yet"
-                },
-                enabled = savedScaleAddress != null,
-                onClick = {
-                    scalePrefs.edit { remove("address") }
-                    savedScaleAddress = null
-                    forgotten = true
-                },
-            )
-            GroupedSettingRow(
-                shape = groupedItemShape(2, 3),
-                icon = Icons.Rounded.Sensors,
-                tone = c.muscle,
-                title = "About BIA sensors & formulas",
-                subtitle = "Sun et al. (2003), Janssen et al. (2000), Katch-McArdle",
-                onClick = { showBiaGuide = true },
-            )
-        }
-
-        // Section 3: App & Privacy
-        SettingsSectionLabel("App & privacy")
-        UpdateCard()
-
-        Widget(containerColor = c.vitality.container, contentColor = c.vitality.onContainer, cornerRadius = 26.dp) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.size(38.dp).clip(cloverShape()).background(c.vitality.accent),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Rounded.VerifiedUser, null, tint = c.onAccent, modifier = Modifier.size(20.dp))
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    WidgetLabel(stringResource(R.string.privacy_label), c.vitality.accent)
-                    Text("Your body. Strictly on-device.", fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            Text(
-                "No account, no ads, no cloud tracking. Every weigh-in, raw BIA impedance, and biometric calculation stays privately on this device.",
-                color = c.vitality.onContainer.copy(alpha = 0.82f),
-                fontSize = 13.sp,
-                lineHeight = 19.sp,
-            )
-        }
-
-        Text(
-            "GRAV ${BuildConfig.VERSION_NAME} · Kilograms · Weeks start Monday",
-            color = c.muted,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.padding(horizontal = 6.dp),
-        )
-    }
-
-    if (showBiaGuide) {
-        AlertDialog(
-            onDismissRequest = { showBiaGuide = false },
-            shape = RoundedCornerShape(28.dp),
-            title = { Text("Xiaomi Scale 2 BIA Sensors", fontWeight = FontWeight.Bold) },
-            text = {
-                Text(
-                    "When you stand barefoot on the four metal ITO pads, your Xiaomi Mi Body Composition Scale 2 measures both weight (50 g precision) and 50 kHz electrical impedance (Ω).\n\n" +
-                        "GRAV computes all 13 body metrics locally on-device using peer-reviewed BIA equations:\n" +
-                        "• Fat-Free Mass, Body Fat & Water: Sun et al. (2003)\n" +
-                        "• Skeletal Muscle Mass: Janssen et al. (2000)\n" +
-                        "• Basal Metabolic Rate: Katch-McArdle (FFM)\n\n" +
-                        "Note: BIA estimates are for personal fitness tracking, not medical diagnosis.",
-                    fontSize = 13.sp,
-                    lineHeight = 19.sp,
-                )
-            },
-            confirmButton = {
-                Button(onClick = { showBiaGuide = false }, shape = CircleShape) { Text("Close") }
-            },
-        )
-    }
-}
-
-@Composable
-private fun SettingsSectionLabel(text: String) {
-    Text(
-        text.uppercase(),
-        color = LocalGrav.current.muted,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.8.sp,
-        modifier = Modifier.padding(start = 6.dp, top = 4.dp),
-    )
-}
-
-@Composable
-private fun GroupedSettingRow(
-    shape: RoundedCornerShape,
-    icon: ImageVector,
-    tone: ExpressiveTone,
-    title: String,
-    subtitle: String,
-    enabled: Boolean = true,
-    showChevron: Boolean = true,
-    onClick: () -> Unit,
-) {
-    val c = LocalGrav.current
-    Surface(
-        shape = shape,
-        color = c.card,
-        contentColor = c.ink,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clickable(enabled = enabled, onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                Modifier
-                    .size(40.dp)
-                    .clip(cloverShape())
-                    .background(if (enabled) tone.container else c.cardTonal),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(icon, null, tint = if (enabled) tone.accent else c.muted, modifier = Modifier.size(20.dp))
-            }
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = if (enabled) c.ink else c.muted)
-                Text(subtitle, color = c.muted, fontSize = 12.sp)
-            }
-            if (showChevron) {
-                Icon(Icons.Rounded.ChevronRight, null, tint = c.muted)
             }
         }
     }
