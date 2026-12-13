@@ -62,7 +62,6 @@ fun ScaleScreen(
     onSave: (kg: Double, timestamp: Long, impedance: Int?, onInserted: (Long) -> Unit) -> Unit,
     onAttachImpedance: (id: Long, impedance: Int) -> Unit,
     onUndo: (Long) -> Unit,
-    onManual: () -> Unit,
 ) {
     val c = LocalGrav.current
     val context = LocalContext.current
@@ -334,17 +333,6 @@ fun ScaleScreen(
                 shape = CircleShape,
             ) { Text(stringResource(R.string.scale_retry), fontWeight = FontWeight.Bold) }
             else -> Unit
-        }
-
-        FilledTonalButton(
-            onClick = onManual,
-            modifier = Modifier.fillMaxWidth().height(54.dp),
-            shape = CircleShape,
-            colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.cardTonal, contentColor = c.ink),
-        ) {
-            Icon(Icons.Rounded.Edit, null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.enter_manually), fontWeight = FontWeight.Bold)
         }
 
         // Picture tip: bare feet stepping onto the pads, with a short line of small text under it.

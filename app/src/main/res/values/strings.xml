@@ -59,7 +59,6 @@
     <string name="undo">Undo</string>
     <string name="scale_allow">Allow Bluetooth</string>
     <string name="scale_retry">Try again</string>
-    <string name="enter_manually">Enter manually</string>
     <string name="scale_footnote">Take off socks and shoes. Put each foot on two metal circles and stand still until the number stops blinking.</string>
     <!-- In-app updates (GitHub Releases, manual only) -->
     <string name="update_title">App updates</string>

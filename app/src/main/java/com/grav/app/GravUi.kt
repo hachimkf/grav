@@ -196,7 +196,6 @@ fun GravApp(
                                     onUndo = { ts ->
                                         readings.firstOrNull { it.timestamp == ts && it.source == "Xiaomi" }?.let { onDelete(it.id) }
                                     },
-                                    onManual = { add = true },
                                 )
                                 GravTab.History -> HistoryPage(
                                     readings = readings,

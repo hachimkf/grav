@@ -1,56 +1,6 @@
 {
- "version": 1,
+ "version": 2,
  "exercises": [
-  {
-   "id": "march",
-   "name": "March in place",
-   "kind": "warmup",
-   "pattern": "cardio",
-   "lowImpact": true,
-   "equipment": "none",
-   "level": 1,
-   "mode": "time",
-   "amount": 45,
-   "steps": [
-    "Stand tall with your arms relaxed.",
-    "Lift one knee to hip height, then the other, at an easy rhythm.",
-    "Swing your arms naturally and breathe steadily."
-   ],
-   "cues": [
-    "Stay tall",
-    "Land softly"
-   ],
-   "textCredit": "Written by GRAV (source text did not match the movement shown)",
-   "frames": [],
-   "sequence": [],
-   "frameMs": 0,
-   "mediaCredit": null
-  },
-  {
-   "id": "arm_circles",
-   "name": "Arm circles",
-   "kind": "warmup",
-   "pattern": "mobility",
-   "lowImpact": true,
-   "equipment": "none",
-   "level": 1,
-   "mode": "time",
-   "amount": 30,
-   "steps": [
-    "Stand with feet hip-width apart and arms out to the sides.",
-    "Draw small circles forward, slowly making them bigger.",
-    "Halfway through, reverse the direction."
-   ],
-   "cues": [
-    "Relax your neck",
-    "Keep circles smooth"
-   ],
-   "textCredit": "Written by GRAV (source text did not match the movement shown)",
-   "frames": [],
-   "sequence": [],
-   "frameMs": 0,
-   "mediaCredit": null
-  },
   {
    "id": "squat_reach",
    "name": "Squat to overhead reach",
@@ -62,16 +12,15 @@
    "mode": "reps",
    "amount": 10,
    "steps": [
-    "Stand with feet shoulder-width apart, toes slightly out.",
-    "Push your hips back and bend your knees into a comfortable squat.",
-    "Stand up and reach both arms overhead.",
-    "Lower your arms and repeat."
+    "Stand with feet shoulder-width apart.",
+    "Sit down into a squat.",
+    "Stand up and reach both arms up high."
    ],
    "cues": [
-    "Heels stay down",
-    "Knees follow toes"
+    "Heels down",
+    "Move slowly"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
     "daily/moves/squat_reach_0.webp",
     "daily/moves/squat_reach_1.webp",
@@ -83,68 +32,132 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #1685 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'squat-to-overhead-reach' (CC BY-SA 4.0, recoloured)"
   },
   {
-   "id": "hip_circles",
-   "name": "Hip circles on all fours",
+   "id": "cat_cow",
+   "name": "Cat-cow",
+   "kind": "warmup",
+   "pattern": "mobility",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Get on hands and knees.",
+    "Round your back up like a cat.",
+    "Then let your belly drop and look up."
+   ],
+   "cues": [
+    "Breathe with each move",
+    "Go slow"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/cat_cow_0.webp",
+    "daily/moves/cat_cow_1.webp",
+    "daily/moves/cat_cow_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'cat-cow-stretch' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "leg_swings",
+   "name": "Leg swings",
+   "kind": "warmup",
+   "pattern": "mobility",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Stand tall, hold a wall if you need.",
+    "Swing one leg forward and back.",
+    "Do the same with the other leg."
+   ],
+   "cues": [
+    "Keep your body still",
+    "Small swings first"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/leg_swings_0.webp",
+    "daily/moves/leg_swings_1.webp",
+    "daily/moves/leg_swings_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'leg-swings-stretch' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "wrist_prep",
+   "name": "Wrist warm-up",
    "kind": "warmup",
    "pattern": "mobility",
    "lowImpact": true,
    "equipment": "none",
    "level": 1,
    "mode": "time",
-   "amount": 40,
+   "amount": 30,
    "steps": [
-    "Start on hands and knees, hands under shoulders, knees under hips.",
-    "Lift one knee slightly and draw slow circles with it from the hip.",
-    "Switch direction, then switch sides halfway through."
+    "Kneel and put your hands on the floor.",
+    "Gently rock your body forward and back.",
+    "Turn your hands and repeat."
    ],
    "cues": [
-    "Move leg from the hip",
-    "Keep upper body stable",
-    "Smooth, controlled circles"
+    "No pain",
+    "Gentle pressure"
    ],
-   "textCredit": "Written by GRAV (source text did not match the movement shown); cues: free-exercise-db-with-videos (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
-    "daily/moves/hip_circles_0.webp",
-    "daily/moves/hip_circles_1.webp",
-    "daily/moves/hip_circles_2.webp"
+    "daily/moves/wrist_prep_0.webp",
+    "daily/moves/wrist_prep_1.webp"
    ],
    "sequence": [
     0,
-    1,
-    2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #0257 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 800,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'wrist-prep' (CC BY-SA 4.0, recoloured)"
   },
   {
-   "id": "high_knee_wall",
-   "name": "Wall knee drives",
+   "id": "scapular_pushup",
+   "name": "Shoulder blade push-up",
    "kind": "warmup",
-   "pattern": "cardio",
+   "pattern": "push",
    "lowImpact": true,
-   "equipment": "wall",
+   "equipment": "none",
    "level": 1,
-   "mode": "time",
-   "amount": 40,
+   "mode": "reps",
+   "amount": 10,
    "steps": [
-    "Stand facing a wall with your hands on it at chest height.",
-    "Drive one knee up toward your chest, then lower it.",
-    "Alternate legs at a steady pace, staying light on your feet."
+    "Start in a high plank, arms straight.",
+    "Let your chest sink a little between your arms.",
+    "Push the floor away to lift it back up."
    ],
    "cues": [
-    "Keep your chest up",
-    "Brace your core"
+    "Arms stay straight",
+    "Small movement"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
-    "daily/moves/high_knee_wall_0.webp",
-    "daily/moves/high_knee_wall_1.webp",
-    "daily/moves/high_knee_wall_2.webp"
+    "daily/moves/scapular_pushup_0.webp",
+    "daily/moves/scapular_pushup_1.webp",
+    "daily/moves/scapular_pushup_2.webp"
    ],
    "sequence": [
     0,
@@ -152,8 +165,110 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #3636 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'scapular-push-up' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "deep_squat",
+   "name": "Deep squat hold",
+   "kind": "warmup",
+   "pattern": "mobility",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Stand with feet wider than your hips.",
+    "Squat down as low as is comfortable.",
+    "Stay there and breathe."
+   ],
+   "cues": [
+    "Heels down",
+    "Chest up"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/deep_squat_0.webp",
+    "daily/moves/deep_squat_1.webp",
+    "daily/moves/deep_squat_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'deep-squat' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "inchworm",
+   "name": "Inchworm",
+   "kind": "warmup",
+   "pattern": "mobility",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 6,
+   "steps": [
+    "Stand and bend forward to touch the floor.",
+    "Walk your hands out to a plank.",
+    "Walk your hands back and stand up."
+   ],
+   "cues": [
+    "Bend knees if needed",
+    "Slow hands"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/inchworm_0.webp",
+    "daily/moves/inchworm_1.webp",
+    "daily/moves/inchworm_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'inchworm' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "worlds_greatest",
+   "name": "Lunge and twist",
+   "kind": "warmup",
+   "pattern": "mobility",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 6,
+   "steps": [
+    "Step one foot forward into a long lunge.",
+    "Put both hands on the floor.",
+    "Lift one arm to the sky, then switch sides."
+   ],
+   "cues": [
+    "Look at your hand",
+    "Breathe out on the twist"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/worlds_greatest_0.webp",
+    "daily/moves/worlds_greatest_1.webp",
+    "daily/moves/worlds_greatest_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'worlds-greatest-stretch' (CC BY-SA 4.0, recoloured)"
   },
   {
    "id": "wall_pushup",
@@ -166,16 +281,15 @@
    "mode": "reps",
    "amount": 10,
    "steps": [
-    "Stand facing a wall, a little more than arm's length away.",
-    "Place your hands on the wall at shoulder height, slightly wider than your shoulders.",
-    "Bend your elbows to bring your chest toward the wall, body in one straight line.",
-    "Press back to straight arms."
+    "Stand facing a wall, hands on it at chest height.",
+    "Bend your arms and bring your chest to the wall.",
+    "Push back to straight arms."
    ],
    "cues": [
-    "Body in one line",
-    "Lower under control"
+    "Body in a straight line",
+    "Elbows back, not out"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
     "daily/moves/wall_pushup_0.webp",
     "daily/moves/wall_pushup_1.webp",
@@ -187,8 +301,8 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #0659 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'wall-push-up' (CC BY-SA 4.0, recoloured)"
   },
   {
    "id": "incline_pushup",
@@ -197,21 +311,19 @@
    "pattern": "push",
    "lowImpact": true,
    "equipment": "chair",
-   "level": 2,
+   "level": 1,
    "mode": "reps",
    "amount": 8,
    "steps": [
-    "Place your hands on a sturdy chair seat or step, slightly wider than your shoulders.",
-    "Walk your feet back so your body forms a straight line from head to heels.",
-    "Lower your chest toward the edge by bending your elbows.",
-    "Push back up to straight arms."
+    "Put your hands on a steady chair or table.",
+    "Lower your chest to the edge.",
+    "Push back up."
    ],
    "cues": [
-    "Maintain a straight line",
-    "Core engaged",
-    "Exhale as you push up"
+    "Use a chair that won't slide",
+    "Straight body"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
     "daily/moves/incline_pushup_0.webp",
     "daily/moves/incline_pushup_1.webp",
@@ -223,30 +335,29 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #0493 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'incline-push-up' (CC BY-SA 4.0, recoloured)"
   },
   {
    "id": "knee_pushup",
-   "name": "Kneeling push-up",
+   "name": "Knee push-up",
    "kind": "main",
    "pattern": "push",
    "lowImpact": true,
    "equipment": "none",
-   "level": 2,
+   "level": 1,
    "mode": "reps",
    "amount": 8,
    "steps": [
-    "Kneel and place your hands on the floor slightly wider than your shoulders.",
-    "Walk your hands forward until your body is in a line from head to knees.",
-    "Bend your elbows to lower your chest toward the floor.",
-    "Press back up, keeping your hips in line."
+    "Start on your hands and knees, hands under shoulders.",
+    "Lower your chest to the floor.",
+    "Push back up."
    ],
    "cues": [
-    "Hips stay in line",
-    "Elbows angled back"
+    "Hips in line",
+    "Slow down, push up"
    ],
-   "textCredit": "Written by GRAV (source text did not match the movement shown)",
+   "textCredit": "Written by GRAV",
    "frames": [
     "daily/moves/knee_pushup_0.webp",
     "daily/moves/knee_pushup_1.webp",
@@ -258,8 +369,42 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #3211 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'knee-push-up' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "negative_pushup",
+   "name": "Slow push-up",
+   "kind": "main",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 6,
+   "steps": [
+    "Start in a high plank.",
+    "Lower yourself very slowly, about 3 seconds.",
+    "Drop your knees and push back up."
+   ],
+   "cues": [
+    "Count to three on the way down",
+    "Tight belly"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/negative_pushup_0.webp",
+    "daily/moves/negative_pushup_1.webp",
+    "daily/moves/negative_pushup_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'negative-push-up' (CC BY-SA 4.0, recoloured)"
   },
   {
    "id": "pushup",
@@ -268,19 +413,19 @@
    "pattern": "push",
    "lowImpact": true,
    "equipment": "none",
-   "level": 3,
+   "level": 2,
    "mode": "reps",
    "amount": 8,
    "steps": [
-    "Start in a high plank, hands slightly wider than your shoulders.",
-    "Lower your body as one unit until your chest is just above the floor.",
-    "Push back up to the start."
+    "Start in a high plank, hands under shoulders.",
+    "Lower your chest close to the floor.",
+    "Push back up."
    ],
    "cues": [
-    "Body in one line",
-    "Lower under control"
+    "Straight body",
+    "Elbows at a slant"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
     "daily/moves/pushup_0.webp",
     "daily/moves/pushup_1.webp",
@@ -292,33 +437,237 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #0662 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'push-up' (CC BY-SA 4.0, recoloured)"
   },
   {
-   "id": "glute_bridge",
-   "name": "Glute bridge",
+   "id": "wide_pushup",
+   "name": "Wide push-up",
    "kind": "main",
-   "pattern": "hinge",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Put your hands wider than your shoulders.",
+    "Lower your chest to the floor.",
+    "Push back up."
+   ],
+   "cues": [
+    "Straight body",
+    "Control the way down"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/wide_pushup_0.webp",
+    "daily/moves/wide_pushup_1.webp",
+    "daily/moves/wide_pushup_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'wide-push-up' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "diamond_pushup",
+   "name": "Close-hand push-up",
+   "kind": "main",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 6,
+   "steps": [
+    "Put your hands close together under your chest.",
+    "Lower down, elbows close to your body.",
+    "Push back up."
+   ],
+   "cues": [
+    "Elbows in",
+    "Knees down if needed"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/diamond_pushup_0.webp",
+    "daily/moves/diamond_pushup_1.webp",
+    "daily/moves/diamond_pushup_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'diamond-push-up' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "pike_pushup",
+   "name": "Pike push-up",
+   "kind": "main",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 6,
+   "steps": [
+    "Make an upside-down V with hips high.",
+    "Bend your arms and bring your head to the floor.",
+    "Push back up."
+   ],
+   "cues": [
+    "Hips stay high",
+    "Head between hands"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/pike_pushup_0.webp",
+    "daily/moves/pike_pushup_1.webp",
+    "daily/moves/pike_pushup_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'pike-push-up' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "decline_pushup",
+   "name": "Feet-up push-up",
+   "kind": "main",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "chair",
+   "level": 3,
+   "mode": "reps",
+   "amount": 6,
+   "steps": [
+    "Put your feet on a chair, hands on the floor.",
+    "Lower your chest to the floor.",
+    "Push back up."
+   ],
+   "cues": [
+    "Tight belly",
+    "Steady chair"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/decline_pushup_0.webp",
+    "daily/moves/decline_pushup_1.webp",
+    "daily/moves/decline_pushup_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'decline-push-up' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "pushup_tap",
+   "name": "Push-up with shoulder tap",
+   "kind": "main",
+   "pattern": "push",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 6,
+   "steps": [
+    "Do one push-up.",
+    "At the top, touch one shoulder, then the other.",
+    "Repeat."
+   ],
+   "cues": [
+    "Hips still",
+    "Feet wide for balance"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/pushup_tap_0.webp",
+    "daily/moves/pushup_tap_1.webp",
+    "daily/moves/pushup_tap_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'push-up-shoulder-tap' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "assisted_squat",
+   "name": "Squat holding on",
+   "kind": "main",
+   "pattern": "squat",
+   "lowImpact": true,
+   "equipment": "chair",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Hold the back of a chair in front of you.",
+    "Sit your hips back and down.",
+    "Stand back up."
+   ],
+   "cues": [
+    "Use the chair for balance only",
+    "Knees follow toes"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/assisted_squat_0.webp",
+    "daily/moves/assisted_squat_1.webp",
+    "daily/moves/assisted_squat_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'assisted-squat' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "squat",
+   "name": "Squat",
+   "kind": "main",
+   "pattern": "squat",
    "lowImpact": true,
    "equipment": "none",
    "level": 1,
    "mode": "reps",
    "amount": 12,
    "steps": [
-    "Lie on your back, knees bent, feet flat, arms by your sides.",
-    "Squeeze your glutes and lift your hips until knees, hips and shoulders line up.",
-    "Pause at the top, then lower slowly."
+    "Stand with feet shoulder-width apart.",
+    "Sit your hips back and down.",
+    "Stand back up."
    ],
    "cues": [
-    "Push through your heels",
-    "Don't arch your lower back"
+    "Heels down",
+    "Chest up"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
-    "daily/moves/glute_bridge_0.webp",
-    "daily/moves/glute_bridge_1.webp",
-    "daily/moves/glute_bridge_2.webp"
+    "daily/moves/squat_0.webp",
+    "daily/moves/squat_1.webp",
+    "daily/moves/squat_2.webp"
    ],
    "sequence": [
     0,
@@ -326,33 +675,33 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #3013 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bodyweight-squat' (CC BY-SA 4.0, recoloured)"
   },
   {
-   "id": "bridge_march",
-   "name": "Glute bridge march",
+   "id": "wall_sit",
+   "name": "Wall sit",
    "kind": "main",
-   "pattern": "hinge",
+   "pattern": "squat",
    "lowImpact": true,
-   "equipment": "none",
-   "level": 2,
-   "mode": "reps",
-   "amount": 10,
+   "equipment": "wall",
+   "level": 1,
+   "mode": "time",
+   "amount": 30,
    "steps": [
-    "Lift into a glute bridge.",
-    "Keeping your hips level, lift one foot and bring the knee toward your chest.",
-    "Put it down and switch legs. Each lift is one rep."
+    "Lean your back on a wall.",
+    "Slide down until your knees are bent.",
+    "Hold still."
    ],
    "cues": [
-    "Hips stay level",
-    "Slow and controlled"
+    "Knees over ankles",
+    "Keep breathing"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
-    "daily/moves/bridge_march_0.webp",
-    "daily/moves/bridge_march_1.webp",
-    "daily/moves/bridge_march_2.webp"
+    "daily/moves/wall_sit_0.webp",
+    "daily/moves/wall_sit_1.webp",
+    "daily/moves/wall_sit_2.webp"
    ],
    "sequence": [
     0,
@@ -360,8 +709,8 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #3561 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'wall-sit' (CC BY-SA 4.0, recoloured)"
   },
   {
    "id": "split_squat",
@@ -374,15 +723,15 @@
    "mode": "reps",
    "amount": 8,
    "steps": [
-    "Stand in a long stride, one foot about two feet in front of the other.",
-    "Bend both knees to lower straight down until your back knee hovers above the floor.",
-    "Push through your front heel to rise. Do all reps, then switch legs."
+    "Stand with one foot forward, one foot back.",
+    "Lower your back knee toward the floor.",
+    "Push up. Switch legs halfway."
    ],
    "cues": [
-    "Torso upright",
-    "Front knee over ankle"
+    "Front heel down",
+    "Upright body"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
     "daily/moves/split_squat_0.webp",
     "daily/moves/split_squat_1.webp",
@@ -394,33 +743,33 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #2368 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bodyweight-split-squat' (CC BY-SA 4.0, recoloured)"
   },
   {
-   "id": "forward_lunge",
-   "name": "Forward lunge",
+   "id": "lateral_lunge",
+   "name": "Side lunge",
    "kind": "main",
    "pattern": "lunge",
    "lowImpact": true,
    "equipment": "none",
-   "level": 3,
+   "level": 2,
    "mode": "reps",
-   "amount": 10,
+   "amount": 8,
    "steps": [
-    "Stand with feet hip-width apart, hands on hips.",
-    "Step forward and lower until both knees bend to about 90 degrees.",
-    "Push off the front foot to return. Alternate legs."
+    "Stand with feet wide.",
+    "Bend one knee and sit to that side.",
+    "Push back to the middle and switch."
    ],
    "cues": [
-    "Front knee over ankle",
-    "Step back with control"
+    "Other leg straight",
+    "Heels down"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
-    "daily/moves/forward_lunge_0.webp",
-    "daily/moves/forward_lunge_1.webp",
-    "daily/moves/forward_lunge_2.webp"
+    "daily/moves/lateral_lunge_0.webp",
+    "daily/moves/lateral_lunge_1.webp",
+    "daily/moves/lateral_lunge_2.webp"
    ],
    "sequence": [
     0,
@@ -428,8 +777,144 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #3470 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'lateral-lunge' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "curtsy_lunge",
+   "name": "Curtsy lunge",
+   "kind": "main",
+   "pattern": "lunge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Stand tall.",
+    "Step one leg behind and across the other.",
+    "Bend both knees, then come back up. Switch."
+   ],
+   "cues": [
+    "Hips face forward",
+    "Slow and steady"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/curtsy_lunge_0.webp",
+    "daily/moves/curtsy_lunge_1.webp",
+    "daily/moves/curtsy_lunge_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'curtsy-lunge' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "bulgarian_split_squat",
+   "name": "Back-foot-up split squat",
+   "kind": "main",
+   "pattern": "lunge",
+   "lowImpact": true,
+   "equipment": "chair",
+   "level": 3,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Stand in front of a chair, put one foot on it behind you.",
+    "Lower your back knee down.",
+    "Push up. Switch legs halfway."
+   ],
+   "cues": [
+    "Front knee over toes",
+    "Steady chair"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/bulgarian_split_squat_0.webp",
+    "daily/moves/bulgarian_split_squat_1.webp",
+    "daily/moves/bulgarian_split_squat_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bulgarian-split-squat' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "cossack_squat",
+   "name": "Side-to-side squat",
+   "kind": "main",
+   "pattern": "lunge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Stand with feet very wide.",
+    "Sit down over one leg, other leg straight.",
+    "Shift to the other side."
+   ],
+   "cues": [
+    "Heel down on the bent leg",
+    "Go as low as is comfortable"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/cossack_squat_0.webp",
+    "daily/moves/cossack_squat_1.webp",
+    "daily/moves/cossack_squat_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bodyweight-cossack-squat' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "jump_squat",
+   "name": "Jump squat",
+   "kind": "main",
+   "pattern": "squat",
+   "lowImpact": false,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Squat down.",
+    "Jump straight up.",
+    "Land softly and go into the next squat."
+   ],
+   "cues": [
+    "Soft landing",
+    "Knees follow toes"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/jump_squat_0.webp",
+    "daily/moves/jump_squat_1.webp",
+    "daily/moves/jump_squat_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'jump-squat' (CC BY-SA 4.0, recoloured)"
   },
   {
    "id": "calf_raise",
@@ -437,20 +922,20 @@
    "kind": "main",
    "pattern": "legs",
    "lowImpact": true,
-   "equipment": "chair",
+   "equipment": "none",
    "level": 1,
    "mode": "reps",
    "amount": 15,
    "steps": [
-    "Stand tall with one hand on a chair back or wall for balance.",
-    "Rise onto the balls of your feet.",
-    "Pause, then lower your heels slowly."
+    "Stand tall, hold a wall if you need.",
+    "Rise up onto your toes.",
+    "Lower slowly."
    ],
    "cues": [
-    "Rise straight up",
-    "Lower slowly"
+    "Pause at the top",
+    "Slow down"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
     "daily/moves/calf_raise_0.webp",
     "daily/moves/calf_raise_1.webp",
@@ -462,8 +947,416 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #1373 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'calf-raise' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "single_calf_raise",
+   "name": "One-leg calf raise",
+   "kind": "main",
+   "pattern": "legs",
+   "lowImpact": true,
+   "equipment": "wall",
+   "level": 2,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Stand on one foot, hand on a wall.",
+    "Rise up onto your toes.",
+    "Lower slowly. Switch legs halfway."
+   ],
+   "cues": [
+    "Full lift",
+    "Slow down"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/single_calf_raise_0.webp",
+    "daily/moves/single_calf_raise_1.webp",
+    "daily/moves/single_calf_raise_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bodyweight-single-leg-calf-raise' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "glute_bridge",
+   "name": "Glute bridge",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 12,
+   "steps": [
+    "Lie on your back, knees bent, feet flat.",
+    "Push through your heels to lift your hips.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Squeeze at the top",
+    "Ribs down"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/glute_bridge_0.webp",
+    "daily/moves/glute_bridge_1.webp",
+    "daily/moves/glute_bridge_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'glute-bridge' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "frog_pump",
+   "name": "Frog bridge",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 12,
+   "steps": [
+    "Lie on your back, soles of the feet together.",
+    "Lift your hips up.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Squeeze at the top",
+    "Knees relaxed"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/frog_pump_0.webp",
+    "daily/moves/frog_pump_1.webp",
+    "daily/moves/frog_pump_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'frog-pump' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "donkey_kick",
+   "name": "Donkey kick",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Get on hands and knees.",
+    "Lift one bent leg up behind you.",
+    "Lower it. Switch legs halfway."
+   ],
+   "cues": [
+    "Back stays flat",
+    "Slow lift"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/donkey_kick_0.webp",
+    "daily/moves/donkey_kick_1.webp",
+    "daily/moves/donkey_kick_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'donkey-kick' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "fire_hydrant",
+   "name": "Fire hydrant",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Get on hands and knees.",
+    "Lift one bent knee out to the side.",
+    "Lower it. Switch legs halfway."
+   ],
+   "cues": [
+    "Hips level",
+    "Slow lift"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/fire_hydrant_0.webp",
+    "daily/moves/fire_hydrant_1.webp",
+    "daily/moves/fire_hydrant_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'fire-hydrant' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "clamshell",
+   "name": "Clamshell",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 12,
+   "steps": [
+    "Lie on your side, knees bent.",
+    "Keep feet together and open the top knee.",
+    "Close slowly. Switch sides halfway."
+   ],
+   "cues": [
+    "Hips stay still",
+    "Small, slow move"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/clamshell_0.webp",
+    "daily/moves/clamshell_1.webp",
+    "daily/moves/clamshell_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'clamshell' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "side_leg_raise",
+   "name": "Side leg raise",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 12,
+   "steps": [
+    "Lie on your side, legs straight.",
+    "Lift the top leg up.",
+    "Lower slowly. Switch sides halfway."
+   ],
+   "cues": [
+    "Toes point forward",
+    "Slow down"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/side_leg_raise_0.webp",
+    "daily/moves/side_leg_raise_1.webp",
+    "daily/moves/side_leg_raise_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'side-lying-leg-raise' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "bodyweight_rdl",
+   "name": "Hip hinge",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Stand tall, knees soft.",
+    "Push your hips back and lower your chest.",
+    "Stand up by squeezing your hips forward."
+   ],
+   "cues": [
+    "Flat back",
+    "Hands slide down legs"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/bodyweight_rdl_0.webp",
+    "daily/moves/bodyweight_rdl_1.webp",
+    "daily/moves/bodyweight_rdl_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bodyweight-romanian-deadlift' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "superman",
+   "name": "Superman",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Lie on your belly, arms out in front.",
+    "Lift your arms and legs a little.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Look at the floor",
+    "Small lift is fine"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/superman_0.webp",
+    "daily/moves/superman_1.webp",
+    "daily/moves/superman_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'superman' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "bridge_march",
+   "name": "Bridge march",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Lift your hips into a bridge.",
+    "Lift one foot, then the other.",
+    "Keep your hips up the whole time."
+   ],
+   "cues": [
+    "Hips level",
+    "Slow steps"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/bridge_march_0.webp",
+    "daily/moves/bridge_march_1.webp",
+    "daily/moves/bridge_march_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'glute-bridge-march' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "single_leg_deadlift",
+   "name": "One-leg hip hinge",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Stand on one leg.",
+    "Tip forward and lift the other leg behind you.",
+    "Come back up. Switch legs halfway."
+   ],
+   "cues": [
+    "Hold a wall for balance",
+    "Hips square"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/single_leg_deadlift_0.webp",
+    "daily/moves/single_leg_deadlift_1.webp",
+    "daily/moves/single_leg_deadlift_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bodyweight-single-leg-deadlift' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "single_leg_bridge",
+   "name": "One-leg bridge",
+   "kind": "main",
+   "pattern": "hinge",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Lie on your back, one foot on the floor, one leg up.",
+    "Lift your hips.",
+    "Lower slowly. Switch legs halfway."
+   ],
+   "cues": [
+    "Hips level",
+    "Push through the heel"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/single_leg_bridge_0.webp",
+    "daily/moves/single_leg_bridge_1.webp",
+    "daily/moves/single_leg_bridge_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'single-leg-glute-bridge' (CC BY-SA 4.0, recoloured)"
   },
   {
    "id": "dead_bug",
@@ -472,20 +1365,19 @@
    "pattern": "core",
    "lowImpact": true,
    "equipment": "none",
-   "level": 2,
+   "level": 1,
    "mode": "reps",
    "amount": 10,
    "steps": [
-    "Lie on your back, arms pointing to the ceiling, hips and knees bent to 90 degrees.",
-    "Press your lower back gently into the floor.",
-    "Slowly extend one arm overhead and the opposite leg out, just above the floor.",
-    "Return and switch sides. Each side is one rep."
+    "Lie on your back, arms up, knees up.",
+    "Lower one arm and the other leg.",
+    "Come back and switch sides."
    ],
    "cues": [
-    "Lower back stays down",
-    "Move slowly"
+    "Low back stays down",
+    "Breathe out as you reach"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
     "daily/moves/dead_bug_0.webp",
     "daily/moves/dead_bug_1.webp",
@@ -497,136 +1389,8 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #0276 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
-  },
-  {
-   "id": "plank_tap",
-   "name": "Kneeling plank shoulder tap",
-   "kind": "main",
-   "pattern": "core",
-   "lowImpact": true,
-   "equipment": "none",
-   "level": 2,
-   "mode": "reps",
-   "amount": 12,
-   "steps": [
-    "Start on your knees with hands under your shoulders, body in a line from head to knees.",
-    "Lift one hand to tap the opposite shoulder.",
-    "Place it back down and switch. Keep your hips still."
-   ],
-   "cues": [
-    "Hips stay still",
-    "Brace your core"
-   ],
-   "textCredit": "Written by GRAV (source text did not match the movement shown)",
-   "frames": [
-    "daily/moves/plank_tap_0.webp",
-    "daily/moves/plank_tap_1.webp",
-    "daily/moves/plank_tap_2.webp"
-   ],
-   "sequence": [
-    0,
-    1,
-    2,
-    1
-   ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #3239 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
-  },
-  {
-   "id": "side_plank",
-   "name": "Side plank hip lift",
-   "kind": "main",
-   "pattern": "core",
-   "lowImpact": true,
-   "equipment": "none",
-   "level": 3,
-   "mode": "time",
-   "amount": 30,
-   "steps": [
-    "Lie on your side, forearm under your shoulder, legs stacked.",
-    "Lift your hips so your body forms a straight line.",
-    "Lower your hips a little and lift again with control. Switch sides halfway."
-   ],
-   "cues": [
-    "Elbow under shoulder",
-    "Don't let hips sag"
-   ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
-   "frames": [
-    "daily/moves/side_plank_0.webp",
-    "daily/moves/side_plank_1.webp",
-    "daily/moves/side_plank_2.webp"
-   ],
-   "sequence": [
-    0,
-    1,
-    2,
-    1
-   ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #0705 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
-  },
-  {
-   "id": "mountain_climber",
-   "name": "Mountain climber",
-   "kind": "main",
-   "pattern": "cardio",
-   "lowImpact": false,
-   "equipment": "none",
-   "level": 3,
-   "mode": "time",
-   "amount": 30,
-   "steps": [
-    "Start in a high plank, hands under your shoulders.",
-    "Drive one knee toward your chest, then switch legs.",
-    "Keep alternating at a steady pace with your hips low."
-   ],
-   "cues": [
-    "Hips low",
-    "Breathe evenly"
-   ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
-   "frames": [
-    "daily/moves/mountain_climber_0.webp",
-    "daily/moves/mountain_climber_1.webp",
-    "daily/moves/mountain_climber_2.webp"
-   ],
-   "sequence": [
-    0,
-    1,
-    2,
-    1
-   ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #0630 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
-  },
-  {
-   "id": "squat",
-   "name": "Bodyweight squat",
-   "kind": "main",
-   "pattern": "squat",
-   "lowImpact": true,
-   "equipment": "none",
-   "level": 1,
-   "mode": "reps",
-   "amount": 12,
-   "steps": [
-    "Stand with feet shoulder-width apart.",
-    "Push your hips back and bend your knees as if sitting into a chair.",
-    "Go as low as is comfortable with heels down, then stand up."
-   ],
-   "cues": [
-    "Heels stay down",
-    "Knees follow toes",
-    "Chest up"
-   ],
-   "textCredit": "Written by GRAV (source text did not match the movement shown)",
-   "frames": [],
-   "sequence": [],
-   "frameMs": 0,
-   "mediaCredit": null
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'dead-bug' (CC BY-SA 4.0, recoloured)"
   },
   {
    "id": "bird_dog",
@@ -639,23 +1403,746 @@
    "mode": "reps",
    "amount": 10,
    "steps": [
-    "Start on hands and knees.",
-    "Reach one arm forward and the opposite leg back until both are level with your body.",
-    "Pause, return, and switch sides. Each side is one rep."
+    "Get on hands and knees.",
+    "Reach one arm forward and the other leg back.",
+    "Come back and switch sides."
    ],
    "cues": [
-    "Keep your back flat",
+    "Hips level",
     "Move slowly"
    ],
-   "textCredit": "Written by GRAV (source text did not match the movement shown)",
-   "frames": [],
-   "sequence": [],
-   "frameMs": 0,
-   "mediaCredit": null
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/bird_dog_0.webp",
+    "daily/moves/bird_dog_1.webp",
+    "daily/moves/bird_dog_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bird-dog' (CC BY-SA 4.0, recoloured)"
   },
   {
-   "id": "hamstring_stretch",
-   "name": "Standing hamstring stretch",
+   "id": "plank",
+   "name": "Plank",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Rest on your forearms and toes.",
+    "Make your body a straight line.",
+    "Hold still."
+   ],
+   "cues": [
+    "Squeeze your belly",
+    "Knees down if needed"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/plank_0.webp",
+    "daily/moves/plank_1.webp",
+    "daily/moves/plank_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'plank' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "crunch",
+   "name": "Crunch",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 12,
+   "steps": [
+    "Lie on your back, knees bent.",
+    "Lift your head and shoulders up.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Chin off your chest",
+    "Breathe out going up"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/crunch_0.webp",
+    "daily/moves/crunch_1.webp",
+    "daily/moves/crunch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'crunch' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "reverse_crunch",
+   "name": "Reverse crunch",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Lie on your back, knees up.",
+    "Pull your knees to your chest, lifting your hips a little.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "No swinging",
+    "Slow down"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/reverse_crunch_0.webp",
+    "daily/moves/reverse_crunch_1.webp",
+    "daily/moves/reverse_crunch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'reverse-crunch' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "heel_tap",
+   "name": "Heel taps",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "reps",
+   "amount": 16,
+   "steps": [
+    "Lie on your back, knees bent, head lifted.",
+    "Reach one hand to touch the same heel.",
+    "Switch sides."
+   ],
+   "cues": [
+    "Shoulders off the floor",
+    "Small side bends"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/heel_tap_0.webp",
+    "daily/moves/heel_tap_1.webp",
+    "daily/moves/heel_tap_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'heel-tap' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "bear_plank",
+   "name": "Bear hold",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "time",
+   "amount": 25,
+   "steps": [
+    "Get on hands and knees.",
+    "Lift your knees a little off the floor.",
+    "Hold still."
+   ],
+   "cues": [
+    "Flat back",
+    "Keep breathing"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/bear_plank_0.webp",
+    "daily/moves/bear_plank_1.webp",
+    "daily/moves/bear_plank_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bear-plank' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "plank_tap",
+   "name": "Plank shoulder tap",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 12,
+   "steps": [
+    "Start in a high plank.",
+    "Touch one shoulder with the other hand.",
+    "Switch hands."
+   ],
+   "cues": [
+    "Hips still",
+    "Feet wide for balance"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/plank_tap_0.webp",
+    "daily/moves/plank_tap_1.webp",
+    "daily/moves/plank_tap_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'plank-shoulder-tap' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "side_plank",
+   "name": "Side plank",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "time",
+   "amount": 25,
+   "steps": [
+    "Lie on your side, on one forearm.",
+    "Lift your hips up.",
+    "Hold. Switch sides halfway."
+   ],
+   "cues": [
+    "Straight line",
+    "Knees down if needed"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/side_plank_0.webp",
+    "daily/moves/side_plank_1.webp",
+    "daily/moves/side_plank_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'side-plank' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "bicycle_crunch",
+   "name": "Bicycle crunch",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 16,
+   "steps": [
+    "Lie on your back, hands by your head.",
+    "Bring one elbow toward the other knee.",
+    "Switch sides like pedalling."
+   ],
+   "cues": [
+    "Slow and steady",
+    "Don't pull your neck"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/bicycle_crunch_0.webp",
+    "daily/moves/bicycle_crunch_1.webp",
+    "daily/moves/bicycle_crunch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bicycle-crunch' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "flutter_kick",
+   "name": "Flutter kicks",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "time",
+   "amount": 25,
+   "steps": [
+    "Lie on your back, legs straight.",
+    "Lift your legs a little.",
+    "Kick them up and down in small moves."
+   ],
+   "cues": [
+    "Low back stays down",
+    "Small kicks"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/flutter_kick_0.webp",
+    "daily/moves/flutter_kick_1.webp",
+    "daily/moves/flutter_kick_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'flutter-kick' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "leg_raise",
+   "name": "Leg raise",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 10,
+   "steps": [
+    "Lie on your back, legs straight.",
+    "Lift your legs up to the ceiling.",
+    "Lower them slowly."
+   ],
+   "cues": [
+    "Low back stays down",
+    "Bend knees if needed"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/leg_raise_0.webp",
+    "daily/moves/leg_raise_1.webp",
+    "daily/moves/leg_raise_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'lying-leg-raise' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "russian_twist",
+   "name": "Seated twist",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 16,
+   "steps": [
+    "Sit with knees bent, lean back a little.",
+    "Turn your body to one side.",
+    "Then turn to the other side."
+   ],
+   "cues": [
+    "Tall chest",
+    "Feet down if needed"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/russian_twist_0.webp",
+    "daily/moves/russian_twist_1.webp",
+    "daily/moves/russian_twist_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'russian-twist' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "hollow_hold",
+   "name": "Hollow hold",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "time",
+   "amount": 20,
+   "steps": [
+    "Lie on your back.",
+    "Lift your arms, shoulders and legs off the floor.",
+    "Hold still."
+   ],
+   "cues": [
+    "Low back pressed down",
+    "Bend knees to make it easier"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/hollow_hold_0.webp",
+    "daily/moves/hollow_hold_1.webp",
+    "daily/moves/hollow_hold_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'hollow-body-hold' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "v_up",
+   "name": "V-up",
+   "kind": "main",
+   "pattern": "core",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Lie on your back, arms over your head.",
+    "Lift arms and legs to meet in the middle.",
+    "Lower slowly."
+   ],
+   "cues": [
+    "Control the way down",
+    "Bend knees if needed"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/v_up_0.webp",
+    "daily/moves/v_up_1.webp",
+    "daily/moves/v_up_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'v-up' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "bear_crawl",
+   "name": "Bear crawl",
+   "kind": "main",
+   "pattern": "cardio",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "time",
+   "amount": 25,
+   "steps": [
+    "Get on hands and feet, knees just off the floor.",
+    "Crawl forward a few steps.",
+    "Crawl back."
+   ],
+   "cues": [
+    "Flat back",
+    "Small steps"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/bear_crawl_0.webp",
+    "daily/moves/bear_crawl_1.webp",
+    "daily/moves/bear_crawl_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'bear-crawl' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "squat_thrust",
+   "name": "Squat thrust",
+   "kind": "main",
+   "pattern": "cardio",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 2,
+   "mode": "reps",
+   "amount": 8,
+   "steps": [
+    "Squat down and put your hands on the floor.",
+    "Step your feet back to a plank.",
+    "Step them in and stand up."
+   ],
+   "cues": [
+    "Step, don't jump",
+    "Tight belly"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/squat_thrust_0.webp",
+    "daily/moves/squat_thrust_1.webp",
+    "daily/moves/squat_thrust_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'squat-thrust' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "mountain_climber",
+   "name": "Mountain climber",
+   "kind": "main",
+   "pattern": "cardio",
+   "lowImpact": false,
+   "equipment": "none",
+   "level": 2,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Start in a high plank.",
+    "Drive one knee to your chest.",
+    "Switch legs quickly."
+   ],
+   "cues": [
+    "Hips low",
+    "Keep a rhythm"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/mountain_climber_0.webp",
+    "daily/moves/mountain_climber_1.webp",
+    "daily/moves/mountain_climber_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'mountain-climber' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "high_knees",
+   "name": "High knees",
+   "kind": "main",
+   "pattern": "cardio",
+   "lowImpact": false,
+   "equipment": "none",
+   "level": 2,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Stand tall.",
+    "Run in place, lifting knees high.",
+    "Pump your arms."
+   ],
+   "cues": [
+    "Land softly",
+    "Stay tall"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/high_knees_0.webp",
+    "daily/moves/high_knees_1.webp",
+    "daily/moves/high_knees_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'high-knees' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "jumping_jack",
+   "name": "Jumping jack",
+   "kind": "main",
+   "pattern": "cardio",
+   "lowImpact": false,
+   "equipment": "none",
+   "level": 2,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Stand with feet together, arms down.",
+    "Jump feet out and arms up.",
+    "Jump back in."
+   ],
+   "cues": [
+    "Soft knees",
+    "Light feet"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/jumping_jack_0.webp",
+    "daily/moves/jumping_jack_1.webp",
+    "daily/moves/jumping_jack_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'jumping-jack' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "fast_feet",
+   "name": "Quick feet",
+   "kind": "main",
+   "pattern": "cardio",
+   "lowImpact": false,
+   "equipment": "none",
+   "level": 2,
+   "mode": "time",
+   "amount": 20,
+   "steps": [
+    "Stand with knees bent.",
+    "Tap your feet as fast as you can.",
+    "Stay on your toes."
+   ],
+   "cues": [
+    "Stay low",
+    "Quick and light"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/fast_feet_0.webp",
+    "daily/moves/fast_feet_1.webp",
+    "daily/moves/fast_feet_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'fast-feet' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "burpee",
+   "name": "Burpee",
+   "kind": "main",
+   "pattern": "cardio",
+   "lowImpact": false,
+   "equipment": "none",
+   "level": 3,
+   "mode": "reps",
+   "amount": 6,
+   "steps": [
+    "Squat and put your hands down.",
+    "Jump back to a plank, then jump forward.",
+    "Jump up with arms high."
+   ],
+   "cues": [
+    "Soft landing",
+    "Go at your own pace"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/burpee_0.webp",
+    "daily/moves/burpee_1.webp",
+    "daily/moves/burpee_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'burpee' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "skater_hop",
+   "name": "Skater hop",
+   "kind": "main",
+   "pattern": "cardio",
+   "lowImpact": false,
+   "equipment": "none",
+   "level": 3,
+   "mode": "time",
+   "amount": 25,
+   "steps": [
+    "Stand on one leg.",
+    "Hop sideways onto the other leg.",
+    "Keep hopping side to side."
+   ],
+   "cues": [
+    "Soft landing",
+    "Swing your arms"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/skater_hop_0.webp",
+    "daily/moves/skater_hop_1.webp",
+    "daily/moves/skater_hop_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'skater-hop' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "childs_pose",
+   "name": "Child's pose",
    "kind": "cooldown",
    "pattern": "stretch",
    "lowImpact": true,
@@ -664,20 +2151,19 @@
    "mode": "time",
    "amount": 40,
    "steps": [
-    "Step one foot forward, heel down and toes up.",
-    "With a straight back, hinge forward at the hips until you feel the back of the leg stretch.",
-    "Hold, breathing slowly. Switch legs halfway."
+    "Kneel and sit back on your heels.",
+    "Reach your arms forward on the floor.",
+    "Rest your head down and breathe."
    ],
    "cues": [
-    "Hinge from hips",
-    "Avoid locking knees",
-    "Don't bounce"
+    "Relax your shoulders",
+    "Slow breaths"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
-    "daily/moves/hamstring_stretch_0.webp",
-    "daily/moves/hamstring_stretch_1.webp",
-    "daily/moves/hamstring_stretch_2.webp"
+    "daily/moves/childs_pose_0.webp",
+    "daily/moves/childs_pose_1.webp",
+    "daily/moves/childs_pose_2.webp"
    ],
    "sequence": [
     0,
@@ -685,12 +2171,12 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #1511 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'childs-pose' (CC BY-SA 4.0, recoloured)"
   },
   {
-   "id": "runners_stretch",
-   "name": "Runner's lunge stretch",
+   "id": "forward_fold",
+   "name": "Seated forward fold",
    "kind": "cooldown",
    "pattern": "stretch",
    "lowImpact": true,
@@ -699,19 +2185,19 @@
    "mode": "time",
    "amount": 40,
    "steps": [
-    "Step one foot forward into a lunge, back leg long.",
-    "Sink your hips gently until you feel a stretch at the front of the back hip.",
-    "Hold, then switch sides halfway."
+    "Sit with your legs straight.",
+    "Reach toward your toes.",
+    "Hold and breathe."
    ],
    "cues": [
-    "Keep back leg long",
-    "Lift chest"
+    "Bend knees if needed",
+    "No bouncing"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
-    "daily/moves/runners_stretch_0.webp",
-    "daily/moves/runners_stretch_1.webp",
-    "daily/moves/runners_stretch_2.webp"
+    "daily/moves/forward_fold_0.webp",
+    "daily/moves/forward_fold_1.webp",
+    "daily/moves/forward_fold_2.webp"
    ],
    "sequence": [
     0,
@@ -719,33 +2205,101 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #1585 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'seated-forward-fold-stretch' (CC BY-SA 4.0, recoloured)"
   },
   {
-   "id": "chest_stretch",
-   "name": "Doorway chest stretch",
+   "id": "butterfly",
+   "name": "Butterfly stretch",
    "kind": "cooldown",
    "pattern": "stretch",
    "lowImpact": true,
-   "equipment": "wall",
+   "equipment": "none",
+   "level": 1,
+   "mode": "time",
+   "amount": 40,
+   "steps": [
+    "Sit and put the soles of your feet together.",
+    "Let your knees fall out to the sides.",
+    "Hold and breathe."
+   ],
+   "cues": [
+    "Tall back",
+    "Relax your hips"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/butterfly_0.webp",
+    "daily/moves/butterfly_1.webp",
+    "daily/moves/butterfly_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'butterfly-stretch' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "hip_flexor_stretch",
+   "name": "Kneeling hip stretch",
+   "kind": "cooldown",
+   "pattern": "stretch",
+   "lowImpact": true,
+   "equipment": "none",
+   "level": 1,
+   "mode": "time",
+   "amount": 40,
+   "steps": [
+    "Kneel on one knee, other foot in front.",
+    "Push your hips gently forward.",
+    "Hold. Switch sides halfway."
+   ],
+   "cues": [
+    "Tall body",
+    "Gentle stretch"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/hip_flexor_stretch_0.webp",
+    "daily/moves/hip_flexor_stretch_1.webp",
+    "daily/moves/hip_flexor_stretch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'kneeling-hip-flexor-stretch' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "quad_stretch",
+   "name": "Standing thigh stretch",
+   "kind": "cooldown",
+   "pattern": "stretch",
+   "lowImpact": true,
+   "equipment": "none",
    "level": 1,
    "mode": "time",
    "amount": 30,
    "steps": [
-    "Stand beside a door frame or wall.",
-    "Place your forearm and palm on it at shoulder height.",
-    "Turn your body gently away until you feel a stretch across the chest. Switch sides halfway."
+    "Stand tall, hold a wall if you need.",
+    "Hold one foot behind you.",
+    "Hold. Switch sides halfway."
    ],
    "cues": [
-    "Shoulders relaxed",
-    "Gentle stretch only"
+    "Knees together",
+    "Stand tall"
    ],
-   "textCredit": "Written by GRAV (source text did not match the movement shown)",
+   "textCredit": "Written by GRAV",
    "frames": [
-    "daily/moves/chest_stretch_0.webp",
-    "daily/moves/chest_stretch_1.webp",
-    "daily/moves/chest_stretch_2.webp"
+    "daily/moves/quad_stretch_0.webp",
+    "daily/moves/quad_stretch_1.webp",
+    "daily/moves/quad_stretch_2.webp"
    ],
    "sequence": [
     0,
@@ -753,33 +2307,33 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #1271 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'standing-quad-stretch' (CC BY-SA 4.0, recoloured)"
   },
   {
-   "id": "back_stretch",
-   "name": "Seated lower back stretch",
+   "id": "shoulder_stretch",
+   "name": "Shoulder stretch",
    "kind": "cooldown",
    "pattern": "stretch",
    "lowImpact": true,
-   "equipment": "chair",
+   "equipment": "none",
    "level": 1,
    "mode": "time",
    "amount": 30,
    "steps": [
-    "Sit near the front of a chair with feet flat.",
-    "Fold forward slowly, letting your chest rest toward your thighs.",
-    "Relax your head and breathe. Roll up slowly to finish."
+    "Bring one arm across your chest.",
+    "Hold it with the other arm.",
+    "Hold. Switch sides halfway."
    ],
    "cues": [
-    "Relax neck and head",
-    "Breathe and relax deeper"
+    "Shoulders down",
+    "Gentle pull"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT); cues: free-exercise-db-with-videos (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
-    "daily/moves/back_stretch_0.webp",
-    "daily/moves/back_stretch_1.webp",
-    "daily/moves/back_stretch_2.webp"
+    "daily/moves/shoulder_stretch_0.webp",
+    "daily/moves/shoulder_stretch_1.webp",
+    "daily/moves/shoulder_stretch_2.webp"
    ],
    "sequence": [
     0,
@@ -787,8 +2341,8 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #0690 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'cross-body-shoulder-stretch' (CC BY-SA 4.0, recoloured)"
   },
   {
    "id": "calf_stretch",
@@ -801,15 +2355,15 @@
    "mode": "time",
    "amount": 30,
    "steps": [
-    "Face a wall with hands on it at shoulder height.",
-    "Step one foot back, heel flat, back leg straight.",
-    "Lean in until you feel the calf stretch. Switch legs halfway."
+    "Put your hands on a wall.",
+    "Step one foot back, heel down.",
+    "Hold. Switch sides halfway."
    ],
    "cues": [
     "Back heel down",
-    "Gentle lean"
+    "Lean into the wall"
    ],
-   "textCredit": "Flow exercise dataset / Hasan Emir Yıldırım exercises-dataset (MIT)",
+   "textCredit": "Written by GRAV",
    "frames": [
     "daily/moves/calf_stretch_0.webp",
     "daily/moves/calf_stretch_1.webp",
@@ -821,8 +2375,42 @@
     2,
     1
    ],
-   "frameMs": 540,
-   "mediaCredit": "Illustration: Flow exercise dataset #1398 (CC0-1.0, github.com/ozansozuozgit/flow-exercise-dataset)"
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'wall-calf-stretch' (CC BY-SA 4.0, recoloured)"
+  },
+  {
+   "id": "chest_stretch",
+   "name": "Doorway chest stretch",
+   "kind": "cooldown",
+   "pattern": "stretch",
+   "lowImpact": true,
+   "equipment": "wall",
+   "level": 1,
+   "mode": "time",
+   "amount": 30,
+   "steps": [
+    "Put your forearm on a door frame.",
+    "Step forward gently.",
+    "Hold. Switch sides halfway."
+   ],
+   "cues": [
+    "Gentle stretch",
+    "Shoulders down"
+   ],
+   "textCredit": "Written by GRAV",
+   "frames": [
+    "daily/moves/chest_stretch_0.webp",
+    "daily/moves/chest_stretch_1.webp",
+    "daily/moves/chest_stretch_2.webp"
+   ],
+   "sequence": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "frameMs": 560,
+   "mediaCredit": "Illustration: Workout Guide / Everkinetic via GymMane, art 'doorway-chest-stretch' (CC BY-SA 4.0, recoloured)"
   }
  ]
 }

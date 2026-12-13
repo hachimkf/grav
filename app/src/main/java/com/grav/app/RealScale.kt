@@ -9,6 +9,14 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -31,6 +39,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import java.util.Locale
+
+private const val FootAspect = 207f / 520f
 
 /** What the scale's hidden display is doing. */
 enum class ScaleDisplay { Off, Live, Measuring, Locked }
@@ -178,60 +188,61 @@ private fun DrawScope.drawSegmentDisplay(text: String, alpha: Float) {
 }
 
 /**
- * Picture tip for "step on barefoot": a small scale and two bare feet that step down onto the metal pads,
- * hold, and lift again. Shows a still frame (feet on the pads) when reduced motion is on.
+ * Picture tip for "step on barefoot": a small scale and two bare feet (the user's footprint artwork, in the
+ * signal orange) that step down onto the metal pads, hold while the pads glow, and lift again.
+ * Shows the feet resting on the pads when reduced motion is on.
  */
 @Composable
 fun BarefootTip(modifier: Modifier = Modifier) {
     val reduced = rememberReducedMotion()
     val t = rememberInfiniteTransition(label = "feet")
-    val phase by t.animateFloat(0f, 1f, infiniteRepeatable(tween(2600)), label = "feetPhase")
-    // 0–0.3 step down, 0.3–0.8 stand (pads glow), 0.8–1 lift away.
-    val down = if (reduced) 1f else when {
-        phase < 0.3f -> phase / 0.3f
-        phase < 0.8f -> 1f
-        else -> 1f - (phase - 0.8f) / 0.2f
-    }
-    val ease = 1f - (1f - down) * (1f - down)
-    val glow = if (reduced) 1f else if (phase in 0.32f..0.8f) 1f else 0f
+    val phase by t.animateFloat(0f, 1f, infiniteRepeatable(tween(2800)), label = "feetPhase")
+    // 0–0.3 step down, 0.3–0.8 stand (pads glow), 0.8–1 lift away. Right foot follows the left slightly.
+    fun down(p: Float) = when {
+        p < 0.3f -> p / 0.3f
+        p < 0.8f -> 1f
+        else -> 1f - (p - 0.8f) / 0.2f
+    }.coerceIn(0f, 1f).let { 1f - (1f - it) * (1f - it) }
+    val left = if (reduced) 1f else down(phase)
+    val right = if (reduced) 1f else down((phase - 0.06f + 1f) % 1f)
+    val glow = if (reduced) 1f else if (phase in 0.34f..0.8f) 1f else 0f
     val c = LocalGrav.current
-    Canvas(modifier.aspectRatio(1f).semantics { contentDescription = "Step on with bare feet, each foot on two metal pads" }) {
-        val w = size.width
-        val r = w * 0.13f
-        drawRoundRect(Color(0xFFF7F8F9), cornerRadius = CornerRadius(r))
-        drawRoundRect(Color(0xFFDDDFE2), cornerRadius = CornerRadius(r), style = Stroke(w * 0.012f))
-        val pr = w * 0.15f
-        val pads = listOf(Offset(0.25f, 0.25f), Offset(0.75f, 0.25f), Offset(0.25f, 0.75f), Offset(0.75f, 0.75f))
-        pads.forEach { o ->
-            val center = Offset(o.x * w, o.y * w)
-            drawCircle(Color(0xFFD8DADD), pr, center)
-            if (glow > 0f) drawCircle(c.spectrum.teal.copy(alpha = 0.35f * glow), pr * 1.12f, center, style = Stroke(w * 0.02f))
-        }
-        // Feet: drop from slightly larger and higher (closer to the camera) onto the pads.
-        val lift = (1f - ease)
-        listOf(0.25f, 0.75f).forEachIndexed { i, fx ->
-            val cx = fx * w + (if (i == 0) -1 else 1) * w * 0.01f
-            val cy = w * 0.5f - lift * w * 0.08f
-            val s = 1f + lift * 0.18f
-            drawFoot(Offset(cx, cy), w * 0.36f * s, mirror = i == 1, color = Color(0xFFE7B48F).copy(alpha = 0.35f + 0.6f * ease))
-        }
-    }
-}
+    val orange = c.spectrum.orange
 
-/** Simple sole silhouette: heel, ball and five toes. [len] is heel-to-toe length, toes pointing up. */
-private fun DrawScope.drawFoot(center: Offset, len: Float, mirror: Boolean, color: Color) {
-    val wBall = len * 0.42f
-    val wHeel = len * 0.30f
-    val m = if (mirror) -1f else 1f
-    // Heel and ball as ovals joined by an arch.
-    drawOval(color, Offset(center.x - wHeel / 2, center.y + len * 0.12f), Size(wHeel, len * 0.36f))
-    drawOval(color, Offset(center.x - wBall / 2 + m * len * 0.02f, center.y - len * 0.30f), Size(wBall, len * 0.42f))
-    drawRect(color, Offset(center.x - wHeel * 0.38f + m * len * 0.03f, center.y - len * 0.05f), Size(wHeel * 0.62f, len * 0.3f))
-    // Toes, big toe on the inside.
-    val toes = listOf(0.11f to 0.075f, 0.05f to 0.058f, 0.0f to 0.052f, -0.05f to 0.046f, -0.095f to 0.04f)
-    toes.forEachIndexed { k, (dx, rr) ->
-        val x = center.x + m * (-dx) * len * 1.25f + m * len * 0.02f
-        val y = center.y - len * 0.36f - (if (k == 0) 0.06f else 0.05f - k * 0.008f) * len
-        drawCircle(color, rr * len, Offset(x, y))
+    BoxWithConstraints(modifier.aspectRatio(1f).semantics { contentDescription = "Step on with bare feet, each foot on two metal pads" }) {
+        val w = maxWidth
+        Canvas(Modifier.fillMaxSize()) {
+            val px = size.width
+            val r = px * 0.13f
+            drawRoundRect(Color(0xFFF7F8F9), cornerRadius = CornerRadius(r))
+            drawRoundRect(Color(0xFFDDDFE2), cornerRadius = CornerRadius(r), style = Stroke(px * 0.012f))
+            val pr = px * 0.15f
+            listOf(Offset(0.25f, 0.25f), Offset(0.75f, 0.25f), Offset(0.25f, 0.75f), Offset(0.75f, 0.75f)).forEach { o ->
+                val center = Offset(o.x * px, o.y * px)
+                drawCircle(Color(0xFFD8DADD), pr, center)
+                if (glow > 0f) drawCircle(orange.copy(alpha = 0.45f * glow), pr * 1.14f, center, style = Stroke(px * 0.022f))
+            }
+        }
+        // Each foot spans its front and back pad, toes up.
+        val footH = w * 0.84f
+        val footW = footH * (FootAspect)
+        listOf(Triple(R.drawable.foot_left, 0.25f, left), Triple(R.drawable.foot_right, 0.75f, right)).forEach { (res, fx, d) ->
+            Image(
+                painterResource(res),
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(orange),
+                modifier = Modifier
+                    .size(footW, footH)
+                    .offset(x = w * fx - footW / 2, y = (w - footH) / 2)
+                    .graphicsLayer {
+                        val lift = 1f - d
+                        // Coming down from above (closer to the viewer): larger, higher, faded.
+                        val s = 1f + lift * 0.22f
+                        scaleX = s; scaleY = s
+                        translationY = -lift * size.height * 0.16f
+                        alpha = 0.25f + 0.75f * d
+                    },
+            )
+        }
     }
 }

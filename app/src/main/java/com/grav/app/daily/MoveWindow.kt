@@ -173,8 +173,8 @@ internal fun CreditsDialog(library: List<Exercise>, onDismiss: () -> Unit) {
         title = { Text("Exercise sources", fontWeight = FontWeight.Medium) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Illustrations: Flow exercise dataset, CC0-1.0 (github.com/ozansozuozgit/flow-exercise-dataset). Stylised AI-assisted frames, reviewed by GRAV for the moves included here.", fontSize = 12.sp)
-                Text("Instructions: Flow / Hasan Emir Yıldırım exercises-dataset (MIT) and free-exercise-db-with-videos (MIT) form cues; some steps rewritten by GRAV to match the illustration. No third-party videos are included.", fontSize = 12.sp)
+                Text("Exercises and illustrations come from the GymMane exercise library (github.com/InlitX/GymMane). The drawings are from Workout Guide by Bryl Lim (github.com/bryllim/workout-guide), built on Everkinetic pose art (github.com/everkinetic/data), licensed CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). GRAV recolours them to match the theme; the adapted drawings stay under CC BY-SA 4.0.", fontSize = 12.sp)
+                Text("Step-by-step instructions and cues are written by GRAV.", fontSize = 12.sp)
                 library.forEach { e ->
                     Text("${e.name}: ${e.mediaCredit ?: "no illustration"} · Text: ${e.textCredit}", fontSize = 11.sp, color = c.muted)
                 }

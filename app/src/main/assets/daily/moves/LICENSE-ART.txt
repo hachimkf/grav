@@ -1,0 +1,13 @@
+Exercise illustrations in this folder
+
+Source: GymMane exercise art (https://github.com/InlitX/GymMane, assets/art), which
+takes them from Workout Guide by Bryl Lim (https://github.com/bryllim/workout-guide),
+built on pose artwork from Everkinetic (https://github.com/everkinetic/data).
+
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes made by GRAV: each frame's path was rasterised to a 320 x 320 transparent
+WebP (alpha only) so the app can tint it with the theme colour. Files are named
+<grav-id>_<frame>.webp; daily/moves.json maps each one to its source art name.
+These adapted files are distributed under the same CC BY-SA 4.0 license.

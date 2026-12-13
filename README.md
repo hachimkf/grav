@@ -70,8 +70,8 @@ See `HANDOVER.md` for implementation limits and the next tasks. This is a workin
 
 ### Workout content (`app/src/main/assets/daily/`, built by `scripts/daily/curate_moves.py`)
 
-- **Exercise illustrations:** Flow exercise dataset, github.com/ozansozuozgit/flow-exercise-dataset, CC0-1.0. Its NOTICE says the frames are AI-assisted. GRAV reviewed each one and kept 21 moves; they are recoloured to tintable masks. Each move's `mediaCredit` names its source id.
-- **Exercise instructions:** Flow / Hasan Emir Yıldırım exercises-dataset (MIT), plus form cues from free-exercise-db-with-videos (MIT, © 2026 Arham Wani). GRAV rewrote some steps where the source text didn't match the frame. Each move's `textCredit` says which applies.
+- **Exercises and illustrations:** 71 home bodyweight moves picked from the GymMane exercise library (github.com/InlitX/GymMane), using only moves that have illustrations. The drawings come from Workout Guide by Bryl Lim (github.com/bryllim/workout-guide), built on Everkinetic pose art (github.com/everkinetic/data), under CC BY-SA 4.0. GRAV rasterises each frame to a tintable mask; those adapted files stay CC BY-SA 4.0 (see `app/src/main/assets/daily/moves/LICENSE-ART.txt`). Each move's `mediaCredit` names its source art.
+- **Exercise instructions:** written by GRAV in plain, short steps.
   - Their videos are not used, because their provenance is unclear.
 
 - **Workouts header photo** (`res/drawable-nodpi/workout_hero.webp`): generated for GRAV with Codex image generation, 13 December 2026.
