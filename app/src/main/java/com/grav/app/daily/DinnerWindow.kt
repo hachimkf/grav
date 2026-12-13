@@ -26,7 +26,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.grav.app.DotText
+import com.grav.app.GaugeNumber
+import com.grav.app.Spectrum
+import androidx.compose.ui.graphics.Color
 import com.grav.app.LocalGrav
 import com.grav.app.RoundButton
 import com.grav.app.Widget
@@ -142,6 +144,19 @@ private fun EmptyDinners(band: CalorieBand, time: TimeLimit, prefs: DinnerPrefs,
     }
 }
 
+internal fun kcalColor(kcal: Int, sp: Spectrum): Color = when {
+    kcal < 400 -> sp.teal
+    kcal <= 600 -> sp.limeInk
+    kcal <= 800 -> sp.amber
+    else -> sp.coral
+}
+
+internal fun slotColor(slot: Slot, sp: Spectrum): Color = when (slot) {
+    Slot.Tonight -> sp.orange
+    Slot.Quickest -> sp.teal
+    Slot.Different -> sp.violet
+}
+
 internal fun kcalText(r: Recipe): String = r.calories?.let { "$it kcal" } ?: "Calories not listed"
 
 @Composable
@@ -154,7 +169,7 @@ private fun DinnerCard(slot: Slot, r: Recipe, favorite: Boolean, onOpen: () -> U
         }
         Column(Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                WidgetLabel(slot.label, if (slot == Slot.Tonight) c.primary.accent else c.muted, Modifier.weight(1f))
+                WidgetLabel(slot.label, slotColor(slot, c.spectrum), Modifier.weight(1f))
                 IconButton(onClick = onFavorite, modifier = Modifier.size(36.dp)) {
                     Icon(if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, if (favorite) "Remove favourite" else "Add favourite",
                         tint = if (favorite) c.primary.accent else c.muted)
@@ -165,8 +180,8 @@ private fun DinnerCard(slot: Slot, r: Recipe, favorite: Boolean, onOpen: () -> U
             Spacer(Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.Bottom) {
                 if (r.calories != null) {
-                    DotText(r.calories.toString(), pitch = 5.dp, color = c.ink)
-                    Text(" kcal / serving", color = c.muted, fontSize = 12.sp)
+                    GaugeNumber(r.calories.toString(), size = 30.sp, color = kcalColor(r.calories, c.spectrum))
+                    Text(" kcal / serving", color = c.muted, fontSize = 12.sp, modifier = Modifier.padding(bottom = 4.dp))
                 } else Text("Calories not listed", color = c.muted, fontSize = 13.sp)
                 Spacer(Modifier.weight(1f))
                 Text("${r.totalMinutes} min · serves ${r.servings}", color = c.ink, fontSize = 12.sp)
@@ -181,10 +196,18 @@ private fun g(v: Double?) = v?.let { if (it >= 10) "${it.toInt()} g" else String
 @Composable
 private fun MacroRow(r: Recipe, modifier: Modifier = Modifier) {
     val c = LocalGrav.current
-    val macros = listOfNotNull(g(r.protein)?.let { "Protein $it" }, g(r.carbs)?.let { "Carbs $it" }, g(r.fat)?.let { "Fat $it" })
+    val sp = c.spectrum
+    val macros = listOfNotNull(
+        g(r.protein)?.let { "Protein $it" to sp.violet },
+        g(r.carbs)?.let { "Carbs $it" to sp.amber },
+        g(r.fat)?.let { "Fat $it" to sp.coral },
+    )
     if (macros.isEmpty()) return
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        macros.forEach { m -> Text(m, fontSize = 11.sp, color = c.ink, modifier = Modifier.background(c.cardTonal, CircleShape).padding(horizontal = 9.dp, vertical = 4.dp)) }
+        macros.forEach { (m, col) ->
+            Text(m, fontSize = 11.sp, color = col, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.background(col.copy(alpha = 0.14f), CircleShape).padding(horizontal = 9.dp, vertical = 4.dp))
+        }
     }
 }
 
@@ -252,7 +275,7 @@ private fun RecipeDetail(r: Recipe, favorite: Boolean, onFavorite: () -> Unit, o
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             WidgetLabel("Servings", c.muted)
-                            DotText(servings.toString(), pitch = 6.dp, color = c.ink, modifier = Modifier.padding(top = 6.dp))
+                            GaugeNumber(servings.toString(), size = 40.sp)
                         }
                         RoundButton(Icons.Rounded.Remove, "Fewer servings", { if (servings > 1) servings-- }, enabled = servings > 1, size = 44.dp)
                         Spacer(Modifier.width(8.dp))

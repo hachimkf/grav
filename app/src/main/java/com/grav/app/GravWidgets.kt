@@ -758,6 +758,14 @@ fun sourceLabel(source: String) = when (source) {
 // ---------- Home: Google Health Body Composition Suite (Xiaomi Scale 2 Sensors) ----------
 
 @Composable
+private fun RingLegend(label: String, value: String, color: Color) {
+    Column {
+        Text(label.uppercase(), color = color, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Text(value, color = LocalGrav.current.ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, style = Tabular)
+    }
+}
+
+@Composable
 fun BodyCompositionSummaryCard(comp: BodyComposition) {
     val c = LocalGrav.current
     val reduced = rememberReducedMotion()
@@ -765,7 +773,6 @@ fun BodyCompositionSummaryCard(comp: BodyComposition) {
     val muscleShare = (comp.skeletalMuscleKg / comp.weightKg).toFloat().coerceIn(0.15f, 0.60f)
     val fatShare = (comp.fatMassKg / comp.weightKg).toFloat().coerceIn(0.04f, 0.55f)
     val boneShare = (comp.boneMassKg / comp.weightKg).toFloat().coerceIn(0.02f, 0.10f)
-    val otherShare = (1f - muscleShare - fatShare - boneShare).coerceAtLeast(0.08f)
 
     Widget(containerColor = c.card, contentColor = c.ink, cornerRadius = 28.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -787,40 +794,30 @@ fun BodyCompositionSummaryCard(comp: BodyComposition) {
             )
         }
 
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(16.dp))
 
-        // Expressive segmented stacked composition bar
-        Row(
-            Modifier.fillMaxWidth().height(16.dp).clip(CircleShape),
-            horizontalArrangement = Arrangement.spacedBy(3.dp),
-        ) {
-            Box(Modifier.weight((muscleShare * reveal).coerceAtLeast(0.01f)).fillMaxHeight().clip(RoundedCornerShape(8.dp)).background(c.muscle.accent))
-            Box(Modifier.weight((otherShare * reveal).coerceAtLeast(0.01f)).fillMaxHeight().clip(RoundedCornerShape(8.dp)).background(c.water.accent))
-            Box(Modifier.weight((fatShare * reveal).coerceAtLeast(0.01f)).fillMaxHeight().clip(RoundedCornerShape(8.dp)).background(c.fat.accent))
-            Box(Modifier.weight((boneShare * reveal).coerceAtLeast(0.01f)).fillMaxHeight().clip(RoundedCornerShape(8.dp)).background(c.bone.accent))
-        }
-
-        Spacer(Modifier.height(12.dp))
-
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            CompositionLegendDot("Muscle", "${kg1(comp.skeletalMuscleKg)} kg", c.muscle.accent)
-            CompositionLegendDot("Water", "${kg1(comp.bodyWaterPct)}%", c.water.accent)
-            CompositionLegendDot("Fat", "${kg1(comp.bodyFatPct)}%", c.fat.accent)
-            CompositionLegendDot("Bone", "${kg1(comp.boneMassKg)} kg", c.bone.accent)
-        }
-    }
-}
-
-@Composable
-private fun CompositionLegendDot(label: String, value: String, color: Color) {
-    val c = LocalGrav.current
-    Column(horizontalAlignment = Alignment.Start) {
+        // Activity-style stacked rings: share of body weight for muscle, water, fat and bone (bone ×10 to be visible).
+        val sp = c.spectrum
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(8.dp).background(color, CircleShape))
-            Spacer(Modifier.width(5.dp))
-            Text(label, fontSize = 11.sp, color = c.muted, fontWeight = FontWeight.SemiBold)
+            RingStack(
+                rings = listOf(
+                    muscleShare * reveal to listOf(sp.indigo, sp.violet),
+                    (comp.bodyWaterPct / 100.0).toFloat().coerceIn(0f, 1f) * reveal to listOf(sp.blue, sp.sky),
+                    fatShare * reveal to listOf(sp.coral, sp.orange),
+                    (boneShare * 10f).coerceAtMost(1f) * reveal to listOf(sp.amber, sp.lime),
+                ),
+                stroke = 11.dp,
+                gap = 3.dp,
+                modifier = Modifier.size(128.dp),
+            )
+            Spacer(Modifier.width(18.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                RingLegend("Muscle", "${kg1(comp.skeletalMuscleKg)} kg", sp.violet)
+                RingLegend("Water", "${kg1(comp.bodyWaterPct)}%", sp.sky)
+                RingLegend("Fat", "${kg1(comp.bodyFatPct)}%", sp.coral)
+                RingLegend("Bone", "${kg1(comp.boneMassKg)} kg", sp.amber)
+            }
         }
-        Text(value, fontSize = 13.sp, color = c.ink, fontWeight = FontWeight.Bold, style = Tabular)
     }
 }
 

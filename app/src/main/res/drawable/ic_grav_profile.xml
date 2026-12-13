@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GRAV icon from the user's "nav and setting icons" sheet. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="53.21" android:viewportHeight="53.21">
+    <group android:translateX="-406.79" android:translateY="-34.49">
+        <path android:fillColor="#FF000000" android:pathData="M455.47,84.14c-14.57,3.71-29.83,3.37-43.94.18-2.9-.66-3.19-4.38-3.19-6.23,0-2.53,1.35-4.99,4.15-6.51,18.54-10.11,43.65-3.43,45.51,4.79C458.48,78.5,458.77,83.31,455.47,84.14Z"/>
+        <path android:fillColor="#FF000000" android:pathData="M440.23,59.76c-4.54,4.75-10.9,3.96-14.52-.74s-5.2-11.03-3.28-16.56c1.56-4.49,6.42-5.92,10.86-5.94,4.82-.02,9.8,1.65,11.14,6.63C445.9,48.62,444.34,55.45,440.23,59.76Z"/>
+    </group>
+</vector>

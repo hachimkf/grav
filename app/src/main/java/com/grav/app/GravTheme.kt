@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -58,6 +59,7 @@ data class GravColors(
     val metabolism: ExpressiveTone,
     val bone: ExpressiveTone,
     val danger: Color,
+    val spectrum: Spectrum,
 ) {
     fun forCategory(cat: MetricCategory): ExpressiveTone = when (cat) {
         MetricCategory.Weight -> primary
@@ -71,8 +73,8 @@ data class GravColors(
 
     fun forZone(zone: MetricZone): ExpressiveTone = when (zone) {
         MetricZone.Optimal -> vitality
-        MetricZone.Low -> primary
-        MetricZone.Elevated -> metabolism
+        MetricZone.Low -> water
+        MetricZone.Elevated -> bone
         MetricZone.High -> fat
     }
 
@@ -80,9 +82,33 @@ data class GravColors(
     val onAccent: Color get() = Color.White
 }
 
-// Dot-matrix monochrome language: warm grey canvas, white tiles, black ink, one signal orange.
-// Metric tones stay distinct but quiet (ink-led), so orange is reserved for "your progress".
-private val Signal = Color(0xFFFF5A1F)
+/**
+ * Watch-face spectrum: saturated hues for gauges and data, on a calm grey/black canvas.
+ * [limeInk] is a darker lime for text on light backgrounds (plain lime is too pale to read there).
+ */
+@Immutable
+data class Spectrum(
+    val sky: Color, val blue: Color, val indigo: Color, val violet: Color, val coral: Color,
+    val lime: Color, val limeInk: Color, val teal: Color, val amber: Color, val orange: Color,
+)
+
+private val Signal = Color(0xFFFF6A2A)
+private val LightSpectrum = Spectrum(
+    sky = Color(0xFF55B8FF), blue = Color(0xFF2F7BFF), indigo = Color(0xFF6656FF), violet = Color(0xFFA64BFF),
+    coral = Color(0xFFFF3F63), lime = Color(0xFFA8DD1E), limeInk = Color(0xFF5C8A00), teal = Color(0xFF14C3AE),
+    amber = Color(0xFFFFB21E), orange = Signal,
+)
+private val DarkSpectrum = Spectrum(
+    sky = Color(0xFF7CC8FF), blue = Color(0xFF3D8BFF), indigo = Color(0xFF7466FF), violet = Color(0xFFB667FF),
+    coral = Color(0xFFFF4D6D), lime = Color(0xFFC6F03C), limeInk = Color(0xFFC6F03C), teal = Color(0xFF3FE0CC),
+    amber = Color(0xFFFFC233), orange = Signal,
+)
+
+private fun tone(accent: Color, light: Boolean) = ExpressiveTone(
+    accent = accent,
+    container = if (light) lerp(Color.White, accent, 0.16f) else lerp(Color.Black, accent, 0.22f),
+    onContainer = if (light) lerp(Color.Black, accent, 0.45f) else lerp(Color.White, accent, 0.25f),
+)
 
 val LightGrav = GravColors(
     dark = false,
@@ -93,35 +119,37 @@ val LightGrav = GravColors(
     ink = Color(0xFF111111),
     muted = Color(0xFF7D7D7A),
     faint = Color(0xFFD9D9D5),
-    track = Color(0xFFE1E1DD),
-    primary = ExpressiveTone(Signal, Color(0xFFFFE4D9), Color(0xFF4A1400)),
-    vitality = ExpressiveTone(Signal, Color(0xFFFFE4D9), Color(0xFF4A1400)),
-    fat = ExpressiveTone(Color(0xFF2B2B2B), Color(0xFFE6E6E3), Color(0xFF111111)),
-    muscle = ExpressiveTone(Color(0xFF3D3D3D), Color(0xFFE6E6E3), Color(0xFF111111)),
-    water = ExpressiveTone(Color(0xFF5A5A58), Color(0xFFE6E6E3), Color(0xFF111111)),
-    metabolism = ExpressiveTone(Color(0xFF111111), Color(0xFFE2E2DF), Color(0xFF111111)),
-    bone = ExpressiveTone(Color(0xFF6B6B68), Color(0xFFE6E6E3), Color(0xFF111111)),
+    track = Color(0xFFE6E6E2),
+    primary = tone(Signal, true),
+    vitality = tone(LightSpectrum.teal, true),
+    fat = tone(LightSpectrum.coral, true),
+    muscle = tone(LightSpectrum.violet, true),
+    water = tone(LightSpectrum.sky, true),
+    metabolism = tone(LightSpectrum.limeInk, true),
+    bone = tone(LightSpectrum.amber, true),
     danger = Color(0xFFD7261E),
+    spectrum = LightSpectrum,
 )
 
 val DarkGrav = GravColors(
     dark = true,
     bg = Color(0xFF000000),
-    card = Color(0xFF141414),
-    cardTonal = Color(0xFF1D1D1D),
-    cardHigh = Color(0xFF262626),
-    ink = Color(0xFFF2F2F0),
-    muted = Color(0xFF8E8E8B),
-    faint = Color(0xFF2A2A2A),
-    track = Color(0xFF262626),
-    primary = ExpressiveTone(Signal, Color(0xFF3A1606), Color(0xFFFFE4D9)),
-    vitality = ExpressiveTone(Signal, Color(0xFF3A1606), Color(0xFFFFE4D9)),
-    fat = ExpressiveTone(Color(0xFFE6E6E3), Color(0xFF242424), Color(0xFFF2F2F0)),
-    muscle = ExpressiveTone(Color(0xFFCFCFCC), Color(0xFF242424), Color(0xFFF2F2F0)),
-    water = ExpressiveTone(Color(0xFFB0B0AD), Color(0xFF242424), Color(0xFFF2F2F0)),
-    metabolism = ExpressiveTone(Color(0xFFF2F2F0), Color(0xFF2A2A2A), Color(0xFFF2F2F0)),
-    bone = ExpressiveTone(Color(0xFF9A9A97), Color(0xFF242424), Color(0xFFF2F2F0)),
+    card = Color(0xFF151517),
+    cardTonal = Color(0xFF1F1F22),
+    cardHigh = Color(0xFF29292D),
+    ink = Color(0xFFF4F4F2),
+    muted = Color(0xFF8E8E93),
+    faint = Color(0xFF2C2C30),
+    track = Color(0xFF26262A),
+    primary = tone(Signal, false),
+    vitality = tone(DarkSpectrum.teal, false),
+    fat = tone(DarkSpectrum.coral, false),
+    muscle = tone(DarkSpectrum.violet, false),
+    water = tone(DarkSpectrum.sky, false),
+    metabolism = tone(DarkSpectrum.lime, false),
+    bone = tone(DarkSpectrum.amber, false),
     danger = Color(0xFFFF5A52),
+    spectrum = DarkSpectrum,
 )
 
 val LocalGrav = staticCompositionLocalOf { LightGrav }

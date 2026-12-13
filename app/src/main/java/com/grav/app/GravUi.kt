@@ -36,9 +36,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -347,7 +350,7 @@ private fun HomePage(
             title = if (profile.name.isBlank()) stringResource(R.string.home_title) else stringResource(R.string.home_hello, profile.name),
             subtitle = today.format(DateTimeFormatter.ofPattern("EEEE d MMMM")),
         ) {
-            RoundButton(Icons.Rounded.Settings, stringResource(R.string.nav_settings), onSettings, size = 44.dp)
+            RoundButton(ImageVector.vectorResource(R.drawable.ic_grav_profile), "Profile and settings", onSettings, size = 44.dp)
         }
 
         val logged = daily.keys
@@ -456,7 +459,10 @@ private fun HomePage(
     }
 }
 
-/** Big white timer-style tile: dotted week dial, dot-matrix change in the middle, × / ● style controls. */
+/**
+ * Watch-face week hero: an outer ring of 7 day segments (weighed days light up in a sky→indigo gradient,
+ * today is marked), an inner arc for how far through the week we are, and the weekly change in the middle.
+ */
 @Composable
 private fun WeekDialHero(
     weekly: WeeklyProgress,
@@ -467,22 +473,29 @@ private fun WeekDialHero(
     onNext: () -> Unit,
 ) {
     val c = LocalGrav.current
+    val sp = c.spectrum
     val loss = weekly.lostKg
     val isCurrent = offset == 0
-    val dotsPerDay = 8
-    val elapsed = if (isCurrent) (ChronoUnit.DAYS.between(weekly.start, today) + 1).toFloat() / 7f else 1f
-    // A weigh-in lights the middle dot of its day segment in ink.
-    val marks = logged.map { it * dotsPerDay + dotsPerDay / 2 }.toSet()
-    val label = when {
-        loss == null -> "WEEKLY CHANGE"
-        abs(loss) < 0.05 -> "STEADY"
-        loss > 0 -> "KG LOST"
-        else -> "KG GAINED"
+    val todayIndex = if (isCurrent) ChronoUnit.DAYS.between(weekly.start, today).toInt() else -1
+    val elapsed = if (isCurrent) (todayIndex + 1).toFloat() / 7f else 1f
+    val (label, labelColor) = when {
+        loss == null -> "WEEKLY CHANGE" to c.muted
+        abs(loss) < 0.05 -> "STEADY" to sp.sky
+        loss > 0 -> "KG LOST" to sp.limeInk
+        else -> "KG GAINED" to sp.coral
     }
     val value = when {
         loss == null -> "--.-"
         abs(loss) < 0.05 -> "0.0"
         else -> kg1(abs(loss))
+    }
+    val initials = (0..6).map { weekly.start.plusDays(it.toLong()).dayOfWeek.getDisplayName(JTextStyle.NARROW, Locale.getDefault()) }
+    val segments = (0..6).map { i ->
+        when {
+            i in logged -> listOf(sp.sky, sp.blue)
+            i == todayIndex -> listOf(sp.indigo.copy(alpha = 0.35f), sp.indigo.copy(alpha = 0.35f))
+            else -> null
+        }
     }
 
     Widget(cornerRadius = 36.dp, padding = 18.dp) {
@@ -495,26 +508,44 @@ private fun WeekDialHero(
                 modifier = Modifier.weight(1f),
             )
             if (isCurrent) {
-                SignalDot()
+                SignalDot(color = sp.indigo)
                 Spacer(Modifier.width(6.dp))
-                WidgetLabel(stringResource(R.string.so_far), c.muted)
+                WidgetLabel(stringResource(R.string.so_far), sp.indigo)
             }
         }
-        Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(8.dp), contentAlignment = Alignment.Center) {
-            DottedDial(progress = elapsed, dots = 7 * dotsPerDay, marks = marks, modifier = Modifier.fillMaxSize())
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(10.dp), contentAlignment = Alignment.Center) {
+            SegmentRing(
+                segments = segments,
+                stroke = 22.dp,
+                labels = initials,
+                labelColors = (0..6).map { if (it in logged) Color.White else c.muted },
+                highlight = todayIndex,
+                modifier = Modifier.fillMaxSize(),
+            )
+            ArcGauge(
+                progress = elapsed,
+                colors = listOf(sp.indigo, sp.violet),
+                stroke = 14.dp,
+                ticks = 7,
+                modifier = Modifier.fillMaxSize().padding(34.dp),
+            )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                WidgetLabel(label, c.muted)
-                Spacer(Modifier.height(10.dp))
+                WidgetLabel(label, labelColor)
+                Spacer(Modifier.height(4.dp))
                 AnimatedContent(value, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "heroValue") { v ->
-                    DotText(v, pitch = 9.dp, color = c.ink, unlit = c.faint.copy(alpha = 0.6f))
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        GaugeNumber(v, size = 56.sp)
+                        Text("kg", color = c.muted, fontSize = 15.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 3.dp, bottom = 10.dp))
+                    }
                 }
-                Spacer(Modifier.height(10.dp))
                 Text(
-                    weekly.average?.let { "avg ${kg1(it)} kg · ${weekly.count} weigh-ins" } ?: "no weigh-ins yet",
-                    color = c.muted,
-                    fontSize = 13.sp,
+                    weekly.average?.let { "avg ${kg1(it)} kg" } ?: "no weigh-ins yet",
+                    color = c.ink,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
                     style = Tabular,
                 )
+                Text("${weekly.count} weigh-in${if (weekly.count == 1) "" else "s"}", color = sp.sky, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -565,41 +596,61 @@ private fun WeighInDueCard(daysSince: Int?, reminder: ReminderSettings, onOpenSc
 @Composable
 private fun LatestTile(latest: Reading?, daily: Map<LocalDate, Double>, modifier: Modifier) {
     val c = LocalGrav.current
+    val sp = c.spectrum
+    val end = latest?.date() ?: LocalDate.now()
+    val window = (13 downTo 0).map { end.minusDays(it.toLong()) }
+    val values = window.mapNotNull { daily[it] }
+    val lo = values.minOrNull() ?: 0.0
+    val hi = values.maxOrNull() ?: 0.0
     Widget(modifier, cornerRadius = 30.dp) {
-        WidgetLabel(stringResource(R.string.widget_latest), c.muted)
-        Spacer(Modifier.height(14.dp))
-        DotText(latest?.let { kg1(it.kg) } ?: "--.-", pitch = 5.dp, color = c.ink)
-        Spacer(Modifier.height(6.dp))
-        Text("kg", color = c.muted, fontSize = 12.sp)
+        WidgetLabel(stringResource(R.string.widget_latest), sp.sky)
+        Spacer(Modifier.height(10.dp))
+        Row(verticalAlignment = Alignment.Bottom) {
+            GaugeNumber(latest?.let { kg1(it.kg) } ?: "--.-", size = 36.sp)
+            Text("kg", color = c.muted, fontSize = 13.sp, modifier = Modifier.padding(start = 3.dp, bottom = 6.dp))
+        }
+        Text(latest?.date()?.format(dayFormat) ?: "No readings", color = c.muted, fontSize = 12.sp)
         Spacer(Modifier.weight(1f))
-        // 14 day dots: filled where a weigh-in exists.
-        val end = latest?.date() ?: LocalDate.now()
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 12.dp)) {
-            (13 downTo 0).forEach { back ->
-                val has = daily.containsKey(end.minusDays(back.toLong()))
-                Box(Modifier.size(6.dp).background(if (has) c.ink else c.faint, CircleShape))
+        // 14-day mini bars: height follows weight within the window, gradient sky→indigo; empty days are dots.
+        Row(
+            Modifier.fillMaxWidth().height(44.dp).padding(top = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.dp),
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            window.forEach { d ->
+                val v = daily[d]
+                val f = if (v == null) 0f else if (hi - lo < 0.05) 0.6f else (0.3f + 0.7f * ((v - lo) / (hi - lo))).toFloat()
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight(if (v == null) 0.14f else f)
+                        .background(
+                            if (v == null) SolidColor(c.faint) else Brush.verticalGradient(listOf(sp.sky, sp.indigo)),
+                            CircleShape,
+                        )
+                )
             }
         }
-        Text(latest?.date()?.format(dayFormat) ?: "No readings", color = c.muted, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
     }
 }
 
 @Composable
 private fun GoalTile(first: Double?, latest: Double?, goal: Double?, modifier: Modifier, onClick: () -> Unit) {
     val c = LocalGrav.current
+    val sp = c.spectrum
     val fraction = if (first != null && latest != null && goal != null && abs(first - goal) > 0.01) {
         ((first - latest) / (first - goal)).toFloat().coerceIn(0f, 1f)
     } else 0f
     Widget(modifier, cornerRadius = 30.dp, onClick = onClick) {
-        WidgetLabel(stringResource(R.string.widget_goal), c.muted)
-        Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(top = 6.dp), contentAlignment = Alignment.Center) {
-            DottedDial(progress = fraction, dots = 40, ticks = false, modifier = Modifier.fillMaxSize())
+        WidgetLabel(stringResource(R.string.widget_goal), sp.limeInk)
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(top = 8.dp), contentAlignment = Alignment.Center) {
+            ArcGauge(progress = fraction, colors = listOf(sp.teal, sp.lime), stroke = 12.dp, modifier = Modifier.fillMaxSize())
             if (goal == null) {
-                Text(stringResource(R.string.set_goal), color = c.primary.accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.set_goal), color = sp.limeInk, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             } else {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    DotText("${(fraction * 100).toInt()}%", pitch = 4.dp, color = c.ink)
-                    Text("to ${kg1(goal)} kg", color = c.muted, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+                    GaugeNumber("${(fraction * 100).toInt()}%", size = 28.sp)
+                    Text("to ${kg1(goal)} kg", color = c.muted, fontSize = 11.sp)
                 }
             }
         }
@@ -644,7 +695,7 @@ private fun SettingsPage(
         Widget(cornerRadius = 30.dp, onClick = onEditProfile) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(48.dp).background(c.ink, CircleShape), contentAlignment = Alignment.Center) {
-                    if (profile.name.isBlank()) Icon(Icons.Rounded.Person, null, tint = c.bg)
+                    if (profile.name.isBlank()) Icon(ImageVector.vectorResource(R.drawable.ic_grav_profile), null, tint = c.bg, modifier = Modifier.size(24.dp))
                     else Text(profile.name.first().uppercase(), color = c.bg, fontSize = 20.sp, fontWeight = FontWeight.Medium)
                 }
                 Spacer(Modifier.width(14.dp))
@@ -732,7 +783,7 @@ private fun SettingsPage(
                         Icon(Icons.Rounded.Schedule, null, tint = c.ink, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(10.dp))
                         Text("Time", color = c.ink, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                        DotText("%02d:%02d".format(reminder.hour, reminder.minute), pitch = 3.dp, color = c.ink)
+                        GaugeNumber("%02d:%02d".format(reminder.hour, reminder.minute), size = 22.sp)
                     }
                 }
             }

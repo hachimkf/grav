@@ -25,7 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.grav.app.DotText
+import com.grav.app.ArcGauge
+import com.grav.app.GaugeNumber
 import com.grav.app.LocalGrav
 import com.grav.app.RoundButton
 import com.grav.app.SignalDot
@@ -80,7 +81,10 @@ internal fun MoveWindow(
             }
         }
 
-        TodayCard(today, day, session, onChange = ::update, onStart = { onPlay(session, day) })
+        val planned = remember(prefs, today) { MovePlanner.week(prefs, today).count { !it.recovery } }
+        val doneDays = entries.filter { it.completed }.map { it.date }.distinct().size
+        val weekMinutes = entries.sumOf { it.seconds } / 60
+        TodayCard(today, day, session, doneDays, planned, weekMinutes, planned * prefs.minutes, onChange = ::update, onStart = { onPlay(session, day) })
         WeekStrip(today, prefs, day, entries)
         HistoryCard(entries)
 
@@ -113,8 +117,19 @@ internal fun MoveWindow(
 }
 
 @Composable
-private fun TodayCard(today: LocalDate, day: DayPlan, session: Session, onChange: (DayPlan) -> Unit, onStart: () -> Unit) {
+private fun TodayCard(
+    today: LocalDate,
+    day: DayPlan,
+    session: Session,
+    doneDays: Int,
+    plannedDays: Int,
+    weekMinutes: Int,
+    plannedMinutes: Int,
+    onChange: (DayPlan) -> Unit,
+    onStart: () -> Unit,
+) {
     val c = LocalGrav.current
+    val sp = c.spectrum
     Widget(cornerRadius = 36.dp) {
         WidgetLabel("Today · ${today.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())}", c.muted)
         Spacer(Modifier.height(6.dp))
@@ -122,11 +137,28 @@ private fun TodayCard(today: LocalDate, day: DayPlan, session: Session, onChange
         if (day.recovery) {
             Text("Recovery day. This gentle session is optional.", fontSize = 13.sp, color = c.muted)
         }
-        Spacer(Modifier.height(14.dp))
-        Row(verticalAlignment = Alignment.Bottom) {
-            DotText(session.estimateMinutes.toString(), pitch = 7.dp, color = c.ink)
-            Spacer(Modifier.width(8.dp))
-            Text("min · ${session.blocks.count { it.counts }} blocks", color = c.muted, fontSize = 13.sp)
+        Spacer(Modifier.height(8.dp))
+        // Activity face: left arc = training days done this week, right arc = active minutes this week.
+        Box(Modifier.fillMaxWidth().height(196.dp), contentAlignment = Alignment.Center) {
+            ArcGauge(
+                progress = if (plannedDays == 0) 0f else doneDays.toFloat() / plannedDays,
+                colors = listOf(sp.coral, sp.orange), stroke = 14.dp, startAngle = 132f, sweep = 96f,
+                modifier = Modifier.fillMaxHeight().aspectRatio(1f),
+            )
+            ArcGauge(
+                progress = if (plannedMinutes == 0) 0f else weekMinutes.toFloat() / plannedMinutes,
+                colors = listOf(sp.teal, sp.sky), stroke = 14.dp, startAngle = 132f, sweep = 96f, mirror = true,
+                modifier = Modifier.fillMaxHeight().aspectRatio(1f),
+            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                GaugeNumber(session.estimateMinutes.toString(), size = 58.sp)
+                WidgetLabel("Minutes today", c.muted)
+                Text("${session.blocks.count { it.counts }} blocks", color = modeColor(day, sp), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            FaceStat("$doneDays/$plannedDays", "Days", sp.coral)
+            FaceStat("$weekMinutes", "Min this week", sp.teal)
         }
         Spacer(Modifier.height(14.dp))
         if (session.blocks.any { it.pace != null }) IntervalTimeline(session.blocks, current = -1)
@@ -153,6 +185,34 @@ private fun TodayCard(today: LocalDate, day: DayPlan, session: Session, onChange
     }
 }
 
+internal fun modeColor(day: DayPlan, sp: com.grav.app.Spectrum) = when {
+    day.recovery -> sp.teal
+    day.mode == MoveMode.Home -> sp.violet
+    day.mode == MoveMode.Walk -> sp.sky
+    else -> sp.orange
+}
+
+@Composable
+private fun FaceStat(value: String, label: String, color: Color) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        GaugeNumber(value, size = 22.sp, color = color)
+        Text(label.uppercase(), color = color, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+    }
+}
+
+/** Colour pair for a player block, so the ring and label match the kind of work. */
+internal fun blockColors(b: Block, sp: com.grav.app.Spectrum): List<Color> = when (b.kind) {
+    BlockKind.Warmup -> listOf(sp.amber, sp.orange)
+    BlockKind.Exercise -> listOf(sp.coral, sp.orange)
+    BlockKind.Rest -> listOf(sp.sky, sp.blue)
+    BlockKind.Cooldown -> listOf(sp.teal, sp.sky)
+    BlockKind.Interval -> when (b.pace) {
+        Pace.Jog -> listOf(sp.orange, sp.coral)
+        Pace.Brisk -> listOf(sp.lime, sp.teal)
+        else -> listOf(sp.sky, sp.blue)
+    }
+}
+
 @Composable
 private fun BlockSummary(session: Session) {
     val c = LocalGrav.current
@@ -160,8 +220,9 @@ private fun BlockSummary(session: Session) {
     val main = session.blocks.count { it.kind == BlockKind.Exercise }
     val cool = session.blocks.count { it.kind == BlockKind.Cooldown }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        listOf("Warm-up" to warm, "Exercises" to main, "Cool-down" to cool).filter { it.second > 0 }.forEach { (l, n) ->
-            Text("$l $n", color = c.ink, fontSize = 12.sp, modifier = Modifier.background(c.cardTonal, CircleShape).padding(horizontal = 10.dp, vertical = 5.dp))
+        val sp = c.spectrum
+        listOf(Triple("Warm-up", warm, sp.amber), Triple("Exercises", main, sp.coral), Triple("Cool-down", cool, sp.teal)).filter { it.second > 0 }.forEach { (l, n, col) ->
+            Text("$l $n", color = col, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.background(col.copy(alpha = 0.14f), CircleShape).padding(horizontal = 10.dp, vertical = 5.dp))
         }
     }
 }
@@ -177,14 +238,14 @@ internal fun IntervalTimeline(blocks: List<Block>, current: Int, modifier: Modif
             val gap = 3.dp.toPx()
             blocks.forEachIndexed { i, b ->
                 val w = size.width * (b.seconds ?: 0) / total
-                val col = when (b.pace) { Pace.Jog -> c.primary.accent; Pace.Brisk -> c.ink; else -> c.muted.copy(alpha = 0.45f) }
+                val col = when (b.pace) { Pace.Jog -> c.spectrum.orange; Pace.Brisk -> c.spectrum.lime; else -> c.spectrum.sky }
                 val h = if (i == current) size.height else size.height * 0.62f
                 drawRoundRect(col.copy(alpha = if (current >= 0 && i < current) 0.35f else 1f), Offset(x, (size.height - h) / 2), Size((w - gap).coerceAtLeast(2f), h), CornerRadius(6.dp.toPx()))
                 x += w
             }
         }
         Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            listOf(Pace.Easy to c.muted.copy(alpha = 0.45f), Pace.Brisk to c.ink, Pace.Jog to c.primary.accent)
+            listOf(Pace.Easy to c.spectrum.sky, Pace.Brisk to c.spectrum.lime, Pace.Jog to c.spectrum.orange)
                 .filter { p -> blocks.any { it.pace == p.first } }
                 .forEach { (p, col) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -227,7 +288,7 @@ private fun WeekStrip(today: LocalDate, prefs: MovePrefs, todayPlan: DayPlan, en
                             else -> Icons.AutoMirrored.Rounded.DirectionsRun
                         },
                         if (d.recovery) "Recovery" else d.mode.label,
-                        tint = if (d.recovery) c.muted else c.ink,
+                        tint = modeColor(d, c.spectrum),
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.height(6.dp))
@@ -236,8 +297,8 @@ private fun WeekStrip(today: LocalDate, prefs: MovePrefs, todayPlan: DayPlan, en
                             .size(8.dp)
                             .then(
                                 when {
-                                    completed -> Modifier.background(c.primary.accent, CircleShape)
-                                    partial -> Modifier.border(1.5.dp, c.primary.accent, CircleShape)
+                                    completed -> Modifier.background(c.spectrum.lime, CircleShape)
+                                    partial -> Modifier.border(1.5.dp, c.spectrum.lime, CircleShape)
                                     else -> Modifier.background(c.faint, CircleShape)
                                 }
                             )
@@ -265,7 +326,7 @@ private fun HistoryCard(entries: List<MoveLog.Entry>) {
             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(e.date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()), color = c.muted, fontSize = 12.sp, modifier = Modifier.width(40.dp))
                 Text(e.title, color = c.ink, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                Text(if (e.completed) "Completed" else "Partial · ${e.seconds / 60} min", color = if (e.completed) c.primary.accent else c.muted, fontSize = 12.sp)
+                Text(if (e.completed) "Completed" else "Partial · ${e.seconds / 60} min", color = if (e.completed) c.spectrum.limeInk else c.muted, fontSize = 12.sp)
             }
         }
     }
@@ -447,7 +508,7 @@ internal fun SessionPlayer(
                         BlockKind.Warmup -> "Warm-up"; BlockKind.Cooldown -> "Cool-down"; BlockKind.Rest -> "Rest"
                         BlockKind.Interval -> block.pace?.label ?: "Interval"; BlockKind.Exercise -> "Exercise"
                     },
-                    if (block.kind == BlockKind.Rest) c.muted else c.primary.accent,
+                    blockColors(block, c.spectrum).first(),
                 )
                 Text(block.label, fontSize = 22.sp, fontWeight = FontWeight.Medium, color = c.ink, modifier = Modifier.padding(top = 4.dp))
                 Spacer(Modifier.height(10.dp))
@@ -466,9 +527,17 @@ internal fun SessionPlayer(
                     }
                 }
                 Spacer(Modifier.height(10.dp))
-                Row(verticalAlignment = Alignment.Bottom) {
-                    if (block.seconds != null) DotText(mmss(left ?: 0), pitch = 8.dp, color = c.ink)
-                    else { DotText((block.reps ?: 0).toString(), pitch = 8.dp, color = c.ink); Spacer(Modifier.width(8.dp)); Text("reps", color = c.muted, fontSize = 14.sp) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val total = block.seconds
+                    ArcGauge(
+                        progress = if (total != null && total > 0) (left ?: 0).toFloat() / total else 1f,
+                        colors = blockColors(block, c.spectrum),
+                        stroke = 9.dp, startAngle = -90f, sweep = 360f, knob = total != null,
+                        modifier = Modifier.size(64.dp),
+                    )
+                    Spacer(Modifier.width(16.dp))
+                    if (total != null) GaugeNumber(mmss(left ?: 0), size = 52.sp)
+                    else { GaugeNumber((block.reps ?: 0).toString(), size = 52.sp); Spacer(Modifier.width(8.dp)); Text("reps", color = c.muted, fontSize = 15.sp) }
                 }
                 if (exercise != null) {
                     Spacer(Modifier.height(10.dp))
@@ -525,10 +594,10 @@ private fun FinishCard(session: Session, progress: SessionProgress, onSave: () -
     Widget(cornerRadius = 36.dp) {
         WidgetLabel(
             when (status) { SessionStatus.Completed -> "Completed"; SessionStatus.Partial -> "Partly done"; SessionStatus.NotStarted -> "Nothing done" },
-            if (status == SessionStatus.Completed) c.primary.accent else c.muted,
+            if (status == SessionStatus.Completed) c.spectrum.limeInk else c.muted,
         )
         Spacer(Modifier.height(10.dp))
-        DotText((progress.activeSeconds(session) / 60).toString(), pitch = 8.dp, color = c.ink)
+        GaugeNumber((progress.activeSeconds(session) / 60).toString(), size = 56.sp, color = if (status == SessionStatus.Completed) c.spectrum.limeInk else c.ink)
         Text("active minutes", color = c.muted, fontSize = 13.sp)
         Spacer(Modifier.height(10.dp))
         val skipped = progress.skipped.count { session.blocks.getOrNull(it)?.counts == true }

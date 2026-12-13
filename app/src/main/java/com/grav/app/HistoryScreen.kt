@@ -303,7 +303,7 @@ private fun DayPill(day: LocalDate, selected: Boolean, isToday: Boolean, weighed
                     Modifier.size(6.dp).background(
                         when {
                             weighed && selected -> onSel
-                            weighed -> c.ink
+                            weighed -> c.spectrum.sky
                             isToday -> c.primary.accent
                             else -> Color.Transparent
                         },
@@ -425,32 +425,36 @@ private fun WeekSummary(w: WeeklyProgress, today: LocalDate) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (current) { SignalDot(); Spacer(Modifier.width(6.dp)) }
+                if (current) { SignalDot(color = c.spectrum.indigo); Spacer(Modifier.width(6.dp)) }
                 WidgetLabel(
                     if (current) "This week so far" else "Week of ${w.start.format(DateTimeFormatter.ofPattern("d MMM"))}",
-                    if (current) c.primary.accent else c.muted,
+                    if (current) c.spectrum.indigo else c.muted,
                 )
             }
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.Bottom) {
-                DotText(
+                GaugeNumber(
                     when {
                         loss == null -> "--.-"
                         abs(loss) < 0.05 -> "0.0"
-                        loss > 0 -> "-" + kg1(loss)
+                        loss > 0 -> "−" + kg1(loss)
                         else -> "+" + kg1(abs(loss))
                     },
-                    pitch = 6.dp,
-                    color = c.ink,
+                    size = 36.sp,
+                    color = when {
+                        loss == null || abs(loss) < 0.05 -> c.ink
+                        loss > 0 -> c.spectrum.limeInk
+                        else -> c.spectrum.coral
+                    },
                 )
                 Spacer(Modifier.width(8.dp))
                 Text("kg vs last week", color = c.muted, fontSize = 12.sp)
             }
         }
-        // Days weighed this week, as a small dotted ring.
+        // Days weighed this week, as a small ring.
         val days = remember(w) { w.count }
-        Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
-            DottedDial(progress = 0f, dots = 7, ticks = false, marks = (0 until minOf(days, 7)).toSet(), markColor = c.primary.accent, modifier = Modifier.fillMaxSize())
+        Box(Modifier.size(68.dp), contentAlignment = Alignment.Center) {
+            ArcGauge(minOf(days, 7) / 7f, listOf(c.spectrum.sky, c.spectrum.indigo), stroke = 8.dp, startAngle = -90f, sweep = 360f, knob = false, modifier = Modifier.fillMaxSize())
             Text("${w.average?.let { kg1(it) } ?: "—"}", fontSize = 12.sp, color = c.ink, style = Tabular, fontWeight = FontWeight.Medium)
         }
     }
@@ -505,7 +509,10 @@ private fun DayBars(start: LocalDate, daily: Map<LocalDate, Double>, selected: L
                                 .fillMaxWidth()
                                 .fillMaxHeight(anim.value.coerceAtLeast(0.001f))
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(if (isSel) c.primary.accent else c.ink.copy(alpha = if (c.dark) 0.85f else 0.9f))
+                                .background(
+                                    if (isSel) Brush.verticalGradient(listOf(c.spectrum.amber, c.spectrum.orange))
+                                    else Brush.verticalGradient(listOf(c.spectrum.sky, c.spectrum.indigo))
+                                )
                         )
                     }
                 }

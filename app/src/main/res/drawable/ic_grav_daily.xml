@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GRAV icon from the user's "nav and setting icons" sheet. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="56.18" android:viewportHeight="56.18">
+    <group android:translateX="-402.26" android:translateY="-146.01">
+        <path android:fillColor="#FF000000" android:pathData="M429.64,157.4c.19,10.19-10.62,15.91-12.38,16.78-1.73-.85-12.58-6.57-12.4-16.78.19-10.4,10.31-6.4,12.4-4.66C419.37,150.99,429.45,147.02,429.64,157.4Z"/>
+        <path android:fillColor="#FF000000" android:pathData="M440.94,179.96h9.269999999999998a5.69,5.69 0 0 1 5.69,5.69v9.269999999999998a5.69,5.69 0 0 1 -5.69,5.69h-9.269999999999998a5.69,5.69 0 0 1 -5.69,-5.69v-9.269999999999998a5.69,5.69 0 0 1 5.69,-5.69Z"/>
+        <path android:fillColor="#FF000000" android:pathData="M440.94,150.74h9.269999999999998a5.69,5.69 0 0 1 5.69,5.69v9.269999999999998a5.69,5.69 0 0 1 -5.69,5.69h-9.269999999999998a5.69,5.69 0 0 1 -5.69,-5.69v-9.269999999999998a5.69,5.69 0 0 1 5.69,-5.69Z"/>
+        <path android:fillColor="#FF000000" android:pathData="M412.32,179.96h9.269999999999998a5.69,5.69 0 0 1 5.69,5.69v9.269999999999998a5.69,5.69 0 0 1 -5.69,5.69h-9.269999999999998a5.69,5.69 0 0 1 -5.69,-5.69v-9.269999999999998a5.69,5.69 0 0 1 5.69,-5.69Z"/>
+    </group>
+</vector>

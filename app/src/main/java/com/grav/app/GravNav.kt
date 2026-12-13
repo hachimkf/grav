@@ -5,34 +5,25 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.FitnessCenter
-import androidx.compose.material.icons.outlined.MonitorWeight
-import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.FitnessCenter
-import androidx.compose.material.icons.rounded.MonitorWeight
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.annotation.DrawableRes
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.grav.app.liquid.LiquidBottomTab
 import com.grav.app.liquid.LiquidBottomTabs
 import com.kyant.backdrop.Backdrop
 
-enum class GravTab(val label: Int, val selectedIcon: ImageVector, val icon: ImageVector) {
-    Home(R.string.nav_home, Icons.Rounded.Home, Icons.Outlined.Home),
-    Scale(R.string.nav_scale, Icons.Rounded.MonitorWeight, Icons.Outlined.MonitorWeight),
-    History(R.string.nav_history, Icons.Rounded.CalendarMonth, Icons.Outlined.CalendarMonth),
-    // Placeholder for sport and food management.
-    Daily(R.string.nav_daily, Icons.Rounded.FitnessCenter, Icons.Outlined.FitnessCenter),
+enum class GravTab(val label: Int, @param:DrawableRes val icon: Int) {
+    Home(R.string.nav_home, R.drawable.ic_grav_home),
+    Scale(R.string.nav_scale, R.drawable.ic_grav_scale),
+    History(R.string.nav_history, R.drawable.ic_grav_history),
+    Daily(R.string.nav_daily, R.drawable.ic_grav_daily),
 }
 
 /**
@@ -57,8 +48,8 @@ fun GravNavBar(current: GravTab, onSelect: (GravTab) -> Unit, backdrop: Backdrop
             tabs.forEach { tab ->
                 val selected = tab == current
                 LiquidBottomTab(onClick = { onSelect(tab) }) {
-                    Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = stringResource(tab.label),
-                        tint = c.ink, modifier = Modifier.size(26.dp))
+                    Icon(painterResource(tab.icon), contentDescription = stringResource(tab.label),
+                        tint = if (selected) c.ink else c.ink.copy(alpha = 0.55f), modifier = Modifier.size(25.dp))
                 }
             }
         }
